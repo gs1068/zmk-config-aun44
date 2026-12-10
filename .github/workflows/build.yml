@@ -17,4 +17,4 @@ permissions:
 jobs:
   build:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@08a86e6690e06399334f8f52eca558ff12a09fbd # main
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@603bc3c75759ae59ead26d7e772f91157833a2e8 # main
