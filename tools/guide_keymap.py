@@ -41,6 +41,9 @@ COLOR_BALL = "#c9d7f0"
 
 
 KEYMAP = guide_site.ROOT / "config" / "aun44.keymap"
+KEYMAP_MAIN = guide_site.ROOT / "boards" / "shields" / "aun44" / "aun44_right_main.overlay"
+"""nice!view なしの右。 キーマップより先に読まれ、マクロで右の内側のキーだけ差し替える。"""
+DEFINE = re.compile(r"^#define (\w+) (&.+)$", re.M)
 BINDING = re.compile(r"&\w+(?:\s+(?!&)[A-Z0-9_()]+)*")
 ROW = 6
 """1 行の片側のキー。 3 行目だけ、右の内側に配列で動くキーが 1 つ挟まる。"""
@@ -126,25 +129,35 @@ class Layer:
     left_thumb: tuple[str, ...]
     right_thumb: tuple[str, ...]
     shift: str
+    shift_main: str
+    """nice!view なしのときの同じキー（点線）。"""
     knob: str
     hold: frozenset[str] = frozenset()
 
 
-def bindings(name: str) -> list[str]:
-    """`config/aun44.keymap` のそのレイヤーの割り当て（並びの順）。"""
+def bindings(name: str, *, main: bool = False) -> list[str]:
+    """そのレイヤーの割り当て（並びの順）。 `main` なら nice!view なしの右のマクロで読む。"""
     text = KEYMAP.read_text(encoding="utf-8")
+    macros = dict(DEFINE.findall(text))
+    if main:
+        macros |= dict(DEFINE.findall(KEYMAP_MAIN.read_text(encoding="utf-8")))
     body = re.search(rf"{name}_layer \{{.*?bindings = <(.*?)>;", text, re.S)
     if body is None:
         msg = f"{name}_layer が無い"
         raise ValueError(msg)
-    return [" ".join(b.split()) for b in BINDING.findall(body.group(1))]
+    expanded = re.sub(
+        r"\b[A-Z_]+\b(?=\s)", lambda m: macros.get(m.group(0), m.group(0)), body.group(1)
+    )
+    return [" ".join(b.split()) for b in BINDING.findall(expanded)]
 
 
-def _labels(name: str, below: tuple[str, ...], hold: frozenset[str]) -> list[str]:
+def _labels(
+    name: str, below: tuple[str, ...], hold: frozenset[str], *, main: bool = False
+) -> list[str]:
     """字の並び。 透過は、下のレイヤーで押さえているキー（`hold`）ならその字を出す。"""
-    out = [LABELS[b] for b in bindings(name)]
+    out = [LABELS[b] for b in bindings(name, main=main)]
     for lower in below:
-        under = [LABELS[b] for b in bindings(lower)]
+        under = [LABELS[b] for b in bindings(lower, main=main)]
         out = [u if s == TRANS and u in hold else s for s, u in zip(out, under, strict=True)]
     return out
 
@@ -155,6 +168,7 @@ def layer(name: str, knob: str, hold: frozenset[str], below: tuple[str, ...] = (
     rows = [s[0:ROW], s[ROW : 2 * ROW], s[2 * ROW : 3 * ROW], s[3 * ROW : 4 * ROW]]
     third = s[row3 : row3 + 2 * ROW + 1]
     thumbs = s[row3 + 2 * ROW + 1 :]
+    shift_main = _labels(name, below, hold, main=True)[row3 + ROW]
     return Layer(
         name,
         (tuple(rows[0]), tuple(rows[2]), tuple(third[:ROW])),
@@ -162,6 +176,7 @@ def layer(name: str, knob: str, hold: frozenset[str], below: tuple[str, ...] = (
         tuple(thumbs[:LEFT_THUMB]),
         tuple(thumbs[LEFT_THUMB:]),
         third[ROW],
+        shift_main,
         knob,
         hold,
     )
@@ -236,7 +251,7 @@ def render(layer: Layer) -> str:
         for c, s in zip(RIGHT_THUMB_COLS, layer.right_thumb, strict=True)
     ]
     parts.append(_key(*at(rx, *SHIFT_NICEVIEW), layer.shift, hold=layer.hold))
-    parts.append(_key(*at(rx, *SHIFT_MAIN), layer.shift, hold=layer.hold, dashed=True))
+    parts.append(_key(*at(rx, *SHIFT_MAIN), layer.shift_main, hold=layer.hold, dashed=True))
     parts.append(_circle(at(rx, BALL_COL, BALL_ROW), BALL_D, "ボール", fill=COLOR_BALL))
     parts.append(_circle(at(lx, KNOB_COL, KNOB_ROW), KNOB_D, layer.knob, fill=COLOR_KEY))
     title = (

@@ -1,5 +1,8 @@
 #include "aun44_right.overlay"
 
+/* ボールの右隣のキーは Shift のまま（config/aun44.keymap の RIGHT_INNER） */
+#define RIGHT_INNER &kp RSHFT
+
 / {
 	chosen {
 		zmk,physical-layout = &aun44_main_layout;
