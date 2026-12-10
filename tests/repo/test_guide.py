@@ -114,3 +114,25 @@ def test_READMEの写真はいちばん新しい版のガイドの絵() -> None:
         assert f"]({hero})" in read(ROOT / "README.md"), (
             f"README の写真は {hero} を使う。 写しを置くと形を変えたときに古いまま残る"
         )
+
+
+NOT_PROSE = {
+    ".md": re.compile(r"```.*?```|`[^`\n]*`|<!--.*?-->", re.DOTALL),
+    ".html": re.compile(r"<!--.*?-->|/\*.*?\*/|(?<=\s)//[^\n]*", re.DOTALL),
+}
+
+
+def _blank(m: re.Match[str]) -> str:
+    """コードとコメントを、行の番号がずれないよう改行だけ残して 1 文字に置き換える。"""
+    return "x" + "\n" * m.group(0).count("\n")
+
+
+@pytest.mark.parametrize("guide", GUIDES, ids=lambda g: g.name)
+def test_句読点の後ろに空白を入れない(guide: Path) -> None:
+    found = [
+        f"{page.relative_to(guide / 'docs')}:{line}: {text.strip()}"
+        for page in _pages(guide)
+        for line, text in enumerate(NOT_PROSE[page.suffix].sub(_blank, read(page)).splitlines(), 1)
+        if re.search(r"[。、] ", text)
+    ]
+    assert not found, "句読点の後ろに空白を入れない\n" + "\n".join(found)

@@ -80,7 +80,7 @@
 
 <div class="panel" id="pickPanel">
   <h2>右に画面（nice!view）を付けますか</h2>
-  <p class="note">nice!view は、右の奥に付けられる小さな画面です（別売り）。 電池の残量やつながっている先が出ます</p>
+  <p class="note">nice!view は右の奥に付けられる別売りの小さな画面で、電池の残量やつながっている先が出ます</p>
   <div class="choice">
     <button id="withView"><img src="../img/3d-hero.jpg" alt=""><span>付ける</span></button>
     <button id="noView"><img src="../img/3d-hero-main.jpg" alt=""><span>付けない</span></button>
@@ -89,20 +89,20 @@
 
 <div class="panel hidden" id="step1">
   <h2>① テスト用のファームを書く</h2>
-  <p class="note">左と右に、1 回ずつ書き込みます。 1 台ずつ USB でつなぎます</p>
+  <p class="note">左と右に 1 回ずつ、1 台ずつ USB でつないで書き込みます</p>
   <div class="side">
     <h3>左（エンコーダーがある方）　<span>製品用を書く</span></h3>
     <p class="note">左は、テストのときも製品用のまま使います</p>
     <div class="todo">
-      <div class="row"><b>1</b><span>左を USB でつなぎ、左の XIAO のリセットを 2 回続けて押す。 XIAO-BOOT が出ます</span></div>
-      <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。 ドライブが消えたら完了</span><a class="dl" id="dlLeft">左の製品用</a></div>
+      <div class="row"><b>1</b><span>左を USB でつなぎ、左の XIAO のリセットを 2 回続けて押すと、XIAO-BOOT が出ます</span></div>
+      <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。ドライブが消えたら完了</span><a class="dl" id="dlLeft">左の製品用</a></div>
     </div>
   </div>
   <div class="side">
     <h3>右（ボールがある方）　<span>テスト用を書く</span></h3>
     <div class="todo">
-      <div class="row"><b>1</b><span>右を USB でつなぎ、右の XIAO のリセットを 2 回続けて押す。 XIAO-BOOT が出ます（初めてなのでリセットが要ります）</span></div>
-      <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。 ドライブが消えたら完了</span><a class="dl" id="dlTest">右のテスト用</a></div>
+      <div class="row"><b>1</b><span>右を USB でつなぎ、右の XIAO のリセットを 2 回続けて押すと、XIAO-BOOT が出ます（初めてなのでリセットが要ります）</span></div>
+      <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。ドライブが消えたら完了</span><a class="dl" id="dlTest">右のテスト用</a></div>
     </div>
     <div class="err" id="bootErr1"></div>
     <p class="note">前に aun44 のファームを書いたことがある右なら、<button id="boot1">書き込み待ちにする</button> でも XIAO-BOOT を出せます（一覧の aun44 を選ぶ）</p>
@@ -112,7 +112,7 @@
 
 <div id="start" class="panel hidden">
   <h2>② テスト</h2>
-  <p>ボタンを押すと小さな窓が出ます。 <b>aun44</b> を選んで「接続」を押します</p>
+  <p>ボタンを押すと小さな窓が出るので、<b>aun44</b> を選んで「接続」を押します</p>
   <p class="next"><button class="primary" id="connect">テストを始める</button><button class="skip" id="skip2">テストをとばして ③ へ</button></p>
   <div class="err" id="startErr"></div>
 </div>
@@ -128,7 +128,7 @@
   <div>
     <div class="card">
       <h2>キー（44 個） <span class="badge" id="keyBadge">0 / 44</span></h2>
-      <p class="expect">1 個ずつ押します。 スイッチを付ける前なら、基板の表からスイッチの 2 つの穴をピンセットで同時に触れます。 <b>押している間は黄色</b>、<b>一度押せたキーは緑</b>になります</p>
+      <p class="expect">1 個ずつ押します。スイッチを付ける前なら、基板の表からスイッチの 2 つの穴をピンセットで同時に触れてください。<b>押している間は黄色</b>、<b>一度押せたキーは緑</b>になります</p>
       <svg id="keys" width="100%"></svg>
     </div>
     <div class="card">
@@ -141,12 +141,12 @@
   <div>
     <div class="card">
       <h2>エンコーダー（左） <span class="badge" id="encBadge">未</span></h2>
-      <p class="expect">左右に 1 段ずつ回します。 回した向きが緑になります</p>
+      <p class="expect">左右に 1 段ずつ回すと、回した向きが緑になります</p>
       <div class="pair"><div class="cell" id="encL">左に回す</div><div class="cell" id="encR">右に回す</div></div>
     </div>
     <div class="card">
       <h2>ボール（右） <span class="badge" id="ballBadge">未</span></h2>
-      <p class="expect">受け皿にボールを載せ、上下左右に転がします（手前が下）。 転がした向きが緑になります</p>
+      <p class="expect">受け皿にボールを載せ、上下左右に転がすと（手前が下）、転がした向きが緑になります</p>
       <div class="cross">
         <div class="cell blank"></div><div class="cell" id="ballU">上</div><div class="cell blank"></div>
         <div class="cell" id="ballL">左</div><div class="cell blank"></div><div class="cell" id="ballR">右</div>
@@ -155,7 +155,7 @@
     </div>
     <div class="card">
       <h2>電池 <span class="badge" id="batBadge">未</span></h2>
-      <p class="expect">左右とも残量（%）が出れば OK です。 左は電源を入れると出ます</p>
+      <p class="expect">左右とも残量（%）が出れば OK です。左は電源を入れると出ます</p>
       <div class="pair">
         <div class="cell" id="batL">左<span class="big">--</span></div>
         <div class="cell" id="batR">右<span class="big">--</span></div>
@@ -163,7 +163,7 @@
     </div>
     <div class="card" id="viewCard">
       <h2>nice!view <span class="badge" id="viewBadge">未</span></h2>
-      <p class="expect">画面全体の市松模様が、1 秒ごとに白黒反転していれば OK です。 欠けた行・点かない所・反転しない所があれば NG を押します</p>
+      <p class="expect">画面全体の市松模様が、1 秒ごとに白黒反転していれば OK です。欠けた行・点かない所・反転しない所があれば NG を押します</p>
       <div class="pair"><button id="viewOk">きれいに出ている</button><button id="viewNg">欠け・消えがある</button></div>
     </div>
   </div>
@@ -174,8 +174,8 @@
 <div class="panel hidden" id="step3">
   <h2>③ 製品用のファームを書く</h2>
   <div class="todo">
-    <div class="row"><b>1</b><span><strong>右（ボールがある方）</strong>を USB でつないだまま、ボタンを押す。 XIAO-BOOT が出ます（リセットは要りません。 出ないときだけ、リセットを 2 回）</span><button id="boot3">書き込み待ちにする</button></div>
-    <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。 ドライブが消えたら完了です（左はそのままで構いません）</span><a class="dl" id="dlProd">右の製品用</a></div>
+    <div class="row"><b>1</b><span><strong>右（ボールがある方）</strong>を USB でつないだまま、ボタンを押すと、XIAO-BOOT が出ます（リセットは要りません。出ないときだけ、リセットを 2 回）</span><button id="boot3">書き込み待ちにする</button></div>
+    <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。ドライブが消えたら完了です（左はそのままで構いません）</span><a class="dl" id="dlProd">右の製品用</a></div>
   </div>
   <div class="err" id="bootErr3"></div>
 </div>
@@ -286,7 +286,7 @@ function judge() {
     if (S.bat.L < 0 && left.length === st.keys.filter(i => S.layouts[S.layout][i][2] < 700).length && left.length > 0) {
       ng.push(['左のキーが 1 つも来ていない', '左の電源が入っているか、左とつながっているか（上の「左：」の表示）']);
     }
-    ng.push([`押しても来なかったキー：${st.keys.map(keyName).join('、')}`, 'スイッチの足が曲がったり折れたりしていないか、そのキーのソケットのはんだ。 同じ行・同じ列がまとめて来ないなら XIAO の足のはんだ']);
+    ng.push([`押しても来なかったキー：${st.keys.map(keyName).join('、')}`, 'スイッチの足が曲がったり折れたりしていないか、そのキーのソケットのはんだ。同じ行・同じ列がまとめて来ないなら XIAO の足のはんだ']);
   }
   if (st.encMiss.length) ng.push([`エンコーダー：${st.encMiss.join('・')}が来ない`, 'エンコーダーの足のはんだ（左の基板）']);
   if (st.ballMiss.length) ng.push([`ボール：${st.ballMiss.join('・')}が来ない`, 'FFC の両端の差し込みと向き（4 章）・ボールが艶のあるものか（0 章）']);
@@ -296,7 +296,7 @@ function judge() {
   if (st.viewNeeded && S.view === null) ng.push(['nice!view をまだ確かめていない', 'nice!view の欄のボタンを押します']);
   const box = $('result');
   if (!ng.length) {
-    box.className = 'ok'; box.innerHTML = '<h3>ALL OK</h3>全部の確認が済みました。 下の「③ 製品用のファームを書く」へ進みます';
+    box.className = 'ok'; box.innerHTML = '<h3>ALL OK</h3>全部の確認が済みました。下の「③ 製品用のファームを書く」へ進みます';
     $('step3').classList.remove('hidden'); setStep(3); $('step3').scrollIntoView({behavior: 'smooth'}); return;
   }
   box.className = 'ng';
@@ -309,7 +309,7 @@ const AUN44 = {usbVendorId: 0x1d50, usbProductId: 0x615e};
 async function open(port) {
   await port.open({baudRate: 115200});
   S.port = port; showStep(2); $('start').classList.add('hidden'); $('test').style.display = 'block';
-  log('右とつながりました。 テストを始めます');
+  log('右とつながりました。テストを始めます');
   const reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
   S.reader = reader;
   let buf = '';
@@ -322,9 +322,9 @@ async function open(port) {
 function showError(e) {
   showStep(2); $('test').style.display = 'none';
   $('startErr').textContent = e.name === 'NotFoundError'
-    ? 'aun44 が選ばれませんでした。 右の XIAO が USB でつながっているかを確かめ、もう一度押します'
+    ? 'aun44 が選ばれませんでした。右の XIAO が USB でつながっているかを確かめて、もう一度押してください'
     : e.name === 'NetworkError' || e.name === 'InvalidStateError'
-      ? 'ほかのタブ（またはアプリ）が右の XIAO とつながっています。 そのタブを閉じてから、このタブを再読み込みします'
+      ? 'ほかのタブ（またはアプリ）が右の XIAO とつながっています。そのタブを閉じてから、このタブを再読み込みしてください'
       : `つなげませんでした（${e.message}）`;
 }
 
@@ -365,11 +365,11 @@ async function toBootloader(errId) {
     const port = S.port ?? await navigator.serial.requestPort({filters: [AUN44]});
     await port.open({baudRate: 1200}); await port.close();
     S.port = null; S.lastAt = 0;
-    $(errId).style.color = 'var(--ok)'; $(errId).textContent = '書き込み待ちにしました。 数秒で XIAO-BOOT が出ます';
+    $(errId).style.color = 'var(--ok)'; $(errId).textContent = '書き込み待ちにしました。数秒で XIAO-BOOT が出ます';
   } catch (e) {
     $(errId).style.color = ''; $(errId).textContent = e.name === 'NotFoundError'
       ? 'aun44 が一覧に出ない場合は、右のリセットを 2 回続けて押して XIAO-BOOT を出します'
-      : `書き込み待ちにできませんでした（${e.message}）。 右のリセットを 2 回続けて押して XIAO-BOOT を出します`;
+      : `書き込み待ちにできませんでした（${e.message}）。右のリセットを 2 回続けて押して XIAO-BOOT を出します`;
   }
 }
 $('withView').onclick = () => pick('WITH');

@@ -6,7 +6,7 @@
  *   ├───┼───┼───┼───┼───┼───┤         ├───┼───┼───┼───┼───┼───┤
  *   │Sft│ Z │ X │ C │ V │ B │         │ N │ M │ , │ . │ / │ = │
  *   └───┴───┼───┼───┼───┼───┼───┐ ┌───┼───┼───┴───┘ ● ┌───┴───┘
- *           │Alt│ ◇ │Esc│Spc│NUM│ │BS │Ret│ Trackball │Sft│
+ *           │Alt│ ◇ │NUM│Spc│Esc│ │BS │Ret│ Trackball │Sft│
  *           └───┴───┴───┴───┴───┘ └───┴───┘           └───┘
  */
 
@@ -18,6 +18,11 @@
 #include <behaviors/runtime-sensor-rotate.dtsi>
 
 #include "aun44_positions.h"
+
+/* 右の内側のキー（nice!view ありの配列）。 nice!view なしの右は aun44_right_main.overlay で差し替える */
+#ifndef RIGHT_INNER
+#define RIGHT_INNER &kp B
+#endif
 
 /* レイヤー番号は boards/shields/aun44/aun44.dtsi にある。 */
 
@@ -115,8 +120,8 @@
 			bindings = <
 			&kp TAB    &kp Q  &kp W  &kp E  &kp R  &kp T                 &kp Y  &kp U  &kp I      &kp O    &kp P     &kp SQT
 			&kp LCTRL  &kp A  &kp S  &kp D  &kp F  &kp G                 &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp MINUS
-			&kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B    &kp RSHFT    &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp EQUAL
-			     &kp LALT  &kp LGUI  &kp ESC  &kp SPACE  &mo NUM    &kp BSPC  &kp RET
+			&kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B    RIGHT_INNER  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp EQUAL
+			     &kp LALT  &kp LGUI  &mo NUM  &kp SPACE  &kp ESC    &kp BSPC  &kp RET
 			>;
 			sensor-bindings = <&rsr_vol>;
 		};

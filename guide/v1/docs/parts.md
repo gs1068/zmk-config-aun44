@@ -32,15 +32,15 @@
 
 | 部品 | 数 | 購入先 | 備考 |
 |---|---|---|---|
-| **XIAO nRF52840 Plus** | 2 | beekeeb ／ 遊舎工房 など | 無印では動きません |
-| キースイッチ（Kailh Choc V2） | 44 | 遊舎工房 など | Lofree 系も使えます。 Choc V1 は使えません |
+| **XIAO nRF52840 Plus** | 2 | 例：[遊舎工房](https://shop.yushakobo.jp/products/10946) | 無印では動きません |
+| キースイッチ（Kailh Choc V2） | 44 | 遊舎工房 など | Lofree 系も使えますが、Choc V1 は使えません |
 | キーキャップ（17 mm ピッチ用・MX ステム） | 44 | 例：[shell-caps](https://booth.pm/ja/items/8153465) | 16.5 mm 角以下のもの |
-| LiPo 電池 | 2 | — | [電池の条件](battery.md#spec) |
-| ボール（19 mm） | 1 | — | **表面に艶のある**もの。 艶のない球は読み取れません |
+| LiPo 電池 | 2 | 例：[Amazon](https://www.amazon.co.jp/dp/B0CKRBTW8Z) | [電池の条件](battery.md#spec) |
+| ボール（19 mm） | 1 | 例：[遊舎工房](https://shop.yushakobo.jp/products/18544) | **表面に艶のある**もの。艶のない球は読み取れません |
 | 滑り止め（お好みで） | — | 例：[GRIPLUS ヘキサゴン はがきサイズ](https://www.amazon.co.jp/dp/B0CSK5QDWN) | 底板の裏に貼ります |
 | USB-C ケーブル | 2 | — | データ通信ができるもの |
-| パソコン | 1 | — | Windows か Mac。 ブラウザは Chrome か Edge |
-| nice!view（任意） | 1 | [Typeractive](https://typeractive.xyz/products/nice-view) | ピンヘッダーは nice!view に付いてきます。 [右の配列を選ぶ](niceview.md) |
+| パソコン | 1 | — | Windows か Mac。ブラウザは Chrome か Edge |
+| nice!view（任意） | 1 | [Typeractive](https://typeractive.xyz/products/nice-view) | ピンヘッダーは nice!view に付いてきます。[右の配列を選ぶ](niceview.md) |
 
 ## 工具
 
@@ -49,7 +49,7 @@
 | はんだごて | 温度を調整できるものがおすすめ | 必要 |
 | こて台 | スポンジかクリーナー付き | 必要 |
 | はんだ | 0.6〜0.8 mm の糸はんだ（有鉛） | 必要 |
-| ピンセット | 先が金属のもの。 確認でソケットの穴をつなぎます | 必要 |
+| ピンセット | 先が金属のもの。確認でソケットの穴をつなぐのに使います | 必要 |
 | キースイッチプラー | ケースを開けるとき | おすすめ |
 | マスキングテープ | 部品の仮止め | 必要 |
 | 精密ドライバー | プラス #0 | 必要 |
@@ -59,7 +59,7 @@
 | はんだ吸い取り線 | つながったはんだを取る | おすすめ |
 | 無水エタノールと綿棒 | フラックス・ボール・レンズの掃除 | おすすめ |
 | ルーペ | はんだの確認 | おすすめ |
-| テスター | 直流電圧と導通。 [テスターで確かめる](tester.md) | 任意 |
+| テスター | 直流電圧と導通。[テスターで確かめる](tester.md) | 任意 |
 | 耐熱マット | 作業台の保護 | おすすめ |
 | 精密マイナスドライバー | 磁石を外すとき | 任意 |
 | 細いピン | ケースに組んだあとのリセット | 任意 |
