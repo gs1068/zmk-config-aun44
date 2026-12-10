@@ -105,3 +105,11 @@ def test_ガイドは自分の版の置き場だけを指す(guide: Path) -> Non
         if m != guide.name
     ]
     assert not other, "版ごとのガイドは、ほかの版の置き場を指さない\n" + "\n".join(other)
+
+
+def test_READMEの写真はいちばん新しい版のガイドの絵() -> None:
+    latest = max(GUIDES, key=lambda g: int(g.name.removeprefix("v")))
+    hero = f"{latest.relative_to(ROOT)}/docs/img/3d-hero.jpg"
+    assert f"]({hero})" in read(ROOT / "README.md"), (
+        f"README の写真は {hero} を使う。 写しを置くと形を変えたときに古いまま残る"
+    )
