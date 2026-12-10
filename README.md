@@ -18,18 +18,20 @@
 44 キーの格子配列に、右手の親指で転がす 19 mm のトラックボールを載せ、ZMK で左右とも無線で動きます。
 左右は裏面同士を磁石で貼り合わせて持ち運べます。
 
-<p align="center">
-  <img src="docs/img/splash-ball.gif" width="260" alt="ボール">
-  <img src="docs/img/splash-breakout.gif" width="260" alt="44 キー崩し">
-  <img src="docs/img/splash-slot.gif" width="260" alt="スロット">
-  <img src="docs/img/splash-particles.gif" width="260" alt="粒">
-  <img src="docs/img/splash-keys.gif" width="260" alt="キー">
-  <img src="docs/img/splash-glitch.gif" width="260" alt="起動ログ">
-</p>
-<p align="center">
-  <img src="docs/img/splash-jackpot.gif" width="400" alt="当たり（1/44）">
-  <img src="docs/img/status.png" width="400" alt="ふだんの画面">
-</p>
+## 画面（右の nice!view）
+
+| 起動するたびに、6 種から 1 つ | | |
+|:-:|:-:|:-:|
+| <img src="docs/img/splash-ball.gif" width="260" alt="ボール"> | <img src="docs/img/splash-breakout.gif" width="260" alt="44 キー崩し"> | <img src="docs/img/splash-slot.gif" width="260" alt="スロット"> |
+| <img src="docs/img/splash-particles.gif" width="260" alt="粒"> | <img src="docs/img/splash-keys.gif" width="260" alt="キー"> | <img src="docs/img/splash-glitch.gif" width="260" alt="起動ログ"> |
+
+| 起動の当たり（44 回に 1 回） | ふだん（レイヤー・接続先・左右の電池） |
+|:-:|:-:|
+| <img src="docs/img/splash-jackpot.gif" width="400" alt="当たり"> | <img src="docs/img/status.png" width="400" alt="ふだんの画面"> |
+
+| 使わずに置くと寝る（キーで起きる） | 左右を重ねると寝る | 重ねている間 | 離すと起きる |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/img/screen-sleep.png" width="200" alt="寝た画面"> | <img src="docs/img/splash-meet.gif" width="200" alt="重ねたとき"> | <img src="docs/img/splash-rest.gif" width="200" alt="重ねて寝ている間"> | <img src="docs/img/splash-part.gif" width="200" alt="離して起きたとき"> |
 
 ## 始める
 
