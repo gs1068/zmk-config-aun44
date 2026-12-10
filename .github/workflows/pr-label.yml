@@ -1,8 +1,7 @@
 name: PR label
 
-# fork からの PR にもラベルを書けるよう pull_request_target で動かす。 PR 側のコードは取り出さない
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  pull_request:
     types: [opened, reopened, synchronize, edited, labeled, unlabeled, ready_for_review]
 
 concurrency:
