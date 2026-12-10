@@ -109,7 +109,8 @@ def test_ガイドは自分の版の置き場だけを指す(guide: Path) -> Non
 
 def test_READMEの写真はいちばん新しい版のガイドの絵() -> None:
     latest = max(GUIDES, key=lambda g: int(g.name.removeprefix("v")))
-    hero = f"{latest.relative_to(ROOT)}/docs/img/3d-hero.jpg"
-    assert f"]({hero})" in read(ROOT / "README.md"), (
-        f"README の写真は {hero} を使う。 写しを置くと形を変えたときに古いまま残る"
-    )
+    for name in ("3d-hero.jpg", "3d-hero-main.jpg"):
+        hero = f"{latest.relative_to(ROOT)}/docs/img/{name}"
+        assert f"]({hero})" in read(ROOT / "README.md"), (
+            f"README の写真は {hero} を使う。 写しを置くと形を変えたときに古いまま残る"
+        )
