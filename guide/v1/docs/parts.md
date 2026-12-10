@@ -32,11 +32,11 @@
 
 | 部品 | 数 | 購入先 | 備考 |
 |---|---|---|---|
-| **XIAO nRF52840 Plus** | 2 | beekeeb ／ 遊舎工房 など | 無印では動きません |
+| **XIAO nRF52840 Plus** | 2 | 例：[遊舎工房](https://shop.yushakobo.jp/products/10946) | 無印では動きません |
 | キースイッチ（Kailh Choc V2） | 44 | 遊舎工房 など | Lofree 系も使えますが、Choc V1 は使えません |
 | キーキャップ（17 mm ピッチ用・MX ステム） | 44 | 例：[shell-caps](https://booth.pm/ja/items/8153465) | 16.5 mm 角以下のもの |
-| LiPo 電池 | 2 | — | [電池の条件](battery.md#spec) |
-| ボール（19 mm） | 1 | — | **表面に艶のある**もの。艶のない球は読み取れません |
+| LiPo 電池 | 2 | 例：[Amazon](https://www.amazon.co.jp/dp/B0CKRBTW8Z) | [電池の条件](battery.md#spec) |
+| ボール（19 mm） | 1 | 例：[遊舎工房](https://shop.yushakobo.jp/products/18544) | **表面に艶のある**もの。艶のない球は読み取れません |
 | 滑り止め（お好みで） | — | 例：[GRIPLUS ヘキサゴン はがきサイズ](https://www.amazon.co.jp/dp/B0CSK5QDWN) | 底板の裏に貼ります |
 | USB-C ケーブル | 2 | — | データ通信ができるもの |
 | パソコン | 1 | — | Windows か Mac。ブラウザは Chrome か Edge |
