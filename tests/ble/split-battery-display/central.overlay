@@ -1,0 +1,63 @@
+/* ZMK_MOCK_* の最後の数は、次の出来事までの ms。 */
+
+#include <dt-bindings/zmk/kscan_mock.h>
+
+&kscan {
+    events = <
+        ZMK_MOCK_RELEASE(1,1,3000)
+        ZMK_MOCK_PRESS(0,0,1000)
+        ZMK_MOCK_PRESS(0,1,1000)
+        ZMK_MOCK_RELEASE(0,1,1000)
+        ZMK_MOCK_RELEASE(0,0,1000)
+        ZMK_MOCK_PRESS(1,0,1000)
+        ZMK_MOCK_RELEASE(1,0,1000)
+    >;
+};
+
+/ {
+    chosen {
+        zmk,battery = &test_battery;
+        zephyr,display = &test_display;
+    };
+
+    status_screen {
+        compatible = "aun44,status-screen";
+        /* nrf52_bsim.keymap の番号。 キーマップの #define はここからは見えない。 */
+        mouse-layer = <2>;
+        scroll-layer = <3>;
+        right-charge = <&test_charge>;
+        left-charge = <&left_charge>;
+    };
+
+    test_charge: test_charge {
+        compatible = "aun44,test-charge";
+        states = <1 2>;
+        at-ms = <12000 18000>;
+    };
+
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        left_charge: left_charge@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+        };
+    };
+
+    test_battery: test_battery {
+        compatible = "aun44,test-battery";
+        levels = <100 100 100 100 99>;
+    };
+
+    test_sleep: test_sleep {
+        compatible = "aun44,test-sleep";
+        at-ms = <40000>;
+    };
+
+    test_display: test_display {
+        compatible = "aun44,test-display";
+        width = <160>;
+        height = <68>;
+    };
+};

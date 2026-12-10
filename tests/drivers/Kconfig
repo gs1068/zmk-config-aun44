@@ -1,0 +1,27 @@
+config AUN44_TEST_BATTERY
+	bool
+	default y
+	depends on DT_HAS_AUN44_TEST_BATTERY_ENABLED
+	select SENSOR
+
+config AUN44_TEST_DISPLAY
+	bool
+	default y
+	depends on DT_HAS_AUN44_TEST_DISPLAY_ENABLED
+	select DISPLAY
+
+config AUN44_TEST_DISCONNECT
+	bool
+	default y
+	depends on DT_HAS_AUN44_TEST_DISCONNECT_ENABLED && BT_CONN
+
+config AUN44_TEST_SLEEP
+	bool
+	default y
+	depends on DT_HAS_AUN44_TEST_SLEEP_ENABLED
+
+config AUN44_TEST_CHARGE
+	bool
+	default y
+	depends on DT_HAS_AUN44_TEST_CHARGE_ENABLED
+	select INPUT

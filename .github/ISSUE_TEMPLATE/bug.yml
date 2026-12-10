@@ -1,0 +1,41 @@
+name: ファームの不具合
+description: ファームが説明どおりに動かない
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        いただいた Issue にはすべて目を通しますが、お返事できないこともあります。
+        組み立ての質問に個別にお答えするのは難しいので、先に [困ったとき](https://gs1068.github.io/zmk-config-aun44/v1/trouble/) を見ていただけると助かります。
+  - type: input
+    id: version
+    attributes:
+      label: ファームの版
+      description: Releases のタグ（例：v0.2.0）
+    validations:
+      required: true
+  - type: dropdown
+    id: right
+    attributes:
+      label: 右に書き込んだファーム
+      options:
+        - aun44_right_WITH_niceview
+        - aun44_right_NO_niceview
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+      description: 何をしたら、何が起きたか
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待したこと
+  - type: input
+    id: host
+    attributes:
+      label: つないだ機器と OS
+      placeholder: MacBook Air / macOS 15

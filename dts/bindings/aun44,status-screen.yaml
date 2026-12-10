@@ -1,0 +1,22 @@
+description: |
+  nice!view の画面（src/status_screen.c）に、ボールのモードを決めるレイヤーを教える。
+  この 2 枚はキーのレイヤーとして出さず、ボールのモードの欄で出す。
+
+compatible: "aun44,status-screen"
+
+include: base.yaml
+
+properties:
+  mouse-layer:
+    type: int
+    required: true
+    description: ボールを転がすと一時的に入るレイヤー。表示しない
+  scroll-layer:
+    type: int
+    required: true
+  right-charge:
+    type: phandle
+    description: 右の充電の状態を出す入力（aun44,charge-state）。無ければ出さない
+  left-charge:
+    type: phandle
+    description: 左の充電の状態を右へ中継した入力（zmk,input-split）。無ければ出さない

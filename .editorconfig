@@ -1,0 +1,25 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{c,h}]
+indent_style = space
+indent_size = 4
+
+# devicetree はインデントを決めない。 1 つのファイルに空白 4 つ（自動生成）とタブが入る
+
+[{Kconfig,Kconfig.*}]
+indent_style = tab
+
+[*.{py,yml,yaml,toml,md}]
+indent_style = space
+
+[*.py]
+indent_size = 4
+
+[*.{yml,yaml}]
+indent_size = 2

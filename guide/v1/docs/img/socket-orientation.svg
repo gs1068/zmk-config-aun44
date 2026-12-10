@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200.00mm" height="340.00mm" viewBox="0.00 0.00 1200.00 340.00">
+<style>
+text{font-family:'Hiragino Sans','Noto Sans JP',sans-serif;fill:#222}
+.title{font-size:22px;font-weight:bold}
+.frame-ok{fill:#f1f8e9;stroke:#7cb342;stroke-width:2}
+.frame-ng{fill:#ffebee;stroke:#e57373;stroke-width:2}
+.icon-ok{fill:#43a047}
+.icon-ng{fill:#e53935}
+.mark{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.heading-ok{font-size:17px;font-weight:bold;fill:#2e7d32}
+.heading-ng{font-size:17px;font-weight:bold;fill:#c62828}
+.note-ok{font-size:13px;fill:#33691e}
+.note-ng{font-size:13px;fill:#b71c1c}
+.view{font-size:11px;fill:#666}
+.board{fill:#fff;stroke:#bdbdbd;stroke-width:1}
+
+.land{fill:#e0b13a;stroke:#9a7400;stroke-width:0.8}
+.hole{fill:#455a64}
+.silk{fill:none;stroke:#111;stroke-width:1.6;stroke-linejoin:round}
+.body{fill:#37474f;stroke:#263238;stroke-width:0.8}
+.tin{fill:#cfd8dc;stroke:#78909c;stroke-width:0.8}
+.tin-off{fill:#cfd8dc;stroke:#e53935;stroke-width:2.2}
+.over{fill:#e53935;fill-opacity:0.85;stroke:#b71c1c;stroke-width:0.8}
+.pcb{fill:#fafafa;stroke:#9e9e9e;stroke-width:1}
+.solder{fill:#b0bec5;stroke:#78909c;stroke-width:0.8}
+.gap{fill:none;stroke:#e53935;stroke-width:2.2}
+.cue{fill:none;stroke:#1565c0;stroke-width:2;stroke-dasharray:4 3}
+.cue-text{font-size:11px;font-weight:bold;fill:#1565c0}
+.cue-silk{fill:none;stroke:#111;stroke-width:2;stroke-dasharray:4 3}
+.silk-text{font-size:11px;font-weight:bold;fill:#111}
+</style>
+  <text class="title" x="24.00" y="36.00">ソケットの置き方</text>
+  <rect class="frame-ok" x="10.00" y="50.00" width="280.00" height="280.00" rx="14.00"/>
+  <circle class="icon-ok" cx="42.00" cy="82.00" r="18.00"/>
+  <path class="mark" d="M33.00,82.00 L39.00,89.00 L51.00,75.00"/>
+  <text class="heading-ok" x="70.00" y="89.00">この形にする</text>
+  <text class="view" x="30.00" y="110.00">裏から見る</text>
+  <rect class="board" x="18.00" y="125.33" width="264.00" height="151.34" rx="7.00"/>
+  <path class="land" d="M80.87,199.54 L43.56,199.54 L43.56,236.12 L80.87,236.12 Z"/>
+  <path class="land" d="M256.44,167.35 L219.13,167.35 L219.13,203.93 L256.44,203.93 Z"/>
+  <circle class="hole" cx="113.42" cy="216.36" r="22.31"/>
+  <circle class="hole" cx="186.58" cy="185.64" r="22.31"/>
+  <path class="tin" d="M113.42,203.19 L53.80,203.19 L53.80,229.53 L113.42,229.53 Z"/>
+  <path class="tin" d="M246.20,172.47 L186.58,172.47 L186.58,198.81 L246.20,198.81 Z"/>
+  <path class="body" d="M80.14,193.98 L91.91,183.08 L118.84,183.08 L134.64,176.86 L146.78,165.88 L150.44,157.40 L156.58,150.89 L208.96,150.89 L215.84,154.18 L219.86,161.06 L219.86,209.78 L215.84,216.36 L208.96,218.92 L160.24,218.92 L154.10,223.24 L150.44,230.56 L149.27,239.04 L138.29,251.11 L91.91,251.11 L80.14,240.21 Z"/>
+  <path class="silk" d="M80.14,193.98 L91.91,183.08 L118.84,183.08 L134.64,176.86 L146.78,165.88 L150.44,157.40 L156.58,150.89 L208.96,150.89 L215.84,154.18 L219.86,161.06 L219.86,209.78 L215.84,216.36 L208.96,218.92 L160.24,218.92 L154.10,223.24 L150.44,230.56 L149.27,239.04 L138.29,251.11 L91.91,251.11 L80.14,240.21 Z"/>
+  <circle class="cue" cx="113.42" cy="216.36" r="38.04"/>
+  <text class="cue-text" x="113.42" y="266.40" text-anchor="middle">八角形どうしが重なる</text>
+  <text class="note-ok" x="30.00" y="312.00">線とソケットの八角形を重ねる</text>
+  <rect class="frame-ng" x="310.00" y="50.00" width="280.00" height="280.00" rx="14.00"/>
+  <circle class="icon-ng" cx="342.00" cy="82.00" r="18.00"/>
+  <line class="mark" x1="334.00" y1="74.00" x2="350.00" y2="90.00"/>
+  <line class="mark" x1="350.00" y1="74.00" x2="334.00" y2="90.00"/>
+  <text class="heading-ng" x="370.00" y="89.00">逆向き</text>
+  <text class="view" x="330.00" y="110.00">裏から見る</text>
+  <rect class="board" x="318.00" y="125.33" width="264.00" height="151.34" rx="7.00"/>
+  <path class="land" d="M380.87,199.54 L343.56,199.54 L343.56,236.12 L380.87,236.12 Z"/>
+  <path class="land" d="M556.44,167.35 L519.13,167.35 L519.13,203.93 L556.44,203.93 Z"/>
+  <circle class="hole" cx="413.42" cy="216.36" r="22.31"/>
+  <circle class="hole" cx="486.58" cy="185.64" r="22.31"/>
+  <path class="tin" d="M413.42,203.19 L353.80,203.19 L353.80,229.53 L413.42,229.53 Z"/>
+  <path class="tin" d="M546.20,172.47 L486.58,172.47 L486.58,198.81 L546.20,198.81 Z"/>
+  <path class="body" d="M519.86,208.02 L508.09,218.92 L481.16,218.92 L465.36,225.14 L453.22,236.12 L449.56,244.60 L443.42,251.11 L391.04,251.11 L384.16,247.82 L380.14,240.94 L380.14,192.22 L384.16,185.64 L391.04,183.08 L439.76,183.08 L445.90,178.76 L449.56,171.44 L450.73,162.96 L461.71,150.89 L508.09,150.89 L519.86,161.79 Z"/>
+  <path class="over" d="M465.36,225.14 L453.22,236.12 L449.56,244.60 L443.42,251.11 L438.29,251.11 L449.27,239.04 L450.44,230.56 L454.10,223.24 L460.24,218.92 L481.16,218.92 L465.36,225.14 Z"/>
+  <path class="over" d="M391.04,251.11 L384.16,247.82 L380.14,240.94 L380.14,240.21 L391.91,251.11 L391.04,251.11 Z"/>
+  <path class="over" d="M380.14,192.22 L384.16,185.64 L391.04,183.08 L391.91,183.08 L380.14,193.98 L380.14,192.22 Z"/>
+  <path class="silk" d="M380.14,193.98 L391.91,183.08 L418.84,183.08 L434.64,176.86 L446.78,165.88 L450.44,157.40 L456.58,150.89 L508.96,150.89 L515.84,154.18 L519.86,161.06 L519.86,209.78 L515.84,216.36 L508.96,218.92 L460.24,218.92 L454.10,223.24 L450.44,230.56 L449.27,239.04 L438.29,251.11 L391.91,251.11 L380.14,240.21 Z"/>
+  <circle class="cue-silk" cx="413.42" cy="216.36" r="38.04"/>
+  <text class="silk-text" x="413.42" y="266.40" text-anchor="middle">線の八角形</text>
+  <circle class="cue" cx="486.58" cy="185.64" r="38.04"/>
+  <text class="cue-text" x="486.58" y="141.60" text-anchor="middle">ソケットの八角形</text>
+  <text class="note-ng" x="330.00" y="312.00">八角形が線の反対の端に来る</text>
+  <rect class="frame-ng" x="610.00" y="50.00" width="280.00" height="280.00" rx="14.00"/>
+  <circle class="icon-ng" cx="642.00" cy="82.00" r="18.00"/>
+  <line class="mark" x1="634.00" y1="74.00" x2="650.00" y2="90.00"/>
+  <line class="mark" x1="650.00" y1="74.00" x2="634.00" y2="90.00"/>
+  <text class="heading-ng" x="670.00" y="89.00">片側が浮いている</text>
+  <text class="view" x="630.00" y="110.00">横から見る</text>
+  <rect class="board" x="626.00" y="114.00" width="248.00" height="174.00" rx="7.00"/>
+  <path class="pcb" d="M626.00,233.30 L874.00,233.30 L874.00,217.35 L626.00,217.35 Z"/>
+  <path class="land" d="M645.14,217.35 L685.81,217.35 L685.81,214.95 L645.14,214.95 Z"/>
+  <path class="land" d="M814.19,217.35 L854.86,217.35 L854.86,214.95 L814.19,214.95 Z"/>
+  <path class="body" d="M673.34,211.47 L824.51,192.91 L821.01,164.42 L669.84,182.98 Z"/>
+  <path class="tin" d="M644.85,214.97 L673.34,211.47 L669.74,182.19 L641.25,185.69 Z"/>
+  <path class="tin" d="M824.51,192.91 L853.01,189.41 L849.41,160.13 L820.92,163.63 Z"/>
+  <path class="solder" d="M645.14,214.95 L630.78,214.95 L645.14,200.60 Z"/>
+  <path class="gap" d="M853.01,214.95 L853.01,189.41"/>
+  <text class="note-ng" x="630.00" y="312.00">浮いた側にはんだが付かない</text>
+  <rect class="frame-ng" x="910.00" y="50.00" width="280.00" height="280.00" rx="14.00"/>
+  <circle class="icon-ng" cx="942.00" cy="82.00" r="18.00"/>
+  <line class="mark" x1="934.00" y1="74.00" x2="950.00" y2="90.00"/>
+  <line class="mark" x1="950.00" y1="74.00" x2="934.00" y2="90.00"/>
+  <text class="heading-ng" x="970.00" y="89.00">斜め・ずれ</text>
+  <text class="view" x="930.00" y="110.00">裏から見る</text>
+  <rect class="board" x="918.00" y="125.33" width="264.00" height="151.34" rx="7.00"/>
+  <path class="land" d="M980.87,199.54 L943.56,199.54 L943.56,236.12 L980.87,236.12 Z"/>
+  <path class="land" d="M1156.44,167.35 L1119.13,167.35 L1119.13,203.93 L1156.44,203.93 Z"/>
+  <circle class="hole" cx="1013.42" cy="216.36" r="22.31"/>
+  <circle class="hole" cx="1086.58" cy="185.64" r="22.31"/>
+  <path class="tin-off" d="M1006.26,204.66 L948.41,219.09 L954.78,244.64 L1012.63,230.22 Z"/>
+  <path class="tin-off" d="M1127.66,142.73 L1069.81,157.15 L1076.18,182.71 L1134.03,168.28 Z"/>
+  <path class="body" d="M971.73,203.77 L980.52,190.35 L1006.65,183.83 L1020.47,173.98 L1029.60,160.39 L1031.10,151.27 L1035.49,143.47 L1086.31,130.80 L1093.78,132.33 L1099.35,138.03 L1111.13,185.30 L1108.82,192.66 L1102.77,196.81 L1055.49,208.60 L1050.58,214.27 L1048.80,222.26 L1049.71,230.77 L1041.99,245.14 L996.98,256.36 L982.92,248.63 Z"/>
+  <path class="over" d="M980.52,190.35 L985.36,189.14 L980.14,193.98 L980.14,237.47 L971.73,203.77 L980.52,190.35 Z"/>
+  <path class="over" d="M1020.47,173.98 L1029.60,160.39 L1031.10,151.27 L1035.49,143.47 L1086.31,130.80 L1093.78,132.33 L1099.35,138.03 L1102.55,150.89 L1056.58,150.89 L1050.44,157.40 L1046.78,165.88 L1034.64,176.86 L1018.84,183.08 L1007.71,183.08 L1020.47,173.98 Z"/>
+  <path class="over" d="M996.98,256.36 L982.92,248.63 L981.02,241.03 L991.91,251.11 L1018.03,251.11 L996.98,256.36 Z"/>
+  <path class="silk" d="M980.14,193.98 L991.91,183.08 L1018.84,183.08 L1034.64,176.86 L1046.78,165.88 L1050.44,157.40 L1056.58,150.89 L1108.96,150.89 L1115.84,154.18 L1119.86,161.06 L1119.86,209.78 L1115.84,216.36 L1108.96,218.92 L1060.24,218.92 L1054.10,223.24 L1050.44,230.56 L1049.27,239.04 L1038.29,251.11 L991.91,251.11 L980.14,240.21 Z"/>
+  <text class="note-ng" x="930.00" y="312.00">端子が金色の四角から外れる</text>
+</svg>

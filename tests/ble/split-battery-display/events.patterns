@@ -1,0 +1,9 @@
+s/^d_01: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: zmk_battery_update: (Setting BAS GATT battery level to [0-9]+)\.$/left   \1/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: zmk_battery_update: (Setting BAS GATT battery level to [0-9]+)\.$/right  \1/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: split_central_battery_level_[a-z]+_func: (Battery level: [0-9]+)$/right  from left: \1/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: split_central_disconnected: Disconnected: .*$/right  left disconnected/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: split_central_connected: Connected: .*$/right  left connected/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: zmk_hid_indicators_process_report: (Update HID indicators: .*)$/right  from host: \1/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: zmk_keymap_apply_position_state: (layer_id: [0-9]+ position: [0-9]+), .*$/right  key \1/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> aun44_status: [a-z_]+: (screen: .*)$/right  \1/p
+s/^d_00: @[0-9:.]+  (frame .*)$/right  \1/p

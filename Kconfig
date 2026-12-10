@@ -1,0 +1,124 @@
+config AUN44_STATUS_SCREEN
+	bool "nice!view にレイヤー・ボールのモード・接続先・Caps Lock・左右の電池残量を出す"
+	default y
+	depends on ZMK_DISPLAY && ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+	depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_BLE
+	depends on DT_HAS_AUN44_STATUS_SCREEN_ENABLED
+	# 左の残量を BLE で取り寄せる。無いと画面のコードがリンクできない。
+	select ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+	select ZMK_HID_INDICATORS
+	select LV_USE_LABEL
+	select LV_FONT_MONTSERRAT_24
+	select LV_FONT_MONTSERRAT_14
+	select LV_FONT_MONTSERRAT_12
+	select LV_FONT_MONTSERRAT_10
+
+config AUN44_CHECK
+	bool "組み立て途中の確認。 キー・エンコーダー・ボール・電池を USB のシリアルへ送り、nice!view に市松模様を出す"
+	default n
+	depends on ZMK_SPLIT_ROLE_CENTRAL
+	select ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+
+config AUN44_STATUS_SCREEN_I1_THRESHOLD
+	int "白黒 1 ビットに落とすとき、文字の画素を残す明るさのしきい値（0〜254）"
+	default 95
+	range 0 254
+	depends on AUN44_STATUS_SCREEN
+	help
+	  LVGL の既定の 127 では 12px の字の線が途切れる。 95 は 10〜24px の字が途切れない値（tests/ble）。
+
+config AUN44_FW_VERSION
+	string "起動の画面に出す版。 空ならビルドのときに git describe で決める"
+	default ""
+	depends on AUN44_STATUS_SCREEN
+	help
+	  tests/ble は、コミットごとに画面の絵が変わらないよう固定の値を入れる。
+
+config AUN44_SPLASH_OPENING
+	int "起動の演出の番号（-1 なら起動ごとに乱数で選ぶ）"
+	default -1
+	range -1 6
+	depends on AUN44_STATUS_SCREEN
+	help
+	  番号は src/splash.h の enum splash_opening。 tests/ble は 1 本に固定する。
+
+config AUN44_CHARGE_STATE
+	bool "USB と充電 IC の合図を読み、充電の状態を入力として出す（左は右へ中継する）"
+	default y
+	depends on SOC_NRF52840
+	depends on DT_HAS_AUN44_CHARGE_STATE_ENABLED
+	select INPUT
+
+config AUN44_STATUS_LED
+	bool "RGB LED で充電（USB のあいだ）と電池の残量（起動時・&bat_led・少ないとき）を出す"
+	default y
+	depends on AUN44_CHARGE_STATE
+	depends on ZMK_BATTERY_REPORTING
+	depends on $(dt_nodelabel_enabled,led0) && $(dt_nodelabel_enabled,led1)
+
+config AUN44_INPUT_PROCESSOR_ACCEL
+	bool "ボールの速さで移動量に倍率を掛ける入力プロセッサ"
+	default y
+	depends on DT_HAS_AUN44_INPUT_PROCESSOR_ACCEL_ENABLED
+
+config AUN44_SPLIT_IDLE
+	bool "触っていない間、左右の接続の間隔を段階的に伸ばす（7.5 → 60 ms・触ったら戻す）"
+	default y
+	depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_SPLIT_BLE
+
+config AUN44_RADIO_BACKOFF
+	bool "相手が見つからないまま 30 秒たったら、左を探す・パソコンを呼ぶ頻度を落とす"
+	default y
+	depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_BLE
+
+config AUN44_FLASH_SLEEP
+	bool "使っていない外付けフラッシュ（P25Q16H）を起動したらすぐ眠らせる"
+	default y
+	depends on PM_DEVICE
+	depends on $(dt_nodelabel_enabled,p25q16h)
+
+config AUN44_ENCODER_SLEEP
+	bool "ディープスリープの前にエンコーダーのプルアップを外す"
+	default y
+	depends on ZMK_SLEEP
+	depends on $(dt_nodelabel_enabled,left_encoder)
+
+config AUN44_UF2_TOUCH
+	bool "USB のシリアルを 1200 bps にされたら UF2 のブートローダーに入る（task flash）"
+	default y
+	depends on USB_CDC_ACM
+	depends on RETENTION_BOOT_MODE
+	select CDC_ACM_DTE_RATE_CALLBACK_SUPPORT
+
+config AUN44_SLEEP_TRACE
+	bool "何が寝るのを邪魔しているか（入力・VBUS の瞬き・接続の間隔）を USB のログに出す"
+	# 計測用のファーム（task build:diag -- sleep）だけで入れる。本番には入れない。
+	depends on ZMK_USB_LOGGING
+
+config AUN44_SPLIT_IDLE_ON_USB
+	bool "USB に挿したままでも左右の接続の間隔を伸ばす（src/split_idle.c を USB のログで確かめる）"
+	# 計測用のファーム（task build:diag -- idle）だけで入れる。本番には入れない。
+	depends on AUN44_SPLIT_IDLE
+
+config AUN44_STACK_SLEEP
+	bool "左右を磁石で背中合わせに重ねたら、ホール素子で知ってすぐ寝る"
+	default y
+	depends on ZMK_SLEEP
+	depends on DT_HAS_AUN44_STACK_SENSE_ENABLED
+	select ZMK_PM_SOFT_OFF
+	select RETAINED_MEM
+
+config AUN44_CHARGE_TRACE
+	bool "充電まわりの信号（VBUS・CHG・電池の電圧）を USB のログに出す"
+	# 計測用のファーム（task build:diag -- trace）だけで入れる。本番には入れない。
+	depends on ZMK_USB_LOGGING
+	depends on SOC_NRF52840
+
+rsource "tests/drivers/Kconfig"
+
+# ボールのセンサー（src/paw3222.c・sekigon-gonnoc/zmk-driver-paw3222 の写し）。
+menuconfig PAW3222
+	bool "PAW3222 mouse optical sensor"
+	select SPI
+	help
+	  Enable PAW3222 mouse optical sensor.

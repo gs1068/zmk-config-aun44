@@ -1,0 +1,12 @@
+#include "aun44_right.overlay"
+
+/ {
+	chosen {
+		zmk,physical-layout = &aun44_main_layout;
+		/delete-property/ zephyr,display;
+	};
+};
+
+&spi1 {
+	status = "disabled";
+};

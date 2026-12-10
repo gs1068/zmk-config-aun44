@@ -1,0 +1,13 @@
+description: |
+  左右を裏面の磁石で背中合わせに重ねたことを知るホール素子（オープンドレイン・磁石があると LOW）。
+  重ねると寝て、離すと起きる（src/stack_sleep.c）。
+
+compatible: "aun44,stack-sense"
+
+include: base.yaml
+
+properties:
+  gpios:
+    type: phandle-array
+    required: true
+    description: ホール素子の出力。 重なっているとき（磁石があるとき）にアクティブ（GPIO_ACTIVE_LOW）

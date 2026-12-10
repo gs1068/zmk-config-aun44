@@ -1,0 +1,64 @@
+/* 下の「自動生成」のブロックは手で書き換えない。 */
+
+#include "aun44.dtsi"
+
+/* 左半体 — 自動生成（設計の側で基板から・aun44 L rev1）
+   XIAO nRF52840 Plus（GPIO 19本）前提。74HC595 は使わない。 */
+/ {
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;    /* 既定は n。無いとディープスリープから打鍵で復帰できない */
+        row-gpios =
+                  <&xiao_d 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+                , <&xiao_d 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+                , <&xiao_d 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+                , <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+                ;
+        col-gpios =
+                  <&xiao_d 0 GPIO_ACTIVE_HIGH>
+                , <&gpio0 15 GPIO_ACTIVE_HIGH>
+                , <&xiao_d 1 GPIO_ACTIVE_HIGH>
+                , <&gpio0 19 GPIO_ACTIVE_HIGH>
+                , <&gpio1 1 GPIO_ACTIVE_HIGH>
+                , <&xiao_d 6 GPIO_ACTIVE_HIGH>
+                , <&xiao_d 10 GPIO_ACTIVE_HIGH>
+                ;
+    };
+};
+
+/* エンコーダーは左にしか無い。ノードの定義は共通側にある */
+&left_encoder { status = "okay"; };
+
+/* spi2: P1.14 = STACK_SENSE / P1.15 = COL6。PAW3222 と nice!view のため CONFIG_SPI=y が要り、使わない spi2 まで初期化される */
+&xiao_spi { status = "disabled"; };
+
+/* i2c1: P0.04 = ROW2 / P0.05 = ROW3。CONFIG_I2C=y が入った時点で掴まれる。外部 Grove 用で本製品は使わない */
+&xiao_i2c { status = "disabled"; };
+
+/* P1.05 = ENC_A / P1.03 = ENC_B / P1.14 = STACK_SENSE をエッジ割り込みではなく SENSE で見る。
+   入れないと GPIOTE の event mode になり HFCLK が回り続ける（TBD #31） */
+&gpio1 { sense-edge-mask = <0x4028>; };
+
+/ {
+    /* 重ねたことを知るホール素子 U2（DRV5032AJ）。 磁石があると LOW */
+    stack_sense: stack_sense {
+        compatible = "aun44,stack-sense";
+        gpios = <&xiao_d 9 GPIO_ACTIVE_LOW>;
+    };
+};
+
+/* ここからファームの持ち物 */
+
+/* A と B を入れ替えて読む。 そのままだと時計回りが ccw になる。 キーマップで逆に書かない。 */
+&left_encoder {
+	a-gpios = <&gpio1 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+	b-gpios = <&gpio1 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+};
+
+/* 書き込みの合図（src/uf2_touch.c）を受ける USB のシリアル。 無いと左は Mac から見えない。 */
+&zephyr_udc0 {
+	uf2_touch_acm: uf2_touch_acm {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};

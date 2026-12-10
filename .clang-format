@@ -1,0 +1,5 @@
+# ZMK 本体の .clang-format と同じ
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+SortIncludes: false

@@ -1,0 +1,26 @@
+description: |
+  ボールの速さで移動量に倍率を掛ける（src/input_processor_accel.c）。
+  遅いときは min-factor、速いときは max-factor。 その間は速さに比例して上がる。
+  倍率は 1000 分率。 速さはセンサーのカウント毎秒（CPI に比例する）。
+
+compatible: "aun44,input-processor-accel"
+
+include: ip_zero_param.yaml
+
+properties:
+  min-factor:
+    type: int
+    required: true
+    description: speed-low 以下の倍率（1000 分率）
+  max-factor:
+    type: int
+    required: true
+    description: speed-high 以上の倍率（1000 分率）
+  speed-low:
+    type: int
+    required: true
+    description: 倍率が上がり始める速さ（カウント毎秒）
+  speed-high:
+    type: int
+    required: true
+    description: 倍率が max-factor に届く速さ（カウント毎秒）

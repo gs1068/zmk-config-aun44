@@ -1,0 +1,48 @@
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+
+categories:
+  - title: "⚠️ 焼き直したあとに作業が要る変更"
+    labels: ["breaking"]
+  - title: "⌨️ キーマップ（焼いたあと DYA Studio の「初期状態に戻す」で反映）"
+    labels: ["keymap"]
+  - title: "✨ 新しい機能"
+    labels: ["enhancement"]
+  - title: "🐛 不具合の修正"
+    labels: ["bug"]
+  - title: "📝 文書"
+    labels: ["documentation"]
+
+exclude-labels: ["chore"]
+
+change-template: "- $TITLE (#$NUMBER)"
+# タイトルの型（`feat(keymap): `）はノートに出さない
+replacers:
+  - search: '/^- [a-z]+(\([^)]*\))?!?: /gm'
+    replace: "- "
+change-title-escapes: '\<*_&'
+no-changes-template: "- 使う人に関わる変更はありません"
+
+version-resolver:
+  major:
+    labels: ["breaking"]
+  minor:
+    labels: ["enhancement", "keymap"]
+  patch:
+    labels: ["bug", "documentation", "chore"]
+  default: patch
+
+# 区分ごとに見出しが付くので、$CHANGES の上に見出しを置かない
+template: |
+  $CHANGES
+
+  ## 焼き方
+
+  `.uf2` はこのページの下の **Assets** にあります。 どれをどちらに焼くかと、焼き方は
+  [ビルドガイドの「ファームを書き直す」](https://gs1068.github.io/zmk-config-aun44/v1/firmware/) にあります。
+
+  ## キーマップ・トラックボール・コンボを変えたいとき
+
+  **フォークもビルドも要りません。** [DYA Studio](https://studio.dya.cormoran.works/) を開いて
+  USB か Bluetooth で**右半体**に繋ぐと、その場で編集できます。
+  [Netlify に置かれた DYA Studio](https://dyastudio-te9no.netlify.app/keymap) でも同じように使えます。

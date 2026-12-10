@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="406.20mm" height="163.60mm" viewBox="0.00 0.00 406.20 163.60">
+<style>
+text{font-family:'Hiragino Sans','Noto Sans JP',sans-serif;font-size:4.2px;fill:#222}
+.caption{font-size:4.6px;font-weight:bold}
+.board{fill:#fff;stroke:#333;stroke-width:0.5}
+.print{fill:none;stroke:#222;stroke-width:0.3}
+.part{fill:#455a64;stroke:#263238;stroke-width:0.4}
+.hidden{fill:none;stroke:#b0bec5;stroke-width:0.5;stroke-dasharray:1.5 1}
+.pad{fill:#d4a017;stroke:#7a5a00;stroke-width:0.2}
+.cutout{fill:#1e272c;stroke:#000;stroke-width:0.2}
+.window{fill:none;stroke:#e53935;stroke-width:0.8}
+.red{fill:none;stroke:#e53935;stroke-width:1.2}
+.black{fill:none;stroke:#111;stroke-width:1.2}
+.tweezers{fill:none;stroke:#fb8c00;stroke-width:1.2}
+.tag-red{fill:#e53935;font-weight:bold;font-size:4.6px}
+.tag-black{fill:#111;font-weight:bold;font-size:4.6px}
+.tag-tweezers{fill:#e65100;font-weight:bold;font-size:4.6px}
+.lead{stroke:#555;stroke-width:0.35}
+
+.key{fill:#f5f5f5;stroke:#9e9e9e;stroke-width:0.4}
+.landmark{fill:#fff;stroke:#222;stroke-width:0.8}
+.legend{font-size:5px;fill:#555}
+.legend-landmark{font-size:6px;font-weight:bold;fill:#111}
+.ball{fill:#eceff1;stroke:#546e7a;stroke-width:0.6}
+.ball-text{font-size:4.6px;font-weight:bold;fill:#37474f}
+.niceview{fill:#e3f2fd;fill-opacity:0.9;stroke:#1e88e5;stroke-width:1.4;stroke-dasharray:3 1.6}
+.main{fill:#ffebee;fill-opacity:0.9;stroke:#e53935;stroke-width:1.4;stroke-dasharray:3 1.6}
+.through{fill:none;stroke:#222;stroke-width:0.6;stroke-dasharray:1.5 1}
+.socket-niceview{fill:#90caf9;stroke:#1565c0;stroke-width:0.9}
+.socket-main{fill:#ef9a9a;stroke:#c62828;stroke-width:0.9}
+.swatch-niceview{fill:#e3f2fd;stroke:#1e88e5;stroke-width:1}
+.swatch-main{fill:#ffebee;stroke:#e53935;stroke-width:1}
+.tag-niceview{fill:#1565c0;font-weight:bold;font-size:4.6px}
+.tag-main{fill:#c62828;font-weight:bold;font-size:4.6px}
+.note{font-size:4.6px;font-weight:bold;fill:#222}
+</style>
+  <text class="caption" x="6.00" y="10.00">R・表から見た図</text>
+  <rect class="board" x="9.00" y="16.30" width="182.85" height="108.15"/>
+  <rect class="part" x="128.17" y="101.27" width="54.00" height="21.00"/>
+  <circle cx="180.22" cy="119.40" r="1.27" class="pad"/>
+  <circle cx="180.22" cy="115.58" r="1.27" class="pad"/>
+  <circle cx="180.22" cy="111.77" r="1.27" class="pad"/>
+  <circle cx="180.22" cy="107.97" r="1.27" class="pad"/>
+  <circle cx="180.22" cy="104.15" r="1.27" class="pad"/>
+  <rect class="part" x="11.02" y="13.44" width="26.70" height="33.68"/>
+  <rect class="pad" x="10.47" y="19.38" width="3.05" height="1.42"/>
+  <rect class="pad" x="10.47" y="23.19" width="3.05" height="1.42"/>
+  <rect class="pad" x="10.47" y="27.00" width="3.05" height="1.42"/>
+  <rect class="pad" x="10.47" y="30.81" width="3.05" height="1.42"/>
+  <rect class="pad" x="10.47" y="34.62" width="3.05" height="1.42"/>
+  <rect class="pad" x="10.47" y="38.43" width="3.05" height="1.43"/>
+  <rect class="pad" x="10.47" y="42.24" width="3.05" height="1.42"/>
+  <rect class="pad" x="35.23" y="42.24" width="3.05" height="1.42"/>
+  <rect class="pad" x="35.23" y="38.43" width="3.05" height="1.43"/>
+  <rect class="pad" x="35.23" y="34.62" width="3.05" height="1.42"/>
+  <rect class="pad" x="35.23" y="30.81" width="3.05" height="1.42"/>
+  <rect class="pad" x="35.23" y="27.00" width="3.05" height="1.42"/>
+  <rect class="pad" x="35.23" y="23.19" width="3.05" height="1.42"/>
+  <rect class="pad" x="35.23" y="19.38" width="3.05" height="1.42"/>
+  <rect class="pad" x="10.47" y="21.28" width="1.85" height="1.42"/>
+  <rect class="pad" x="10.47" y="25.09" width="1.85" height="1.42"/>
+  <rect class="pad" x="10.47" y="28.90" width="1.85" height="1.42"/>
+  <rect class="pad" x="10.47" y="32.71" width="1.85" height="1.42"/>
+  <rect class="pad" x="10.47" y="36.52" width="1.85" height="1.42"/>
+  <rect class="pad" x="10.47" y="40.33" width="1.85" height="1.42"/>
+  <rect class="pad" x="36.43" y="40.33" width="1.85" height="1.42"/>
+  <rect class="pad" x="36.43" y="36.52" width="1.85" height="1.42"/>
+  <rect class="pad" x="36.43" y="32.71" width="1.85" height="1.42"/>
+  <circle cx="22.06" cy="18.66" r="0.98" class="pad"/>
+  <circle cx="26.69" cy="18.66" r="0.98" class="pad"/>
+  <circle cx="22.06" cy="22.47" r="0.98" class="pad"/>
+  <circle cx="26.69" cy="22.47" r="0.98" class="pad"/>
+  <circle cx="22.51" cy="39.95" r="1.42" class="pad"/>
+  <circle cx="26.26" cy="39.95" r="1.42" class="pad"/>
+  <rect class="hidden" x="124.48" y="118.45" width="6.02" height="3.00"/>
+  <rect class="hidden" x="184.05" y="76.60" width="6.01" height="3.00"/>
+  <rect class="hidden" x="9.38" y="70.75" width="5.25" height="13.50"/>
+  <circle cx="13.20" cy="73.75" r="0.98" class="pad"/>
+  <circle cx="13.20" cy="77.50" r="0.98" class="pad"/>
+  <circle cx="13.20" cy="81.25" r="0.98" class="pad"/>
+  <rect class="hidden" x="25.78" y="71.56" width="4.68" height="3.45"/>
+  <rect class="hidden" x="49.42" y="46.23" width="6.02" height="3.00"/>
+  <rect class="hidden" x="114.67" y="40.00" width="6.02" height="3.00"/>
+  <rect class="hidden" x="23.92" y="97.23" width="6.02" height="3.00"/>
+  <rect class="hidden" x="19.78" y="64.39" width="4.68" height="3.45"/>
+  <rect class="hidden" x="17.99" y="70.36" width="3.45" height="4.68"/>
+  <rect class="hidden" x="100.42" y="71.73" width="6.02" height="3.00"/>
+  <rect class="hidden" x="17.02" y="117.70" width="6.02" height="3.00"/>
+  <rect class="hidden" x="118.95" y="76.60" width="6.02" height="3.00"/>
+  <rect class="hidden" x="129.45" y="62.80" width="11.47" height="8.86"/>
+  <rect class="hidden" x="164.92" y="65.50" width="6.01" height="3.00"/>
+  <rect class="hidden" x="49.42" y="97.23" width="6.02" height="3.00"/>
+  <rect class="hidden" x="22.84" y="71.50" width="1.57" height="2.40"/>
+  <rect class="hidden" x="157.72" y="72.70" width="6.02" height="3.00"/>
+  <rect class="hidden" x="139.80" y="56.05" width="6.02" height="3.00"/>
+  <rect class="hidden" x="158.55" y="76.60" width="6.02" height="3.00"/>
+  <rect class="hidden" x="149.98" y="43.23" width="6.02" height="3.00"/>
+  <rect class="hidden" x="147.36" y="40.81" width="1.53" height="2.40"/>
+  <rect class="hidden" x="100.42" y="46.23" width="6.02" height="3.00"/>
+  <rect class="hidden" x="141.62" y="39.53" width="3.45" height="4.68"/>
+  <rect class="hidden" x="176.92" y="46.23" width="6.01" height="3.00"/>
+  <rect class="hidden" x="93.45" y="76.60" width="6.02" height="3.00"/>
+  <rect class="hidden" x="49.42" y="71.73" width="6.02" height="3.00"/>
+  <rect class="hidden" x="119.34" y="110.45" width="5.02" height="7.15"/>
+  <rect class="hidden" x="74.92" y="46.23" width="6.02" height="3.00"/>
+  <rect class="hidden" x="138.94" y="40.73" width="1.57" height="2.40"/>
+  <rect class="hidden" x="67.95" y="76.60" width="6.02" height="3.00"/>
+  <rect class="hidden" x="74.92" y="71.73" width="6.02" height="3.00"/>
+  <rect class="hidden" x="42.52" y="118.45" width="6.02" height="3.00"/>
+  <rect class="key" x="39.52" y="18.33" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="51.90" y="32.30" text-anchor="middle">Y</text>
+  <rect class="key" x="65.02" y="18.33" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="77.40" y="32.30" text-anchor="middle">U</text>
+  <rect class="key" x="90.52" y="18.33" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="102.90" y="32.30" text-anchor="middle">I</text>
+  <rect class="key" x="116.02" y="18.33" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="128.40" y="32.30" text-anchor="middle">O</text>
+  <rect class="key" x="141.52" y="18.33" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="153.90" y="32.30" text-anchor="middle">P</text>
+  <rect class="key" x="167.02" y="18.33" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="key" x="39.52" y="43.83" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="51.90" y="57.80" text-anchor="middle">H</text>
+  <rect class="key" x="65.02" y="43.83" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="77.40" y="57.80" text-anchor="middle">J</text>
+  <rect class="key" x="90.52" y="43.83" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="102.90" y="57.80" text-anchor="middle">K</text>
+  <rect class="key" x="116.02" y="43.83" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="128.40" y="57.80" text-anchor="middle">L</text>
+  <rect class="key" x="141.52" y="43.83" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="key" x="167.02" y="43.83" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="landmark" x="39.52" y="69.32" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend-landmark" x="51.90" y="83.80" text-anchor="middle">N</text>
+  <rect class="key" x="65.02" y="69.32" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend" x="77.40" y="83.30" text-anchor="middle">M</text>
+  <rect class="key" x="90.52" y="69.32" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="key" x="116.02" y="69.32" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="key" x="141.52" y="69.32" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="key" x="167.02" y="69.32" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="key" x="14.02" y="94.82" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="key" x="39.52" y="94.82" width="24.75" height="24.75" rx="1.20"/>
+  <circle class="ball" cx="88.65" cy="111.77" r="14.25"/>
+  <text class="ball-text" x="88.65" y="113.37" text-anchor="middle">ボール</text>
+  <rect class="niceview" x="14.02" y="69.32" width="24.75" height="24.75" rx="1.20"/>
+  <rect class="main" x="116.02" y="94.82" width="24.75" height="24.75" rx="1.20"/>
+  <text class="caption" x="209.10" y="10.00">R・裏から見た図</text>
+  <rect class="board" x="214.35" y="16.30" width="182.85" height="108.15"/>
+  <path class="print" d="M350.89,37.25 L352.09,36.14 L354.85,36.14 L356.47,35.50 L357.72,34.37 L358.09,33.50 L358.72,32.84 L364.09,32.84 L364.80,33.17 L365.21,33.88 L365.21,38.87 L364.80,39.55 L364.09,39.81 L359.10,39.81 L358.47,40.25 L358.09,41.00 L357.97,41.87 L356.85,43.11 L352.09,43.11 L350.89,41.99 Z"/>
+  <path class="print" d="M325.39,37.25 L326.59,36.14 L329.35,36.14 L330.97,35.50 L332.22,34.37 L332.59,33.50 L333.22,32.84 L338.59,32.84 L339.30,33.17 L339.71,33.88 L339.71,38.87 L339.30,39.55 L338.59,39.81 L333.60,39.81 L332.97,40.25 L332.59,41.00 L332.47,41.87 L331.35,43.11 L326.59,43.11 L325.39,41.99 Z"/>
+  <path class="print" d="M299.89,37.25 L301.09,36.14 L303.85,36.14 L305.47,35.50 L306.72,34.37 L307.09,33.50 L307.72,32.84 L313.09,32.84 L313.80,33.17 L314.21,33.88 L314.21,38.87 L313.80,39.55 L313.09,39.81 L308.10,39.81 L307.47,40.25 L307.09,41.00 L306.97,41.87 L305.85,43.11 L301.09,43.11 L299.89,41.99 Z"/>
+  <path class="print" d="M274.39,37.25 L275.59,36.14 L278.35,36.14 L279.97,35.50 L281.22,34.37 L281.59,33.50 L282.22,32.84 L287.59,32.84 L288.30,33.17 L288.71,33.88 L288.71,38.87 L288.30,39.55 L287.59,39.81 L282.60,39.81 L281.97,40.25 L281.59,41.00 L281.47,41.87 L280.35,43.11 L275.59,43.11 L274.39,41.99 Z"/>
+  <path class="print" d="M245.74,27.29 L246.86,28.49 L246.86,31.25 L247.50,32.87 L248.62,34.12 L249.49,34.49 L250.16,35.12 L250.16,40.49 L249.82,41.20 L249.12,41.61 L244.12,41.61 L243.45,41.20 L243.19,40.49 L243.19,35.50 L242.74,34.87 L241.99,34.49 L241.12,34.37 L239.89,33.25 L239.89,28.49 L241.00,27.29 Z"/>
+  <path class="print" d="M223.39,37.25 L224.59,36.14 L227.35,36.14 L228.97,35.50 L230.22,34.37 L230.59,33.50 L231.22,32.84 L236.59,32.84 L237.30,33.17 L237.71,33.88 L237.71,38.87 L237.30,39.55 L236.59,39.81 L231.60,39.81 L230.97,40.25 L230.59,41.00 L230.47,41.87 L229.35,43.11 L224.59,43.11 L223.39,41.99 Z"/>
+  <path class="print" d="M350.89,62.76 L352.09,61.64 L354.85,61.64 L356.47,61.00 L357.72,59.88 L358.09,59.01 L358.72,58.34 L364.09,58.34 L364.80,58.68 L365.21,59.38 L365.21,64.38 L364.80,65.05 L364.09,65.31 L359.10,65.31 L358.47,65.76 L358.09,66.51 L357.97,67.38 L356.85,68.61 L352.09,68.61 L350.89,67.50 Z"/>
+  <path class="print" d="M325.39,62.76 L326.59,61.64 L329.35,61.64 L330.97,61.00 L332.22,59.88 L332.59,59.01 L333.22,58.34 L338.59,58.34 L339.30,58.68 L339.71,59.38 L339.71,64.38 L339.30,65.05 L338.59,65.31 L333.60,65.31 L332.97,65.76 L332.59,66.51 L332.47,67.38 L331.35,68.61 L326.59,68.61 L325.39,67.50 Z"/>
+  <path class="print" d="M299.89,62.76 L301.09,61.64 L303.85,61.64 L305.47,61.00 L306.72,59.88 L307.09,59.01 L307.72,58.34 L313.09,58.34 L313.80,58.68 L314.21,59.38 L314.21,64.38 L313.80,65.05 L313.09,65.31 L308.10,65.31 L307.47,65.76 L307.09,66.51 L306.97,67.38 L305.85,68.61 L301.09,68.61 L299.89,67.50 Z"/>
+  <path class="print" d="M281.21,49.65 L280.00,50.76 L277.24,50.76 L275.62,51.40 L274.38,52.53 L274.00,53.40 L273.37,54.06 L268.00,54.06 L267.30,53.73 L266.89,53.02 L266.89,48.03 L267.30,47.35 L268.00,47.09 L273.00,47.09 L273.63,46.65 L274.00,45.90 L274.12,45.03 L275.25,43.79 L280.00,43.79 L281.21,44.91 Z"/>
+  <path class="print" d="M245.74,52.79 L246.86,54.00 L246.86,56.76 L247.50,58.38 L248.62,59.62 L249.49,60.00 L250.16,60.63 L250.16,66.00 L249.82,66.70 L249.12,67.11 L244.12,67.11 L243.45,66.70 L243.19,66.00 L243.19,61.00 L242.74,60.37 L241.99,60.00 L241.12,59.88 L239.89,58.75 L239.89,54.00 L241.00,52.79 Z"/>
+  <path class="print" d="M223.39,62.76 L224.59,61.64 L227.35,61.64 L228.97,61.00 L230.22,59.88 L230.59,59.01 L231.22,58.34 L236.59,58.34 L237.30,58.68 L237.71,59.38 L237.71,64.38 L237.30,65.05 L236.59,65.31 L231.60,65.31 L230.97,65.76 L230.59,66.51 L230.47,67.38 L229.35,68.61 L224.59,68.61 L223.39,67.50 Z"/>
+  <path class="print" d="M376.39,88.26 L377.59,87.14 L380.35,87.14 L381.97,86.50 L383.22,85.38 L383.59,84.51 L384.22,83.84 L389.59,83.84 L390.30,84.18 L390.71,84.88 L390.71,89.88 L390.30,90.55 L389.59,90.81 L384.60,90.81 L383.97,91.26 L383.59,92.01 L383.47,92.88 L382.35,94.11 L377.59,94.11 L376.39,93.00 Z"/>
+  <path class="print" d="M350.89,88.26 L352.09,87.14 L354.85,87.14 L356.47,86.50 L357.72,85.38 L358.09,84.51 L358.72,83.84 L364.09,83.84 L364.80,84.18 L365.21,84.88 L365.21,89.88 L364.80,90.55 L364.09,90.81 L359.10,90.81 L358.47,91.26 L358.09,92.01 L357.97,92.88 L356.85,94.11 L352.09,94.11 L350.89,93.00 Z"/>
+  <path class="print" d="M325.39,88.26 L326.59,87.14 L329.35,87.14 L330.97,86.50 L332.22,85.38 L332.59,84.51 L333.22,83.84 L338.59,83.84 L339.30,84.18 L339.71,84.88 L339.71,89.88 L339.30,90.55 L338.59,90.81 L333.60,90.81 L332.97,91.26 L332.59,92.01 L332.47,92.88 L331.35,94.11 L326.59,94.11 L325.39,93.00 Z"/>
+  <path class="print" d="M299.89,88.26 L301.09,87.14 L303.85,87.14 L305.47,86.50 L306.72,85.38 L307.09,84.51 L307.72,83.84 L313.09,83.84 L313.80,84.18 L314.21,84.88 L314.21,89.88 L313.80,90.55 L313.09,90.81 L308.10,90.81 L307.47,91.26 L307.09,92.01 L306.97,92.88 L305.85,94.11 L301.09,94.11 L299.89,93.00 Z"/>
+  <path class="print" d="M274.39,88.26 L275.59,87.14 L278.35,87.14 L279.97,86.50 L281.22,85.38 L281.59,84.51 L282.22,83.84 L287.59,83.84 L288.30,84.18 L288.71,84.88 L288.71,89.88 L288.30,90.55 L287.59,90.81 L282.60,90.81 L281.97,91.26 L281.59,92.01 L281.47,92.88 L280.35,94.11 L275.59,94.11 L274.39,93.00 Z"/>
+  <path class="print" d="M258.85,85.11 L257.74,83.91 L257.74,81.15 L257.10,79.53 L255.97,78.28 L255.10,77.91 L254.44,77.28 L254.44,71.91 L254.77,71.20 L255.48,70.79 L260.47,70.79 L261.15,71.20 L261.41,71.91 L261.41,76.90 L261.85,77.53 L262.60,77.91 L263.47,78.03 L264.71,79.15 L264.71,83.91 L263.59,85.11 Z"/>
+  <path class="print" d="M233.35,85.11 L232.24,83.91 L232.24,81.15 L231.60,79.53 L230.47,78.28 L229.60,77.91 L228.94,77.28 L228.94,71.91 L229.27,71.20 L229.98,70.79 L234.97,70.79 L235.65,71.20 L235.91,71.91 L235.91,76.90 L236.35,77.53 L237.10,77.91 L237.97,78.03 L239.21,79.15 L239.21,83.91 L238.09,85.11 Z"/>
+  <path class="print" d="M376.39,113.76 L377.59,112.64 L380.35,112.64 L381.97,112.00 L383.22,110.88 L383.59,110.01 L384.22,109.34 L389.59,109.34 L390.30,109.68 L390.71,110.38 L390.71,115.38 L390.30,116.05 L389.59,116.31 L384.60,116.31 L383.97,116.76 L383.59,117.51 L383.47,118.38 L382.35,119.61 L377.59,119.61 L376.39,118.50 Z"/>
+  <path class="print" d="M350.89,113.76 L352.09,112.64 L354.85,112.64 L356.47,112.00 L357.72,110.88 L358.09,110.01 L358.72,109.34 L364.09,109.34 L364.80,109.68 L365.21,110.38 L365.21,115.38 L364.80,116.05 L364.09,116.31 L359.10,116.31 L358.47,116.76 L358.09,117.51 L357.97,118.38 L356.85,119.61 L352.09,119.61 L350.89,118.50 Z"/>
+  <path class="print" d="M271.24,103.79 L272.36,105.00 L272.36,107.76 L273.00,109.38 L274.12,110.62 L274.99,111.00 L275.66,111.63 L275.66,117.00 L275.32,117.70 L274.62,118.11 L269.62,118.11 L268.95,117.70 L268.69,117.00 L268.69,112.00 L268.24,111.37 L267.49,111.00 L266.62,110.88 L265.39,109.75 L265.39,105.00 L266.50,103.79 Z"/>
+  <rect class="hidden" x="224.02" y="101.27" width="54.00" height="21.00"/>
+  <circle cx="225.97" cy="119.40" r="1.27" class="pad"/>
+  <circle cx="225.97" cy="115.58" r="1.27" class="pad"/>
+  <circle cx="225.97" cy="111.77" r="1.27" class="pad"/>
+  <circle cx="225.97" cy="107.97" r="1.27" class="pad"/>
+  <circle cx="225.97" cy="104.15" r="1.27" class="pad"/>
+  <rect class="hidden" x="368.47" y="13.44" width="26.70" height="33.68"/>
+  <circle cx="384.14" cy="18.66" r="0.98" class="pad"/>
+  <circle cx="379.51" cy="18.66" r="0.98" class="pad"/>
+  <circle cx="384.14" cy="22.47" r="0.98" class="pad"/>
+  <circle cx="379.51" cy="22.47" r="0.98" class="pad"/>
+  <circle cx="383.69" cy="39.95" r="1.42" class="pad"/>
+  <circle cx="379.94" cy="39.95" r="1.42" class="pad"/>
+  <rect class="part" x="275.70" y="118.45" width="6.02" height="3.00"/>
+  <rect class="pad" x="279.97" y="119.05" width="1.35" height="1.80"/>
+  <rect class="pad" x="275.02" y="119.05" width="1.35" height="1.80"/>
+  <rect class="part" x="216.13" y="76.60" width="6.01" height="3.00"/>
+  <rect class="pad" x="216.53" y="77.20" width="1.35" height="1.80"/>
+  <rect class="pad" x="221.47" y="77.20" width="1.35" height="1.80"/>
+  <rect class="part" x="391.57" y="70.75" width="5.25" height="13.50"/>
+  <circle cx="393.00" cy="73.75" r="0.98" class="pad"/>
+  <circle cx="393.00" cy="77.50" r="0.98" class="pad"/>
+  <circle cx="393.00" cy="81.25" r="0.98" class="pad"/>
+  <rect class="part" x="375.73" y="71.56" width="4.68" height="3.45"/>
+  <rect class="pad" x="376.20" y="73.00" width="0.90" height="2.21"/>
+  <rect class="pad" x="379.05" y="73.00" width="0.90" height="2.21"/>
+  <rect class="pad" x="377.62" y="70.19" width="0.90" height="2.21"/>
+  <rect class="part" x="350.76" y="46.23" width="6.02" height="3.00"/>
+  <rect class="pad" x="351.15" y="46.83" width="1.35" height="1.80"/>
+  <rect class="pad" x="356.10" y="46.83" width="1.35" height="1.80"/>
+  <rect class="part" x="285.51" y="40.00" width="6.02" height="3.00"/>
+  <rect class="pad" x="285.90" y="40.60" width="1.35" height="1.80"/>
+  <rect class="pad" x="290.85" y="40.60" width="1.35" height="1.80"/>
+  <rect class="part" x="376.26" y="97.23" width="6.02" height="3.00"/>
+  <rect class="pad" x="376.65" y="97.83" width="1.35" height="1.80"/>
+  <rect class="pad" x="381.60" y="97.83" width="1.35" height="1.80"/>
+  <rect class="part" x="381.73" y="64.39" width="4.68" height="3.45"/>
+  <rect class="pad" x="385.05" y="64.19" width="0.90" height="2.21"/>
+  <rect class="pad" x="382.20" y="64.19" width="0.90" height="2.21"/>
+  <rect class="pad" x="383.62" y="67.00" width="0.90" height="2.21"/>
+  <rect class="part" x="384.76" y="70.36" width="3.45" height="4.68"/>
+  <rect class="pad" x="384.56" y="70.83" width="2.21" height="0.90"/>
+  <rect class="pad" x="384.56" y="73.67" width="2.21" height="0.90"/>
+  <rect class="pad" x="387.37" y="72.25" width="2.21" height="0.90"/>
+  <rect class="part" x="299.76" y="71.73" width="6.02" height="3.00"/>
+  <rect class="pad" x="300.15" y="72.33" width="1.35" height="1.80"/>
+  <rect class="pad" x="305.10" y="72.33" width="1.35" height="1.80"/>
+  <rect class="part" x="383.16" y="117.70" width="6.02" height="3.00"/>
+  <rect class="pad" x="383.55" y="118.30" width="1.35" height="1.80"/>
+  <rect class="pad" x="388.50" y="118.30" width="1.35" height="1.80"/>
+  <rect class="part" x="281.23" y="76.60" width="6.02" height="3.00"/>
+  <rect class="pad" x="281.62" y="77.20" width="1.35" height="1.80"/>
+  <rect class="pad" x="286.57" y="77.20" width="1.35" height="1.80"/>
+  <rect class="part" x="265.27" y="62.80" width="11.47" height="8.86"/>
+  <rect class="pad" x="269.47" y="62.80" width="1.20" height="2.40"/>
+  <rect class="pad" x="271.35" y="62.80" width="1.20" height="2.40"/>
+  <rect class="pad" x="264.67" y="66.10" width="3.15" height="4.50"/>
+  <rect class="pad" x="274.20" y="66.10" width="3.15" height="4.50"/>
+  <rect class="part" x="235.26" y="65.50" width="6.01" height="3.00"/>
+  <rect class="pad" x="235.65" y="66.10" width="1.35" height="1.80"/>
+  <rect class="pad" x="240.60" y="66.10" width="1.35" height="1.80"/>
+  <rect class="part" x="350.76" y="97.23" width="6.02" height="3.00"/>
+  <rect class="pad" x="351.15" y="97.83" width="1.35" height="1.80"/>
+  <rect class="pad" x="356.10" y="97.83" width="1.35" height="1.80"/>
+  <rect class="part" x="381.79" y="71.50" width="1.57" height="2.40"/>
+  <rect class="pad" x="381.86" y="73.34" width="1.42" height="1.46"/>
+  <rect class="pad" x="381.86" y="70.60" width="1.42" height="1.46"/>
+  <rect class="part" x="242.46" y="72.70" width="6.02" height="3.00"/>
+  <rect class="pad" x="242.85" y="73.30" width="1.35" height="1.80"/>
+  <rect class="pad" x="247.80" y="73.30" width="1.35" height="1.80"/>
+  <rect class="part" x="260.38" y="56.05" width="6.02" height="3.00"/>
+  <rect class="pad" x="260.77" y="56.65" width="1.35" height="1.80"/>
+  <rect class="pad" x="265.72" y="56.65" width="1.35" height="1.80"/>
+  <rect class="part" x="241.63" y="76.60" width="6.02" height="3.00"/>
+  <rect class="pad" x="242.02" y="77.20" width="1.35" height="1.80"/>
+  <rect class="pad" x="246.97" y="77.20" width="1.35" height="1.80"/>
+  <rect class="part" x="250.20" y="43.23" width="6.02" height="3.00"/>
+  <rect class="pad" x="254.47" y="43.83" width="1.35" height="1.80"/>
+  <rect class="pad" x="249.52" y="43.83" width="1.35" height="1.80"/>
+  <rect class="part" x="257.31" y="40.81" width="1.53" height="2.40"/>
+  <rect class="pad" x="257.36" y="42.49" width="1.42" height="1.61"/>
+  <rect class="pad" x="257.36" y="39.91" width="1.42" height="1.61"/>
+  <rect class="part" x="299.76" y="46.23" width="6.02" height="3.00"/>
+  <rect class="pad" x="300.15" y="46.83" width="1.35" height="1.80"/>
+  <rect class="pad" x="305.10" y="46.83" width="1.35" height="1.80"/>
+  <rect class="part" x="261.13" y="39.53" width="3.45" height="4.68"/>
+  <rect class="pad" x="262.57" y="42.85" width="2.21" height="0.90"/>
+  <rect class="pad" x="262.57" y="40.00" width="2.21" height="0.90"/>
+  <rect class="pad" x="259.76" y="41.42" width="2.21" height="0.90"/>
+  <rect class="part" x="223.26" y="46.23" width="6.01" height="3.00"/>
+  <rect class="pad" x="223.65" y="46.83" width="1.35" height="1.80"/>
+  <rect class="pad" x="228.60" y="46.83" width="1.35" height="1.80"/>
+  <rect class="part" x="306.73" y="76.60" width="6.02" height="3.00"/>
+  <rect class="pad" x="307.12" y="77.20" width="1.35" height="1.80"/>
+  <rect class="pad" x="312.07" y="77.20" width="1.35" height="1.80"/>
+  <rect class="part" x="350.76" y="71.73" width="6.02" height="3.00"/>
+  <rect class="pad" x="351.15" y="72.33" width="1.35" height="1.80"/>
+  <rect class="pad" x="356.10" y="72.33" width="1.35" height="1.80"/>
+  <rect class="part" x="281.83" y="110.45" width="5.02" height="7.15"/>
+  <rect class="pad" x="287.02" y="111.92" width="0.97" height="0.45"/>
+  <rect class="pad" x="287.02" y="112.67" width="0.97" height="0.45"/>
+  <rect class="pad" x="287.02" y="113.42" width="0.97" height="0.45"/>
+  <rect class="pad" x="287.02" y="114.17" width="0.97" height="0.45"/>
+  <rect class="pad" x="287.02" y="114.92" width="0.97" height="0.45"/>
+  <rect class="pad" x="287.02" y="115.67" width="0.97" height="0.45"/>
+  <rect class="pad" x="282.43" y="110.60" width="1.73" height="0.45"/>
+  <rect class="pad" x="282.43" y="117.00" width="1.73" height="0.45"/>
+  <rect class="part" x="325.26" y="46.23" width="6.02" height="3.00"/>
+  <rect class="pad" x="325.65" y="46.83" width="1.35" height="1.80"/>
+  <rect class="pad" x="330.60" y="46.83" width="1.35" height="1.80"/>
+  <rect class="part" x="265.69" y="40.73" width="1.57" height="2.40"/>
+  <rect class="pad" x="265.76" y="42.57" width="1.42" height="1.46"/>
+  <rect class="pad" x="265.76" y="39.83" width="1.42" height="1.46"/>
+  <rect class="part" x="332.23" y="76.60" width="6.02" height="3.00"/>
+  <rect class="pad" x="332.62" y="77.20" width="1.35" height="1.80"/>
+  <rect class="pad" x="337.57" y="77.20" width="1.35" height="1.80"/>
+  <rect class="part" x="325.26" y="71.73" width="6.02" height="3.00"/>
+  <rect class="pad" x="325.65" y="72.33" width="1.35" height="1.80"/>
+  <rect class="pad" x="330.60" y="72.33" width="1.35" height="1.80"/>
+  <rect class="part" x="357.66" y="118.45" width="6.02" height="3.00"/>
+  <rect class="pad" x="358.05" y="119.05" width="1.35" height="1.80"/>
+  <rect class="pad" x="363.00" y="119.05" width="1.35" height="1.80"/>
+  <rect class="through" x="341.92" y="69.32" width="24.75" height="24.75" rx="1.20"/>
+  <text class="legend-landmark" x="354.30" y="83.80" text-anchor="middle">N</text>
+  <circle class="ball" cx="317.55" cy="111.77" r="14.25"/>
+  <text class="ball-text" x="317.55" y="113.37" text-anchor="middle">ボール</text>
+  <path class="socket-niceview" d="M376.39,88.25 L377.59,87.14 L380.35,87.14 L381.97,86.50 L383.22,85.38 L383.59,84.50 L384.22,83.84 L389.59,83.84 L390.30,84.17 L390.71,84.88 L390.71,89.88 L390.30,90.55 L389.59,90.81 L384.60,90.81 L383.97,91.25 L383.59,92.00 L383.47,92.88 L382.35,94.11 L377.59,94.11 L376.39,93.00 Z"/>
+  <path class="socket-main" d="M274.39,113.75 L275.59,112.64 L278.35,112.64 L279.97,112.00 L281.22,110.88 L281.59,110.00 L282.22,109.34 L287.59,109.34 L288.30,109.68 L288.71,110.38 L288.71,115.38 L288.30,116.05 L287.59,116.31 L282.60,116.31 L281.97,116.75 L281.59,117.50 L281.47,118.38 L280.35,119.61 L275.59,119.61 L274.39,118.50 Z"/>
+  <rect class="swatch-niceview" x="6.00" y="135.60" width="6.40" height="4.00" rx="1.20"/>
+  <text class="tag-niceview" x="15.40" y="139.00">nice!view あり：N の左隣に付ける</text>
+  <rect class="swatch-main" x="6.00" y="143.60" width="6.40" height="4.00" rx="1.20"/>
+  <text class="tag-main" x="15.40" y="147.00">nice!view なし：ボールの右隣に付ける</text>
+  <text class="note" x="6.00" y="155.00">ソケットは青か赤のどちらか 1 か所だけ</text>
+</svg>

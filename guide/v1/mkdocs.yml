@@ -1,0 +1,30 @@
+# ビルドガイド v1。 基板に「aun44 L rev1」と刷ってある基板のためのガイド。
+#   task guide        いちばん新しい版を手元で表示する（http://127.0.0.1:8000）
+#   task guide:build  全部の版を site/ に書き出し、壊れたリンクがあれば落ちる
+INHERIT: ../mkdocs.base.yml
+site_name: aun44 ビルドガイド v1
+site_url: https://gs1068.github.io/zmk-config-aun44/v1/
+edit_uri: edit/main/guide/v1/docs/
+nav:
+  - はじめに: index.md
+  - 安全のために: safety.md
+  - ご購入前に（保証と責任の範囲）: terms.md
+  - はんだ付けの基本: soldering.md
+  - 組み立て:
+      - 0. 用意するもの: parts.md
+      - 右の配列を選ぶ（nice!view）: niceview.md
+      - 1. XIAO を付ける: xiao.md
+      - 2. ほかの部品を付ける: parts-solder.md
+      - 3. 電池をつなぐ: battery.md
+      - 4. 受け皿とセンサー基板（右）: trackball.md
+      - 5. ケースに入れる前の確認: precheck.md
+      - 6. ケースに組む: case.md
+  - 使う:
+      - パソコンとつなぐ: pairing.md
+      - キーマップ: keymap.md
+      - LED と充電: led.md
+  - 付録:
+      - テスターで確かめる（任意）: tester.md
+      - ファームを書き直す: firmware.md
+  - 困ったとき: trouble.md
+  - 用語: glossary.md

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 380" font-family="'Hiragino Sans','Noto Sans JP',sans-serif">
+  <defs>
+    <linearGradient id="foil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9edf1"/>
+      <stop offset="0.45" stop-color="#c7cfd6"/>
+      <stop offset="1" stop-color="#9aa6b1"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f9ba6"/>
+      <stop offset="1" stop-color="#b9c3cc"/>
+    </linearGradient>
+    <linearGradient id="pcm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d77a"/>
+      <stop offset="1" stop-color="#d9a92c"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="38" font-size="22" font-weight="bold" fill="#222">電池の大きさの見方</text>
+
+  <!-- top view -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="80" width="300" height="200" rx="10" fill="url(#foil)" stroke="#7d8892" stroke-width="2"/>
+    <rect x="370" y="110" width="34" height="140" rx="4" fill="url(#pcm)" stroke="#a87b10" stroke-width="2"/>
+  </g>
+  <text x="220" y="175" font-size="26" text-anchor="middle" fill="#55606b" font-weight="bold">401525</text>
+  <text x="220" y="205" font-size="14" text-anchor="middle" fill="#55606b">3.7V</text>
+  <path d="M404,165 C450,165 455,140 500,140" stroke="#d32f2f" stroke-width="5" fill="none"/>
+  <path d="M404,195 C450,195 455,170 500,170" stroke="#212121" stroke-width="5" fill="none"/>
+  <rect x="498" y="128" width="30" height="54" rx="3" fill="#fafafa" stroke="#555" stroke-width="2"/>
+  <text x="387" y="275" font-size="13" text-anchor="middle" fill="#8a6100">保護回路</text>
+
+  <!-- length -->
+  <line x1="70" y1="310" x2="404" y2="310" stroke="#1565c0" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="70" y1="285" x2="70" y2="318" stroke="#1565c0" stroke-width="1.5"/>
+  <line x1="404" y1="255" x2="404" y2="318" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="237" y="340" font-size="17" text-anchor="middle" fill="#1565c0" font-weight="bold">全長 27.4 mm 以下（保護回路まで）</text>
+  <!-- width -->
+  <line x1="40" y1="80" x2="40" y2="280" stroke="#1565c0" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="30" y="185" font-size="17" text-anchor="middle" fill="#1565c0" font-weight="bold" transform="rotate(-90 30 185)">幅 20.4 mm 以下</text>
+
+  <!-- thickness (side view) -->
+  <text x="600" y="90" font-size="16" text-anchor="middle" fill="#333">横から見る</text>
+  <rect x="560" y="110" width="80" height="18" rx="4" fill="url(#side)" stroke="#7d8892" stroke-width="2" filter="url(#shadow)"/>
+  <line x1="660" y1="110" x2="660" y2="128" stroke="#1565c0" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="672" y="124" font-size="17" fill="#1565c0" font-weight="bold">厚み 4.0 mm 以下</text>
+
+  <!-- model number decode -->
+  <g transform="translate(560,175)">
+    <rect x="0" y="0" width="290" height="150" rx="8" fill="#f5f7fa" stroke="#cfd8dc"/>
+    <text x="14" y="30" font-size="15" fill="#333">型番の読み方（呼びの寸法）</text>
+    <text x="14" y="66" font-size="28" font-weight="bold" fill="#d32f2f">40<tspan fill="#2e7d32">15</tspan><tspan fill="#6a1b9a">25</tspan></text>
+    <text x="14" y="92" font-size="13" fill="#d32f2f">厚み 4.0 mm</text>
+    <text x="100" y="92" font-size="13" fill="#2e7d32">幅 15 mm</text>
+    <text x="14" y="110" font-size="13" fill="#6a1b9a">長さ 25 mm（保護回路を含まない）</text>
+    <text x="14" y="136" font-size="12.5" fill="#b71c1c">実物は呼びより大きいことがあります。</text>
+  </g>
+</svg>

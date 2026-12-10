@@ -1,0 +1,12 @@
+description: |
+  テスト専用。起動から at-ms 経ったら、張っている BLE の接続をすべて自分から切る。
+  左の電池切れや電源断で、右から見て接続が落ちる場面を作る。
+
+compatible: "aun44,test-disconnect"
+
+include: base.yaml
+
+properties:
+  at-ms:
+    type: int
+    required: true

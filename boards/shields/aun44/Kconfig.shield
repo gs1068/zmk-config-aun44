@@ -1,0 +1,14 @@
+config SHIELD_AUN44_LEFT
+	def_bool $(shields_list_contains,aun44_left)
+
+config SHIELD_AUN44_RIGHT
+	def_bool $(shields_list_contains,aun44_right)
+
+config SHIELD_AUN44_RIGHT_MAIN
+	def_bool $(shields_list_contains,aun44_right_main)
+
+config SHIELD_AUN44_KEYTEST
+	def_bool $(shields_list_contains,aun44_keytest)
+
+config SHIELD_AUN44_KEYTEST_MAIN
+	def_bool $(shields_list_contains,aun44_keytest_main)

@@ -1,0 +1,83 @@
+# tests/ble/run.py は Docker の中の Python 3.12 で動く。 3.12 で書ける構文に留める
+[project]
+name = "zmk-config-aun44-tools"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+tools = [
+    "pyserial>=3.5",
+    "pillow>=11.0",
+    "pyobjc-framework-Quartz>=11.0; sys_platform == 'darwin'",
+]
+guide = [
+    "mkdocs-material>=9.5",
+]
+dev = [
+    # ZMK の開発用イメージ（zmk-dev-arm:4.1）と同じ 18 系
+    "clang-format>=18,<19",
+    "lizard>=1.26.1",
+    "mypy>=1.14",
+    "pre-commit>=4",
+    "pylint>=4.1.5",
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+    "ruff>=0.8",
+    "types-pyyaml>=6.0",
+    "vulture>=2.16",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/repo"]
+addopts = "-q --strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["build"]
+
+[tool.ruff.lint]
+select = [
+    "F", "E", "W",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "A",
+    "C4", "SIM", "RET", "ARG", "PTH",
+    "PL",
+    "RUF",
+    "ANN",
+    "C90", "ERA", "PERF", "PIE", "TRY",
+]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # 日本語の全角記号
+    "PLR0913",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/repo/**" = ["PLR2004", "N802", "PLC2401"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["tools", "tests/west_env.py", "tests/ble/run.py", "tests/unit/run_ztest.py", "tests/repo"]
+# tests/west_env.py を tests/ble・tests/unit から import する
+mypy_path = "tests"
+
+[[tool.mypy.overrides]]
+module = ["serial", "serial.*", "Quartz", "PIL", "PIL.*"]
+ignore_missing_imports = true
+
+[tool.vulture]
+paths = ["tools", "tests"]
+min_confidence = 80

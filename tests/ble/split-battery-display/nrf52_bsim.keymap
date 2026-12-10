@@ -1,0 +1,40 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/* central.overlay の mouse-layer・scroll-layer と番号を揃える。 */
+#define NUM    1
+#define MOUSE  2
+#define SCROLL 3
+
+&kscan {
+    /delete-property/ exit-after;
+    events = <>;
+};
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base_layer {
+            display-name = "Base";
+            bindings = <
+            &mo NUM    &mo SCROLL
+            &mo MOUSE  &kp A>;
+        };
+
+        num_layer {
+            display-name = "Num";
+            bindings = <&trans &trans &trans &trans>;
+        };
+
+        mouse_layer {
+            display-name = "Mouse";
+            bindings = <&trans &trans &trans &trans>;
+        };
+
+        scroll_layer {
+            display-name = "Scroll";
+            bindings = <&trans &trans &trans &trans>;
+        };
+    };
+};

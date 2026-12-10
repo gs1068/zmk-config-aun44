@@ -1,0 +1,95 @@
+if SHIELD_AUN44_RIGHT || SHIELD_AUN44_RIGHT_MAIN || SHIELD_AUN44_KEYTEST || SHIELD_AUN44_KEYTEST_MAIN
+
+config ZMK_KEYBOARD_NAME
+	default "aun44"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+	default y
+
+endif
+
+if SHIELD_AUN44_LEFT || SHIELD_AUN44_RIGHT || SHIELD_AUN44_RIGHT_MAIN || SHIELD_AUN44_KEYTEST || SHIELD_AUN44_KEYTEST_MAIN
+
+config ZMK_SPLIT
+	default y
+
+config ZMK_BATTERY_REPORTING
+	default y
+
+endif
+
+if SHIELD_AUN44_RIGHT || SHIELD_AUN44_RIGHT_MAIN || SHIELD_AUN44_KEYTEST || SHIELD_AUN44_KEYTEST_MAIN
+
+# 中央だけに効かせる。 ペリフェラルにも入れるとビルドが落ちる。
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+	default y
+
+# 使わない spi2 まで初期化されてキーの列のピンを掴むので、overlay で spi2 を disabled にしてある。
+config SPI
+	default y
+
+config INPUT
+	default y
+
+config PAW3222
+	default y
+
+# 既定は n。 中央に無いと &mkp が無反応になる（ビルドは通る）。
+config ZMK_POINTING
+	default y
+
+config ZMK_DISPLAY
+	default y if !SHIELD_AUN44_RIGHT_MAIN && !SHIELD_AUN44_KEYTEST_MAIN
+
+# n のままだと、触っていない間も画面の更新のタイマーが毎秒 100 回 CPU を起こす。
+config ZMK_DISPLAY_BLANK_ON_IDLE
+	default y
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+	default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+# リポジトリ直下の Kconfig に書いても効かない（Zephyr の LVGL の既定が先に読まれる）。
+# tests/ble/*/central.conf にも同じ値を書いてある。
+config LS0XX_VCOM_THREAD_PRIO
+	default 11
+
+config LV_Z_VDB_SIZE
+	default 100
+
+config LV_DPI_DEF
+	default 161
+
+config LV_Z_BITS_PER_PIXEL
+	default 1
+
+choice LV_COLOR_DEPTH
+	default LV_COLOR_DEPTH_1
+endchoice
+
+choice ZMK_DISPLAY_WORK_QUEUE
+	default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+endchoice
+
+# 足りないと字の枠が砂嵐になる。
+config LV_Z_MEM_POOL_SIZE
+	default 20480
+
+config ZMK_STUDIO
+	default y
+
+# ZMK_STUDIO_LOCKING は ZMK_STUDIO が imply するので、ここではなく aun44_right.conf で切る。
+
+endif
+
+if SHIELD_AUN44_LEFT
+
+# 左の充電の状態を右へ送る入力の中継（zmk,input-split）が ZMK_POINTING の中にある。
+config ZMK_POINTING
+	default y
+
+# 書き込みの合図（src/uf2_touch.c）を受ける USB のシリアル。
+config SERIAL
+	default y
+
+endif

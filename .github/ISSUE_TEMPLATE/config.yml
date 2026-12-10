@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ビルドガイド
+    url: https://gs1068.github.io/zmk-config-aun44/
+    about: 組み立て・書き込み・つなぎ方・困ったときは、まずこちらをご覧ください
+  - name: 届いたキットの不良（欠品・破損）
+    url: https://gs1068.github.io/zmk-config-aun44/v1/terms/
+    about: Issue ではご対応できないので、ご購入先のメッセージからご連絡ください

@@ -1,0 +1,14 @@
+description: |
+  テスト専用。起動から at-ms 経ったら「ディープスリープに入る」通知
+  （zmk_activity_state_changed の ZMK_ACTIVITY_SLEEP）を流す。
+  nrf52_bsim には電源断（HAS_POWEROFF）が無く ZMK_SLEEP を有効にできないため、
+  ZMK が寝ると決める部分の代わりをする。電源は落ちない。
+
+compatible: "aun44,test-sleep"
+
+include: base.yaml
+
+properties:
+  at-ms:
+    type: int
+    required: true

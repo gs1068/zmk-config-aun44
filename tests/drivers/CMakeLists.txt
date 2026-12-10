@@ -1,0 +1,10 @@
+if(CONFIG_AUN44_TEST_BATTERY OR CONFIG_AUN44_TEST_DISPLAY OR CONFIG_AUN44_TEST_DISCONNECT
+   OR CONFIG_AUN44_TEST_SLEEP OR CONFIG_AUN44_TEST_CHARGE)
+  zephyr_library()
+  zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
+  zephyr_library_sources_ifdef(CONFIG_AUN44_TEST_BATTERY test_battery.c)
+  zephyr_library_sources_ifdef(CONFIG_AUN44_TEST_DISPLAY test_display.c)
+  zephyr_library_sources_ifdef(CONFIG_AUN44_TEST_DISCONNECT test_disconnect.c)
+  zephyr_library_sources_ifdef(CONFIG_AUN44_TEST_SLEEP test_sleep.c)
+  zephyr_library_sources_ifdef(CONFIG_AUN44_TEST_CHARGE test_charge.c)
+endif()

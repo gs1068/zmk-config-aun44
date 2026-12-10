@@ -1,0 +1,35 @@
+# ビルドガイドの見た目と書き方（全部の版で共通）。 版ごとの設定は guide/v<N>/mkdocs.yml が INHERIT で読む。
+# 版の分け方は docs/conventions.md §13。
+repo_url: https://github.com/gs1068/zmk-config-aun44
+repo_name: gs1068/zmk-config-aun44
+copyright: '© 2026 KARAKURI + ・ ガイド：MIT ・ <a href="https://github.com/gs1068/zmk-config-aun44/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a>'
+docs_dir: docs
+strict: true
+theme:
+  name: material
+  language: ja
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - content.action.edit
+plugins:
+  - search:
+      lang: ja
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+extra:
+  # 版の切り替え（ページ上部）。 一覧は tools/guide_site.py が site/versions.json に書く
+  version:
+    provider: mike
+  social:
+    - icon: fontawesome/brands/x-twitter
+      link: https://x.com/karakuri_plus
+      name: KARAKURI + （X）
+    - icon: simple/note
+      link: https://note.com/karakuri_plus
+      name: KARAKURI + （note）

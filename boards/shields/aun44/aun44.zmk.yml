@@ -1,0 +1,17 @@
+file_format: "1"
+id: aun44
+name: aun44
+type: shield
+url: https://github.com/gs1068/zmk-config-aun44
+requires: [xiao_ble]
+exposes: [i2c_oled]
+features:
+  - keys
+  - encoder
+  - pointer
+siblings:
+  - aun44_left
+  - aun44_right
+  - aun44_right_main
+  - aun44_keytest
+  - aun44_keytest_main

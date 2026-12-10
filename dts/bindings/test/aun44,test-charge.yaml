@@ -1,0 +1,15 @@
+description: |
+  テスト専用。起動から at-ms[i] 経ったら、充電の状態 states[i]（src/charge_state.h の
+  enum aun44_charge）を aun44,charge-state と同じ入力で出す。
+
+compatible: "aun44,test-charge"
+
+include: base.yaml
+
+properties:
+  states:
+    type: array
+    required: true
+  at-ms:
+    type: array
+    required: true

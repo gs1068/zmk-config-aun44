@@ -1,0 +1,5 @@
+description: 押すと XIAO の LED に電池の残量の色を出す（左右とも）
+
+compatible: "aun44,behavior-battery-led"
+
+include: zero_param.yaml

@@ -1,0 +1,13 @@
+description: |
+  テスト専用の電池。読むたびに levels を先頭から 1 つずつ返し、最後の値で止まる。
+  BabbleSim（nrf52_bsim）には電池が無いので、ZMK の zmk,battery をこれで埋める。
+
+compatible: "aun44,test-battery"
+
+include: base.yaml
+
+properties:
+  levels:
+    type: array
+    required: true
+    description: 残量（%）の並び

@@ -1,0 +1,133 @@
+# テストは amd64 で動かす。 模擬ボード（nrf52_bsim）は 32 bit の x86 向けで、arm64 では構成の時点で落ちる
+version: "3"
+
+vars:
+  IMAGE: zmkfirmware/zmk-dev-arm:4.1
+  VOLUME: zmk-aun44-ws4
+  RUN: docker run --rm -v {{.VOLUME}}:/ws -v {{.ROOT_DIR}}:/src
+  RUN_AMD64: docker run --rm --platform linux/amd64 -v {{.VOLUME}}:/ws -v {{.ROOT_DIR}}:/src
+  C_FILES:
+    sh: git ls-files --cached --others --exclude-standard '*.c' '*.h' | tr '\n' ' '
+  CHANGED:
+    sh: "{ git diff --name-only --diff-filter=d \"$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)\"; git ls-files --others --exclude-standard; } | sort -u | tr '\\n' ' '"
+  BSIM: export BSIM_OUT_PATH=/ws/tools/bsim BSIM_COMPONENTS_PATH=/ws/tools/bsim/components
+
+tasks:
+  setup:
+    desc: ZMK・Zephyr・BabbleSim を Docker のボリュームに用意する
+    cmds:
+      - |
+        {{.RUN}} {{.IMAGE}} bash -euc '
+          mkdir -p /ws/manifest && cp /src/config/west.yml /ws/manifest/west.yml
+          cd /ws && [ -d .west ] || west init -l manifest
+          west config manifest.group-filter -- +babblesim
+          west update --fetch-opt=--filter=tree:0 -n
+        '
+      - "{{.RUN_AMD64}} {{.IMAGE}} bash -euc 'cd /ws/tools/bsim && make everything -j8 > /ws/bsim-make.log'"
+      - uv run pre-commit install
+
+  check:
+    desc: 機械で見る決まりを全部（.pre-commit-config.yaml）。 push の前に通す
+    cmds:
+      # --all-files は git にまだ入っていないファイルを見ない
+      - uv run pre-commit run --files $(git ls-files --cached --others --exclude-standard)
+
+  check:changed:
+    desc: main から変えたファイルだけ検査する。 エージェントが作業を終える前に回す
+    cmds:
+      - uv run pre-commit run --files {{.CHANGED}}
+
+  check:update:
+    desc: pre-commit の外のフックの版を上げる
+    cmds:
+      - uv run pre-commit autoupdate
+
+  pr:
+    desc: "PR をドラフトで作る。 task pr -- --title 'feat(keymap): …' --body-file <本文>。 Open にするのは確かめ終えてから"
+    cmds:
+      - python3 tools/pr_label.py create {{.CLI_ARGS}}
+
+  repo:settings:
+    desc: GitHub の設定（スカッシュだけ・main の保護・ラベル）と .github/settings/ の違いを出す。 -- --apply で当てる
+    cmds:
+      - uv run python tools/repo_settings.py {{.CLI_ARGS}}
+
+  public:export:
+    desc: 公開するリポジトリへ、許可したものだけを写す。 task public:export -- <空のフォルダ>
+    cmds:
+      - uv run python tools/export_public.py {{.CLI_ARGS}}
+
+  fmt:
+    desc: C と Python を整形し直す
+    cmds:
+      - uv run clang-format -i {{.C_FILES}}
+      - uv run ruff format
+      - uv run ruff check --fix
+
+  build:
+    desc: build.yaml の全部（または名前で選んだもの）を build/ に出し、効いていない設定が無いか確かめる
+    cmds:
+      - uv run python tools/build.py --image {{.IMAGE}} --volume {{.VOLUME}} {{.CLI_ARGS}}
+
+  flash:
+    desc: USB で挿した XIAO に、右か左かを見分けて build/ の UF2 を書く（リセット不要・-- --right <UF2> で差し替え）
+    cmds:
+      - uv run python tools/flash.py {{.CLI_ARGS}}
+
+  guide:
+    desc: ビルドガイドのいちばん新しい版を手元で表示する（http://127.0.0.1:8000）
+    cmds:
+      - uv run --group guide python tools/guide_site.py --serve
+
+  guide:build:
+    desc: ビルドガイドの全部の版を site/<版>/ に書き出す。壊れたリンクがあれば落ちる
+    cmds:
+      - uv run --group guide python tools/guide_site.py
+
+  splash:font:
+    desc: 起動の演出の字を、版を固定したフォントから src/splash_font.c に書き出す
+    cmds:
+      - uv run python tools/splash_font.py
+
+  splash:preview:
+    desc: 起動の演出をファームと同じ C で PC の上で動かし、docs/img/splash-<名前>.gif にする（README の絵）
+    cmds:
+      - uv run python tools/splash_preview.py
+
+  build:diag:
+    desc: 計測用のファーム（ball / trace / sleep / idle / wake）を build/ に出す。右の配列は RIGHT=aun44_right_main で選ぶ
+    vars:
+      RIGHT: '{{.RIGHT | default "aun44_right"}}'
+    cmds:
+      - uv run python tools/build.py --image {{.IMAGE}} --volume {{.VOLUME}} --diag --right {{.RIGHT}} {{.CLI_ARGS}}
+
+  check:layout:
+    desc: 組み立て途中の確認のページ（ガイドの check-tool/）が読むキーの並びを書き出す。 配列か確認用のキーマップを変えたら打つ
+    cmds:
+      - uv run python tools/check_layout.py
+
+  ball:
+    desc: 計測用のファーム（ball）のログを読み、ボールのセンサーの読みをひと弾きごとにまとめる
+    cmds:
+      - uv run python tools/ball.py {{.CLI_ARGS}}
+
+  cursor:
+    desc: Mac のカーソルの動きを測り、レポートの間隔とカクつきをまとめる
+    cmds:
+      - uv run python tools/cursor.py {{.CLI_ARGS}}
+
+  test:
+    desc: C の計算のテスト（tests/unit・ztest）と、BabbleSim で左右を繋いだ画面の照合（tests/ble）
+    cmds:
+      - |
+        {{.RUN_AMD64}} {{.IMAGE}} bash -euc '
+          cd /ws && west zephyr-export > /dev/null && {{.BSIM}}
+          python3 /src/tests/unit/run_ztest.py
+          python3 /src/tests/ble/run.py {{.CLI_ARGS}}
+        '
+
+  test:accept:
+    desc: テストの結果をスナップショットに書く。**差分を読んでから使う**
+    cmds:
+      - task: test
+        vars: { CLI_ARGS: "--accept {{.CLI_ARGS}}" }

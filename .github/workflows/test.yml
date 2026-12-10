@@ -1,0 +1,76 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ble:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    container:
+      image: docker.io/zmkfirmware/zmk-build-arm:4.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: src
+          persist-credentials: false
+
+      # コンテナの中では `${{ github.workspace }}` が存在しないホスト側のパスを指す。 $GITHUB_WORKSPACE で組む
+      - name: Paths
+        run: |
+          ws="$GITHUB_WORKSPACE/ws"
+          mkdir -p "$ws"
+          {
+            echo "WS=$ws"
+            echo "BSIM_OUT_PATH=$ws/tools/bsim"
+            echo "BSIM_COMPONENTS_PATH=$ws/tools/bsim/components"
+            echo "TEST_BUILD_DIR=$ws/build/tests"
+            echo "ZMK_APP=$ws/zmk/app"
+          } >> "$GITHUB_ENV"
+
+      - name: Cache west modules
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ws/zmk
+            ws/zephyr
+            ws/modules
+            ws/tools
+          key: ble-test-${{ hashFiles('src/config/west.yml') }}
+        continue-on-error: true
+
+      - name: West
+        run: |
+          cd "$WS"
+          mkdir -p manifest && cp "$GITHUB_WORKSPACE/src/config/west.yml" manifest/west.yml
+          [ -d .west ] || west init -l manifest
+          west config manifest.group-filter -- +babblesim
+          west update --fetch-opt=--filter=tree:0 -n
+          west zephyr-export
+
+      - name: BabbleSim
+        run: cd "$BSIM_OUT_PATH" && make everything -j4 > /dev/null
+
+      - name: Unit
+        run: python3 "$GITHUB_WORKSPACE/src/tests/unit/run_ztest.py"
+
+      - name: Test
+        run: python3 "$GITHUB_WORKSPACE/src/tests/ble/run.py"
+
+      - name: Logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ble-test-logs
+          path: ws/build/tests/**/*.log

@@ -1,0 +1,19 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/* 組み立て途中の確認用。 44 キーに全部ちがう文字（Shift や Space の位置も文字を打つ）。
+   押したキーは src/check_report.c が USB のシリアルへも送る。 */
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+        test_layer {
+            display-name = "Test";
+            bindings = <
+            &kp A  &kp B  &kp C  &kp D  &kp E  &kp F  &kp G  &kp H  &kp I  &kp J  &kp K  &kp L
+            &kp M  &kp N  &kp O  &kp P  &kp Q  &kp R  &kp S  &kp T  &kp U  &kp V  &kp W  &kp X
+            &kp Y  &kp Z  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp MINUS
+            &kp EQUAL  &kp LBKT  &kp RBKT  &kp BSLH  &kp SQT  &kp SEMI  &kp COMMA
+            >;
+        };
+    };
+};

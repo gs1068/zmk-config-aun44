@@ -1,0 +1,16 @@
+description: |
+  テスト専用の白黒ディスプレイ。描かれた画面を printk で文字の絵にして出す。
+  画素の並びと色の向きは sharp,ls0xx（nice!view）と同じにしてあり、
+  LVGL は実機と同じ経路で描く。
+
+compatible: "aun44,test-display"
+
+include: base.yaml
+
+properties:
+  width:
+    type: int
+    required: true
+  height:
+    type: int
+    required: true

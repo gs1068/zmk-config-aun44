@@ -1,0 +1,16 @@
+name: ビルドガイドの誤り
+description: ガイドの間違い・分かりにくい所
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: ページの URL
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: どこが、どう違うか
+    validations:
+      required: true

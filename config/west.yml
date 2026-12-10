@@ -1,0 +1,50 @@
+manifest:
+  remotes:
+    - name: cormoran
+      url-base: https://github.com/cormoran
+  defaults:
+    remote: cormoran
+  projects:
+    # ZMK は DYA Studio に対応した fork（main+dya）。 版はコミットで固定する。
+    # Zephyr は fork が指すものをそのまま使う。
+    - name: zmk
+      revision: e5c9b6915b56801193e359dd9bad4a167ce0d1b8  # main+dya
+      import: app/west.yml
+    - name: zmk-module-runtime-input-processor
+      revision: decf628d7ce5ed95b520c650824c28ea9de649c1
+    - name: zmk-module-ble-management
+      revision: 57738cc4fc6ba80e82a7ac57741a0339cb186cd4
+    - name: zmk-feature-os-detection
+      revision: 3052679f645b8fc1997275c2eaa6b86bdd55ca01
+    - name: zmk-feature-default-layer
+      revision: b25cb5b324da2d9bbc84e1877c775f5b2b7c6845  # codex/custom-rpc-rewrite（DYA2 と同じ）
+    - name: zmk-module-settings-rpc
+      revision: 78f86df9e6c5edaf57bef3ccbd7f360cfdf49291
+    - name: zmk-feature-custom-settings
+      revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f
+    - name: zmk-feature-runtime-combo
+      revision: d9490e7b5d41c516221d131241009e81740efcee
+    - name: zmk-feature-runtime-macro
+      revision: 38530962eb7061b60efcb98e84585cfb1f0cb6de
+    - name: zmk-feature-input-stream
+      revision: aeb015908a42a7615ccdccc7feb3a10d23132a71
+    - name: zmk-feature-module-physical-layout
+      revision: 4f18de45dc27820725d267916b4cdacc0e0b6cf9
+    - name: zmk-behavior-runtime-sensor-rotate
+      revision: 8b1125ed676c1f5e14145d217984f33d0ebdcef4
+    - name: zmk-feature-runtime-tapdance
+      revision: 3ed2c36ed94b16601eeba2ed39a27cc93e9a53ee
+    - name: zmk-feature-device-info
+      revision: 8cedd2dd9f04e19ea5a17b94914dd47a09d8db11
+    - name: zmk-feature-kscan-diagnostics
+      revision: 1432f7fe0cfe903cd7d3c9931ae6bd6f2e1f328e
+    - name: zmk-module-devtool
+      revision: 9938a2c73c06d6e65ba2c0b68c9aa044a467eafc
+    - name: zmk-feature-watchdog
+      revision: 84ad14c6c3645dc40b23f45d08ab45418655f912
+    - name: zmk-feature-fast-keymap
+      revision: 21d9af3c2ad694f823ad007b361b091c1e366eee  # main+dya が要る変更を持つ
+    - name: zmk-feature-zephyr-setting-expose
+      revision: 5c89bc71122840ea46032fc241bef8665b99728a
+  self:
+    path: config

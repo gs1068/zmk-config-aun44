@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>aun44 組み立て途中の確認</title>
+<style>
+  :root { --ok: #1a8a3a; --ng: #c62828; --wait: #9e9e9e; --down: #f2b705; }
+  body { font-family: -apple-system, "Hiragino Sans", sans-serif; margin: 20px 28px; background: #f4f4f2; color: #222; }
+  h1 { font-size: 22px; margin: 0 0 12px; }
+  .top { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  button { font-size: 15px; padding: 9px 18px; border-radius: 8px; border: 1px solid #888; background: #fff; cursor: pointer; }
+  button.primary { background: #1f6fd1; color: #fff; border-color: #1f6fd1; }
+  button.judge { background: #222; color: #fff; border-color: #222; font-size: 17px; padding: 12px 28px; }
+  .link { font-size: 15px; font-weight: bold; padding: 6px 12px; border-radius: 20px; background: #eee; color: var(--wait); }
+  .link.on { background: #e3f4e8; color: var(--ok); }
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+  .card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px #0002; margin-bottom: 14px; }
+  .card h2 { font-size: 16px; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: center; }
+  .expect { font-size: 13px; color: #555; margin: 0 0 10px; }
+  .badge { font-size: 14px; padding: 3px 12px; border-radius: 12px; color: #fff; background: var(--wait); }
+  .badge.ok { background: var(--ok); } .badge.ng { background: var(--ng); }
+  svg rect.key { fill: #fff; stroke: #bbb; stroke-width: 2; }
+  svg rect.key.on { fill: var(--ok); stroke: var(--ok); }
+  svg rect.key.down { fill: var(--down); stroke: var(--down); }
+  svg rect.key.ng { fill: #fde7e7; stroke: var(--ng); stroke-width: 4; }
+  svg text { font-size: 11px; fill: #777; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  svg text.on { fill: #fff; } svg text.ng { fill: var(--ng); font-weight: bold; }
+  .pair { display: flex; gap: 8px; }
+  .cell { flex: 1; border: 2px solid #ccc; border-radius: 8px; padding: 10px 6px; text-align: center; font-size: 14px; color: #777; }
+  .cell.on { border-color: var(--ok); background: #e3f4e8; color: var(--ok); font-weight: bold; }
+  .cell.ng { border-color: var(--ng); background: #fde7e7; color: var(--ng); font-weight: bold; }
+  .cross { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .cross .blank { visibility: hidden; }
+  .big { font-size: 20px; font-weight: bold; display: block; }
+  #log { font-size: 13px; font-family: ui-monospace, monospace; height: 150px; overflow: hidden; color: #444; margin: 0; padding-left: 18px; }
+  #log li:first-child { color: #000; font-weight: bold; }
+  #result { border-radius: 12px; padding: 18px 22px; font-size: 16px; background: #ddd; color: #555; }
+  #result.ok { background: var(--ok); color: #fff; }
+  #result.ng { background: #fff; border: 3px solid var(--ng); color: #222; }
+  #result h3 { margin: 0 0 8px; font-size: 22px; }
+  #result.ng h3 { color: var(--ng); }
+  #result li { margin: 4px 0; }
+  .fix { color: #555; font-size: 14px; }
+  #viewOk.picked { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: bold; }
+  #viewNg.picked { background: var(--ng); border-color: var(--ng); color: #fff; font-weight: bold; }
+  #viewOk.picked::before, #viewNg.picked::before { content: '✓ '; }
+  #start { background: #fff; border-radius: 14px; padding: 28px 32px; box-shadow: 0 2px 8px #0002; max-width: 760px; }
+  #start ol { font-size: 17px; line-height: 2; margin: 8px 0 20px; }
+  #start button { font-size: 22px; padding: 14px 40px; }
+  #start .err { color: var(--ng); font-size: 15px; margin-top: 12px; }
+  #test { display: none; }
+  .steps { display: flex; gap: 8px; margin: 0 0 16px; }
+  .steps div { flex: 1; padding: 10px 14px; border-radius: 10px; background: #e6e6e3; color: #888; font-weight: bold; }
+  .steps div.now { background: #1f6fd1; color: #fff; } .steps div.done { background: #d7eedd; color: var(--ok); }
+  .panel { background: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 2px 8px #0002; max-width: 860px; margin-bottom: 16px; }
+  .panel h2 { margin-top: 0; }
+  .panel ol { font-size: 16px; line-height: 2; }
+  .choice { display: flex; gap: 14px; margin: 12px 0 4px; }
+  .choice button { flex: 1; font-size: 19px; font-weight: bold; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center; border-width: 3px; }
+  .choice button img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #e4e4e1; border-radius: 8px; }
+  .choice button.picked { border-color: #1f6fd1; color: #1f6fd1; background: #eef4fd; }
+  .todo .row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #eee; font-size: 16px; }
+  .todo .row b { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #1f6fd1; color: #fff; display: grid; place-items: center; }
+  .todo .row span { flex: 1; }
+  .todo .row .dl, .todo .row button { flex: none; min-width: 170px; text-align: center; }
+  .next { display: flex; gap: 12px; margin-top: 18px; }
+  .next .primary { font-size: 18px; padding: 12px 30px; }
+  .side { border: 2px solid #e3e3df; border-radius: 12px; padding: 4px 18px 10px; margin: 12px 0; }
+  .side h3 { font-size: 18px; margin: 14px 0 4px; }
+  .side h3 span { font-size: 15px; color: #fff; background: #1f6fd1; padding: 3px 10px; border-radius: 12px; }
+  button.skip { background: none; border: none; color: #666; text-decoration: underline; }
+  a.dl { display: inline-block; background: #1f6fd1; color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+  .note { font-size: 14px; color: #555; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<h1>aun44 組み立て途中の確認（ケースに入れる前）</h1>
+<div class="steps"><div id="st1" class="now">① テスト用を書く</div><div id="st2">② テスト</div><div id="st3">③ 製品用を書く</div></div>
+
+<div class="panel" id="pickPanel">
+  <h2>右に画面（nice!view）を付けますか</h2>
+  <p class="note">nice!view は、右の奥に付けられる小さな画面です（別売り）。 電池の残量やつながっている先が出ます</p>
+  <div class="choice">
+    <button id="withView"><img src="../img/3d-hero.jpg" alt=""><span>付ける</span></button>
+    <button id="noView"><img src="../img/3d-hero-main.jpg" alt=""><span>付けない</span></button>
+  </div>
+</div>
+
+<div class="panel hidden" id="step1">
+  <h2>① テスト用のファームを書く</h2>
+  <p class="note">左と右に、1 回ずつ書き込みます。 1 台ずつ USB でつなぎます</p>
+  <div class="side">
+    <h3>左（エンコーダーがある方）　<span>製品用を書く</span></h3>
+    <p class="note">左は、テストのときも製品用のまま使います</p>
+    <div class="todo">
+      <div class="row"><b>1</b><span>左を USB でつなぎ、左の XIAO のリセットを 2 回続けて押す。 XIAO-BOOT が出ます</span></div>
+      <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。 ドライブが消えたら完了</span><a class="dl" id="dlLeft">左の製品用</a></div>
+    </div>
+  </div>
+  <div class="side">
+    <h3>右（ボールがある方）　<span>テスト用を書く</span></h3>
+    <div class="todo">
+      <div class="row"><b>1</b><span>右を USB でつなぎ、右の XIAO のリセットを 2 回続けて押す。 XIAO-BOOT が出ます（初めてなのでリセットが要ります）</span></div>
+      <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。 ドライブが消えたら完了</span><a class="dl" id="dlTest">右のテスト用</a></div>
+    </div>
+    <div class="err" id="bootErr1"></div>
+    <p class="note">前に aun44 のファームを書いたことがある右なら、<button id="boot1">書き込み待ちにする</button> でも XIAO-BOOT を出せます（一覧の aun44 を選ぶ）</p>
+  </div>
+  <p class="next"><button class="primary" id="toTest">② テストへ（右は USB でつないだまま）</button><button class="skip" id="skip1">テストをとばして ③ へ</button></p>
+</div>
+
+<div id="start" class="panel hidden">
+  <h2>② テスト</h2>
+  <p>ボタンを押すと小さな窓が出ます。 <b>aun44</b> を選んで「接続」を押します</p>
+  <p class="next"><button class="primary" id="connect">テストを始める</button><button class="skip" id="skip2">テストをとばして ③ へ</button></p>
+  <div class="err" id="startErr"></div>
+</div>
+
+<div id="test">
+<div class="top">
+  <span class="link" id="link">右：つながっていない</span>
+  <span class="link" id="left">左：つながっていない</span>
+  <button id="reset">最初からやり直す</button>
+</div>
+
+<div class="layout">
+  <div>
+    <div class="card">
+      <h2>キー（44 個） <span class="badge" id="keyBadge">0 / 44</span></h2>
+      <p class="expect">1 個ずつ押します。 スイッチを付ける前なら、基板の表からスイッチの 2 つの穴をピンセットで同時に触れます。 <b>押している間は黄色</b>、<b>一度押せたキーは緑</b>になります</p>
+      <svg id="keys" width="100%"></svg>
+    </div>
+    <div class="card">
+      <h2>届いた操作</h2>
+      <ol id="log" reversed></ol>
+    </div>
+    <div id="result">全部済んだら「判定する」を押します</div>
+    <p><button class="judge" id="judge">判定する</button></p>
+  </div>
+  <div>
+    <div class="card">
+      <h2>エンコーダー（左） <span class="badge" id="encBadge">未</span></h2>
+      <p class="expect">左右に 1 段ずつ回します。 回した向きが緑になります</p>
+      <div class="pair"><div class="cell" id="encL">左に回す</div><div class="cell" id="encR">右に回す</div></div>
+    </div>
+    <div class="card">
+      <h2>ボール（右） <span class="badge" id="ballBadge">未</span></h2>
+      <p class="expect">受け皿にボールを載せ、上下左右に転がします（手前が下）。 転がした向きが緑になります</p>
+      <div class="cross">
+        <div class="cell blank"></div><div class="cell" id="ballU">上</div><div class="cell blank"></div>
+        <div class="cell" id="ballL">左</div><div class="cell blank"></div><div class="cell" id="ballR">右</div>
+        <div class="cell blank"></div><div class="cell" id="ballD">下</div><div class="cell blank"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>電池 <span class="badge" id="batBadge">未</span></h2>
+      <p class="expect">左右とも残量（%）が出れば OK です。 左は電源を入れると出ます</p>
+      <div class="pair">
+        <div class="cell" id="batL">左<span class="big">--</span></div>
+        <div class="cell" id="batR">右<span class="big">--</span></div>
+      </div>
+    </div>
+    <div class="card" id="viewCard">
+      <h2>nice!view <span class="badge" id="viewBadge">未</span></h2>
+      <p class="expect">画面全体の市松模様が、1 秒ごとに白黒反転していれば OK です。 欠けた行・点かない所・反転しない所があれば NG を押します</p>
+      <div class="pair"><button id="viewOk">きれいに出ている</button><button id="viewNg">欠け・消えがある</button></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="panel hidden" id="step3">
+  <h2>③ 製品用のファームを書く</h2>
+  <div class="todo">
+    <div class="row"><b>1</b><span><strong>右（ボールがある方）</strong>を USB でつないだまま、ボタンを押す。 XIAO-BOOT が出ます（リセットは要りません。 出ないときだけ、リセットを 2 回）</span><button id="boot3">書き込み待ちにする</button></div>
+    <div class="row"><b>2</b><span>青いボタンでファイルを保存し、それを XIAO-BOOT にドラッグ。 ドライブが消えたら完了です（左はそのままで構いません）</span><a class="dl" id="dlProd">右の製品用</a></div>
+  </div>
+  <div class="err" id="bootErr3"></div>
+</div>
+<script>
+const DIRS = ['u', 'd', 'l', 'r'];
+const NAMES = {u: '上', d: '下', l: '左', r: '右'};
+/* raw は右が電源を入れてからの回数、base は「最初からやり直す」を押した時点の回数。 回数が増えたら確かめた */
+const S = {layouts: null, legends: [], layout: null, down: 0n, bat: {L: -1, R: -1}, view: null, judged: false, lastAt: 0,
+           raw: null, base: null};
+const $ = (id) => document.getElementById(id);
+const has = (mask, i) => ((mask >> BigInt(i)) & 1n) === 1n;
+const changed = (now, then) => now !== then;   // 回数は 1 バイトで回るので、増えたかではなく違うかで見る
+const keyOk = (i) => !!S.raw && changed(S.raw.presses[i], S.base.presses[i]);
+const encOk = (k) => !!S.raw && changed(S.raw.enc[k], S.base.enc[k]);
+const ballOk = (k) => !!S.raw && changed(S.raw.ball[k], S.base.ball[k]);
+
+async function load() {
+  const j = await (await fetch('layout.json')).json();
+  S.layouts = j.layouts; S.legends = j.legends; setLayout('niceview');
+}
+
+function setLayout(name) {
+  if (S.layout === name) return;
+  S.layout = name;
+  const keys = S.layouts[name], u = 0.62, svg = $('keys');
+  const w = Math.max(...keys.map(k => k[2] + k[0])) * u + 8, h = Math.max(...keys.map(k => k[3] + k[1])) * u + 8;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = keys.map((k, i) =>
+    `<rect class="key" id="k${i}" rx="6" x="${k[2] * u + 4}" y="${k[3] * u + 4}" width="${k[0] * u - 6}" height="${k[1] * u - 6}"></rect>` +
+    `<text id="t${i}" x="${(k[2] + k[0] / 2) * u + 1}" y="${(k[3] + k[1] / 2) * u + 1}">${S.legends[i] ?? i}</text>`).join('');
+  $('viewCard').style.display = name === 'niceview' ? '' : 'none';
+}
+
+function log(text) {
+  const li = document.createElement('li'); li.textContent = text;
+  $('log').prepend(li); while ($('log').children.length > 8) $('log').lastChild.remove();
+}
+
+function keyName(i) { return `${S.legends[i] ?? ''}（${i} 番）`; }
+
+/* 右のファームの行: CHK state layout=<名前> presses=<キーごとの回数 2 桁 × 44> down=<16 桁> enc=<左>,<右>
+   ball=<上>,<下>,<左>,<右> batL=<%> batR=<%> */
+function onLine(line) {
+  const m = line.match(/CHK state (.*)/); if (!m) return;
+  const f = Object.fromEntries(m[1].trim().split(/\s+/).map(kv => kv.split('=')));
+  if (!f.presses) return;
+  setLayout(f.layout);
+  const raw = {presses: f.presses.match(/../g).map(h => parseInt(h, 16)), enc: f.enc.split(',').map(Number),
+               ball: f.ball.split(',').map(Number)};
+  const down = BigInt('0x' + f.down), prev = S.raw ?? raw;
+  if (!S.base) S.base = structuredClone(raw);
+  for (let i = 0; i < 44; i++) if (changed(raw.presses[i], prev.presses[i])) log(`キー ${keyName(i)}`);
+  if (changed(raw.enc[0], prev.enc[0])) log('エンコーダー 左回し');
+  if (changed(raw.enc[1], prev.enc[1])) log('エンコーダー 右回し');
+  DIRS.forEach((d, k) => { if (changed(raw.ball[k], prev.ball[k])) log(`ボール ${NAMES[d]}`); });
+  const batL = +f.batL;
+  if (batL >= 0 && S.bat.L < 0) log(`左とつながった（電池 ${batL}%）`);
+  Object.assign(S, {raw, down, bat: {L: batL, R: +f.batR}, lastAt: Date.now()});
+  render();
+}
+
+function status() {
+  const keys = [...Array(44).keys()].filter(i => !keyOk(i));
+  const encMiss = [encOk(0) ? null : '左回し', encOk(1) ? null : '右回し'].filter(Boolean);
+  const ballMiss = DIRS.filter((d, k) => !ballOk(k)).map(d => NAMES[d]);
+  return {keys, encMiss, ballMiss, batMiss: S.bat.L < 0 || S.bat.R < 0,
+          viewNeeded: S.layout === 'niceview'};
+}
+
+function setBadge(id, ok, text) {
+  const b = $(id); b.textContent = text ?? (ok ? 'OK' : (S.judged ? 'NG' : '未'));
+  b.className = 'badge' + (ok ? ' ok' : S.judged ? ' ng' : '');
+}
+
+function setCell(id, ok) { const c = $(id); c.classList.toggle('on', ok); c.classList.toggle('ng', !ok && S.judged); }
+
+function render() {
+  if (!S.layouts) return;
+  const st = status();
+  for (let i = 0; i < 44; i++) {
+    const r = $('k' + i), t = $('t' + i); if (!r) continue;
+    const on = keyOk(i), down = has(S.down, i), ng = !on && S.judged;
+    r.setAttribute('class', 'key' + (down ? ' down' : on ? ' on' : ng ? ' ng' : ''));
+    t.setAttribute('class', down || on ? 'on' : ng ? 'ng' : '');
+  }
+  setBadge('keyBadge', st.keys.length === 0, `${44 - st.keys.length} / 44`);
+  if (st.keys.length && S.judged) $('keyBadge').className = 'badge ng';
+  setCell('encL', encOk(0)); setCell('encR', encOk(1)); setBadge('encBadge', !st.encMiss.length);
+  DIRS.forEach((d, k) => setCell('ball' + d.toUpperCase(), ballOk(k)));
+  setBadge('ballBadge', !st.ballMiss.length);
+  for (const side of ['L', 'R']) {
+    const v = S.bat[side]; $('bat' + side).querySelector('.big').textContent = v < 0 ? '--' : `${v}%`; setCell('bat' + side, v >= 0);
+  }
+  setBadge('batBadge', !st.batMiss);
+  setBadge('viewBadge', S.view === true, S.view === false ? 'NG' : undefined);
+  $('viewOk').classList.toggle('picked', S.view === true); $('viewNg').classList.toggle('picked', S.view === false);
+  if (S.view === false) $('viewBadge').className = 'badge ng';
+  const live = Date.now() - S.lastAt < 1500;
+  $('link').textContent = live ? '右：つながっている' : '右：つながっていない'; $('link').className = 'link' + (live ? ' on' : '');
+  $('left').textContent = S.bat.L >= 0 ? '左：つながっている' : '左：つながっていない'; $('left').className = 'link' + (S.bat.L >= 0 ? ' on' : '');
+}
+
+function judge() {
+  S.judged = true; render();
+  const st = status(), ng = [];
+  const left = st.keys.filter(i => i < 44 && S.layouts[S.layout][i][2] < 700);
+  if (st.keys.length) {
+    if (S.bat.L < 0 && left.length === st.keys.filter(i => S.layouts[S.layout][i][2] < 700).length && left.length > 0) {
+      ng.push(['左のキーが 1 つも来ていない', '左の電源が入っているか、左とつながっているか（上の「左：」の表示）']);
+    }
+    ng.push([`押しても来なかったキー：${st.keys.map(keyName).join('、')}`, 'スイッチの足が曲がったり折れたりしていないか、そのキーのソケットのはんだ。 同じ行・同じ列がまとめて来ないなら XIAO の足のはんだ']);
+  }
+  if (st.encMiss.length) ng.push([`エンコーダー：${st.encMiss.join('・')}が来ない`, 'エンコーダーの足のはんだ（左の基板）']);
+  if (st.ballMiss.length) ng.push([`ボール：${st.ballMiss.join('・')}が来ない`, 'FFC の両端の差し込みと向き（4 章）・ボールが艶のあるものか（0 章）']);
+  if (S.bat.L < 0) ng.push(['左の電池が出ない', '左の電池が挿さっているか・電源スイッチ・左とのつながり']);
+  if (S.bat.R < 0) ng.push(['右の電池が出ない', '右の電池が挿さっているか']);
+  if (st.viewNeeded && S.view === false) ng.push(['nice!view に欠け・消えがある', 'nice!view のピンヘッダーのはんだ']);
+  if (st.viewNeeded && S.view === null) ng.push(['nice!view をまだ確かめていない', 'nice!view の欄のボタンを押します']);
+  const box = $('result');
+  if (!ng.length) {
+    box.className = 'ok'; box.innerHTML = '<h3>ALL OK</h3>全部の確認が済みました。 下の「③ 製品用のファームを書く」へ進みます';
+    $('step3').classList.remove('hidden'); setStep(3); $('step3').scrollIntoView({behavior: 'smooth'}); return;
+  }
+  box.className = 'ng';
+  box.innerHTML = `<h3>NG（${ng.length} 件）</h3><ul>` + ng.map(([what, fix]) => `<li><b>${what}</b><br><span class="fix">見る所：${fix}</span></li>`).join('') + '</ul>';
+}
+
+/* 確認用のファームの USB の名乗り（ZMK の既定の VID・PID）。 選ぶ画面にこれだけを出す */
+const AUN44 = {usbVendorId: 0x1d50, usbProductId: 0x615e};
+
+async function open(port) {
+  await port.open({baudRate: 115200});
+  S.port = port; showStep(2); $('start').classList.add('hidden'); $('test').style.display = 'block';
+  log('右とつながりました。 テストを始めます');
+  const reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
+  S.reader = reader;
+  let buf = '';
+  for (;;) {
+    const {value, done} = await reader.read(); if (done) break;
+    buf += value; const lines = buf.split('\n'); buf = lines.pop(); lines.forEach(onLine);
+  }
+}
+
+function showError(e) {
+  showStep(2); $('test').style.display = 'none';
+  $('startErr').textContent = e.name === 'NotFoundError'
+    ? 'aun44 が選ばれませんでした。 右の XIAO が USB でつながっているかを確かめ、もう一度押します'
+    : e.name === 'NetworkError' || e.name === 'InvalidStateError'
+      ? 'ほかのタブ（またはアプリ）が右の XIAO とつながっています。 そのタブを閉じてから、このタブを再読み込みします'
+      : `つなげませんでした（${e.message}）`;
+}
+
+$('connect').onclick = async () => {
+  if (!('serial' in navigator)) { $('startErr').textContent = 'Chrome か Edge で開きます（シリアルに対応したブラウザ）'; return; }
+  try { await open(await navigator.serial.requestPort({filters: [AUN44]})); } catch (e) { showError(e); }
+};
+/* 一度選んだ XIAO は、ページを開くだけでつなぐ */
+const RELEASE = 'https://github.com/gs1068/zmk-config-aun44/releases/latest/download/';
+const variant = () => localStorage.getItem('aun44.variant');
+function setStep(n) {
+  [1, 2, 3].forEach((k) => { $('st' + k).className = k < n ? 'done' : k === n ? 'now' : ''; });
+  $('st2').textContent = S.skipped ? '② テスト（とばした）' : '② テスト';
+  if (S.skipped) $('st2').className = '';
+}
+function showStep(n) {
+  setStep(n);
+  $('step1').classList.toggle('hidden', n !== 1);
+  $('start').classList.toggle('hidden', n !== 2 || !!S.port);
+  $('step3').classList.toggle('hidden', n !== 3);
+  if (n === 3) $('step3').scrollIntoView({behavior: 'smooth'});
+}
+function pick(v) {
+  localStorage.setItem('aun44.variant', v);
+  $('withView').classList.toggle('picked', v === 'WITH'); $('noView').classList.toggle('picked', v === 'NO');
+  const link = (id, file) => { $(id).href = RELEASE + file; $(id).download = file; $(id).title = file; };
+  link('dlLeft', 'aun44_left.uf2');
+  link('dlTest', `aun44_keytest_${v}_niceview.uf2`);
+  link('dlProd', `aun44_right_${v}_niceview.uf2`);
+  if (!S.port) showStep(1);
+}
+/* 書き込み待ちにする：シリアルを 1200 bps で開いて閉じると、右の XIAO が XIAO-BOOT を出す（ファームの AUN44_UF2_TOUCH） */
+async function toBootloader(errId) {
+  $(errId).textContent = '';
+  try {
+    if (S.reader) { await S.reader.cancel().catch(() => {}); S.reader = null; }
+    if (S.port) { await S.port.close().catch(() => {}); }
+    const port = S.port ?? await navigator.serial.requestPort({filters: [AUN44]});
+    await port.open({baudRate: 1200}); await port.close();
+    S.port = null; S.lastAt = 0;
+    $(errId).style.color = 'var(--ok)'; $(errId).textContent = '書き込み待ちにしました。 数秒で XIAO-BOOT が出ます';
+  } catch (e) {
+    $(errId).style.color = ''; $(errId).textContent = e.name === 'NotFoundError'
+      ? 'aun44 が一覧に出ない場合は、右のリセットを 2 回続けて押して XIAO-BOOT を出します'
+      : `書き込み待ちにできませんでした（${e.message}）。 右のリセットを 2 回続けて押して XIAO-BOOT を出します`;
+  }
+}
+$('withView').onclick = () => pick('WITH');
+$('noView').onclick = () => pick('NO');
+$('boot1').onclick = () => toBootloader('bootErr1');
+$('boot3').onclick = () => toBootloader('bootErr3');
+/* 前に選んだ XIAO があれば、② に進んだときに自動でつなぐ */
+async function autoConnect() {
+  const ports = 'serial' in navigator ? await navigator.serial.getPorts() : [];
+  if (ports.length && !S.port) open(ports[0]).catch(showError);
+}
+$('toTest').onclick = () => { showStep(2); autoConnect(); };
+$('skip1').onclick = () => { S.skipped = true; showStep(3); };
+$('skip2').onclick = () => { S.skipped = true; showStep(3); };
+if (variant()) pick(variant());
+$('judge').onclick = judge;
+/* 右は電源を入れてからの回数を持ったままなので、押した時点の回数を基準にして、そこから変わったものを見る */
+$('reset').onclick = () => {
+  if (S.raw) S.base = structuredClone(S.raw);
+  Object.assign(S, {view: null, judged: false});
+  $('result').className = ''; $('result').textContent = '全部済んだら「判定する」を押します'; $('log').innerHTML = '';
+  render();
+};
+/* 判定はマウスで押したときだけ。 ボタンに残ったフォーカスへ Space・Enter が届いて押されないように、キーの入力は受けない */
+document.addEventListener('keydown', (e) => {
+  e.preventDefault();
+  if (S.raw && e.key.length === 1) log(`パソコンに届いた文字：${e.key}`);
+}, true);
+document.querySelectorAll('button').forEach((b) => b.addEventListener('mouseup', () => b.blur()));
+$('viewOk').onclick = () => { S.view = true; log('nice!view：きれいに出ている'); render(); };
+$('viewNg').onclick = () => { S.view = false; log('nice!view：欠け・消えがある'); render(); };
+setInterval(render, 500);
+load();
+</script>
+</body>
+</html>

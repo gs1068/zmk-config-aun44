@@ -1,0 +1,16 @@
+# zephyr/module.yml は追跡する。 ディレクトリごと無視すると Invalid SHIELD で落ちる
+/zephyr/*
+!/zephyr/module.yml
+/zmk/
+/modules/
+/.west/
+
+build/
+*.uf2
+.DS_Store
+__pycache__/
+.venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+site/

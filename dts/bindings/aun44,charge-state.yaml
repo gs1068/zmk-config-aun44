@@ -1,0 +1,8 @@
+description: |
+  USB と充電 IC の合図（XIAO の CHG）を読み、充電の状態が変わったら入力（INPUT_EV_ABS の
+  AUN44_CHARGE_CODE）として出す（src/charge_state.c）。 値は src/charge_state.h の enum aun44_charge。
+  左は zmk,input-split で右へ送り、右の画面が左右の充電を出す。 LED の色もこれを見る。
+
+compatible: "aun44,charge-state"
+
+include: base.yaml
