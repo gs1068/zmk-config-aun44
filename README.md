@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
-![aun44](docs/img/hero.jpg)
+![aun44](guide/v1/docs/img/3d-hero.jpg)
 
 **aun44** は、打鍵感より**薄さと持ち運びやすさ**を選んだ分割キーボードのキットです。
 44 キーの格子配列に、右手の親指で転がす 19 mm のトラックボールを載せ、ZMK で左右とも無線で動きます。
