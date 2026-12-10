@@ -12,7 +12,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
-![aun44](guide/v1/docs/img/3d-hero.jpg)
+| nice!view あり | nice!view なし |
+|:-:|:-:|
+| ![nice!view を付けた aun44](guide/v1/docs/img/3d-hero.jpg) | ![nice!view を付けない aun44](guide/v1/docs/img/3d-hero-main.jpg) |
 
 **aun44** は、打鍵感より**薄さと持ち運びやすさ**を選んだ分割キーボードのキットです。
 44 キーの格子配列に、右手の親指で転がす 19 mm のトラックボールを載せ、ZMK で左右とも無線で動きます。
@@ -20,14 +22,14 @@
 
 ## 画面（右の nice!view）
 
-| 起動するたびに、6 種から 1 つ | | |
-|:-:|:-:|:-:|
-| <img src="docs/img/splash-ball.gif" width="260" alt="ボール"> | <img src="docs/img/splash-breakout.gif" width="260" alt="44 キー崩し"> | <img src="docs/img/splash-slot.gif" width="260" alt="スロット"> |
-| <img src="docs/img/splash-particles.gif" width="260" alt="粒"> | <img src="docs/img/splash-keys.gif" width="260" alt="キー"> | <img src="docs/img/splash-glitch.gif" width="260" alt="起動ログ"> |
+| 起動するたびに、どれか 1 つ | | | |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/img/splash-ball.gif" width="200" alt="ボール"> | <img src="docs/img/splash-breakout.gif" width="200" alt="44 キー崩し"> | <img src="docs/img/splash-slot.gif" width="200" alt="スロット"> | <img src="docs/img/splash-particles.gif" width="200" alt="粒"> |
+| <img src="docs/img/splash-keys.gif" width="200" alt="キー"> | <img src="docs/img/splash-glitch.gif" width="200" alt="起動ログ"> | <img src="docs/img/splash-jackpot.gif" width="200" alt="花火"> | |
 
-| 起動の当たり（44 回に 1 回） | ふだん（レイヤー・接続先・左右の電池） |
-|:-:|:-:|
-| <img src="docs/img/splash-jackpot.gif" width="400" alt="当たり"> | <img src="docs/img/status.png" width="400" alt="ふだんの画面"> |
+| ふだん（レイヤー・接続先・左右の電池） |
+|:-:|
+| <img src="docs/img/status.png" width="400" alt="ふだんの画面"> |
 
 | 使わずに置くと寝る（キーで起きる） | 左右を重ねると寝る | 重ねている間 | 離すと起きる |
 |:-:|:-:|:-:|:-:|
