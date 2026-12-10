@@ -50,14 +50,7 @@
 
 - **v1** — [ビルドガイド](https://gs1068.github.io/zmk-config-aun44/v1/)（`guide/v1/`）
 
-## 特徴
-
-- 44 キー・17 mm ピッチの格子配列
-- 右手親指の 19 mm トラックボール
-- 左右とも無線（右に USB を挿せば有線）
-- 左右を重ねるとスリープ
-- 右に nice!view（任意）・左にロータリーエンコーダー
-- キーマップはブラウザで変える（DYA Studio）
+## キーマップ
 
 ![キーマップ](guide/v1/docs/img/keymap-base.svg)
 
