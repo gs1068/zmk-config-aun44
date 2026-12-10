@@ -31,9 +31,9 @@
 |:-:|
 | <img src="docs/img/status.png" width="400" alt="ふだんの画面"> |
 
-| 使わずに置くと寝る（キーで起きる） | 左右を重ねると寝る | 重ねている間 | 離すと起きる |
+| スリープ（キーで解除） | 重ねてスリープ | 重ねている間 | 離して解除 |
 |:-:|:-:|:-:|:-:|
-| <img src="docs/img/screen-sleep.png" width="200" alt="寝た画面"> | <img src="docs/img/splash-meet.gif" width="200" alt="重ねたとき"> | <img src="docs/img/splash-rest.gif" width="200" alt="重ねて寝ている間"> | <img src="docs/img/splash-part.gif" width="200" alt="離して起きたとき"> |
+| <img src="docs/img/screen-sleep.png" width="200" alt="スリープ"> | <img src="docs/img/splash-meet.gif" width="200" alt="重ねたとき"> | <img src="docs/img/splash-rest.gif" width="200" alt="重ねている間"> | <img src="docs/img/splash-part.gif" width="200" alt="離して解除"> |
 
 ## 始める
 
@@ -52,12 +52,12 @@
 
 ## 特徴
 
-- **44 キー・17 mm ピッチの格子配列。** 6 列 × 3 行に親指の行を足した、左右同じ外形のケース
-- **右手親指のトラックボール。** 19 mm のボールを PAW3222 で斜め下から読む。 センサーは小さな基板に載せ、FFC でメイン基板とつなぐ
-- **左右とも無線。** Seeed XIAO nRF52840 Plus と ZMK。 有線で使うときは右に USB を挿す
-- **nice!view（右）。** レイヤー・接続先・ボールのモード・**左右の電池残量と充電中**を出す
-- **ロータリーエンコーダー（左）。** 回転は左から右へ中継する
-- **キーマップは DYA Studio で変える。** ファームを作り直さずに、ブラウザから書き換えられる
+- 44 キー・17 mm ピッチの格子配列
+- 右手親指の 19 mm トラックボール
+- 左右とも無線（右に USB を挿せば有線）
+- 左右を重ねるとスリープ
+- 右に nice!view（任意）・左にロータリーエンコーダー
+- キーマップはブラウザで変える（DYA Studio）
 
 ![キーマップ](guide/v1/docs/img/keymap-base.svg)
 
