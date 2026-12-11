@@ -30,11 +30,14 @@ static const struct zmk_input_processor_driver_api accel_driver_api = {
 #define ACCEL_INST(n)                                                                              \
     BUILD_ASSERT(DT_INST_PROP(n, speed_low) < DT_INST_PROP(n, speed_high),                         \
                  "speed-low は speed-high より小さくする");                                        \
+    BUILD_ASSERT(DT_INST_PROP(n, smooth) >= 1 && DT_INST_PROP(n, smooth) <= ACCEL_SMOOTH_MAX,      \
+                 "smooth は 1 から ACCEL_SMOOTH_MAX");                                             \
     static const struct accel_curve accel_curve_##n = {                                            \
         .min_factor = DT_INST_PROP(n, min_factor),                                                 \
         .max_factor = DT_INST_PROP(n, max_factor),                                                 \
         .speed_low = DT_INST_PROP(n, speed_low),                                                   \
         .speed_high = DT_INST_PROP(n, speed_high),                                                 \
+        .smooth = DT_INST_PROP(n, smooth),                                                         \
     };                                                                                             \
     static struct accel_state accel_state_##n;                                                     \
     DEVICE_DT_INST_DEFINE(n, accel_init_device, NULL, &accel_state_##n, &accel_curve_##n,          \

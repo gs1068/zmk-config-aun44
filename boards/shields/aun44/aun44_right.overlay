@@ -161,10 +161,11 @@
 	zip_accel: zip_accel {
 		compatible = "aun44,input-processor-accel";
 		#input-processor-cells = <0>;
-		min-factor = <520>;
+		min-factor = <300>;
 		max-factor = <520>;
-		speed-low = <2400>;
-		speed-high = <12000>;
+		speed-low = <1000>;
+		speed-high = <3000>;
+		smooth = <2>;
 	};
 
 	/* デスクトップの左右・Mission Control・同じアプリのウィンドウ（macOS） */

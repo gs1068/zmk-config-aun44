@@ -18,11 +18,23 @@ int32_t accel_factor(const struct accel_curve *curve, int32_t speed) {
                                    (curve->speed_high - curve->speed_low);
 }
 
-int32_t accel_scale(int32_t value, int32_t factor, int32_t *rem) {
+static int32_t scale_div(int32_t value, int32_t factor, int32_t div, int32_t *rem) {
     const int32_t milli = value * factor + *rem;
-    const int32_t out = milli / ACCEL_MILLI;
-    *rem = milli - out * ACCEL_MILLI;
+    const int32_t out = milli / (ACCEL_MILLI * div);
+    *rem = milli - out * ACCEL_MILLI * div;
     return out;
+}
+
+int32_t accel_scale(int32_t value, int32_t factor, int32_t *rem) {
+    return scale_div(value, factor, 1, rem);
+}
+
+/* 直前 smooth 回の合計。 センサーは 1 回のレポートで X と Y を 1 つずつ出す。
+   smooth で割るのは倍率を掛けるときに一緒に行い、端数を失わない */
+static int32_t smooth_sum(int32_t *hist, int32_t *sum, uint8_t head, int32_t value) {
+    *sum += value - hist[head];
+    hist[head] = value;
+    return *sum;
 }
 
 static void on_sync(const struct accel_curve *curve, struct accel_state *state, int64_t now_ms) {
@@ -43,21 +55,22 @@ static void on_sync(const struct accel_curve *curve, struct accel_state *state, 
 int32_t accel_apply(const struct accel_curve *curve, struct accel_state *state, bool is_x,
                     int32_t value, bool sync, int64_t now_ms) {
     if (now_ms - state->last_sync_ms > ACCEL_IDLE_MS) {
-        state->factor = curve->min_factor;
-        state->rem_x = 0;
-        state->rem_y = 0;
+        accel_init(curve, state);
     }
 
     int32_t out;
     if (is_x) {
         state->dx += value;
-        out = accel_scale(value, state->factor, &state->rem_x);
+        out = scale_div(smooth_sum(state->hist_x, &state->sum_x, state->head, value), state->factor,
+                        curve->smooth, &state->rem_x);
     } else {
         state->dy += value;
-        out = accel_scale(value, state->factor, &state->rem_y);
+        out = scale_div(smooth_sum(state->hist_y, &state->sum_y, state->head, value), state->factor,
+                        curve->smooth, &state->rem_y);
     }
 
     if (sync) {
+        state->head = (state->head + 1) % curve->smooth;
         on_sync(curve, state, now_ms);
     }
     return out;
