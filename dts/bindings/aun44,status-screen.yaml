@@ -1,6 +1,6 @@
 description: |
   nice!view の画面（src/status_screen.c）に、ボールのモードを決めるレイヤーを教える。
-  この 2 枚はキーのレイヤーとして出さず、ボールのモードの欄で出す。
+  これらはキーのレイヤーとして出さず、ボールのモードの欄で出す。
 
 compatible: "aun44,status-screen"
 
@@ -14,6 +14,9 @@ properties:
   scroll-layer:
     type: int
     required: true
+  gesture-layer:
+    type: int
+    description: 押さえてボールの向きでキーを押すレイヤー。表示しない
   right-charge:
     type: phandle
     description: 右の充電の状態を出す入力（aun44,charge-state）。無ければ出さない

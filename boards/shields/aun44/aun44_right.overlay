@@ -153,6 +153,7 @@
 		compatible = "aun44,status-screen";
 		mouse-layer = <MOUSE>;
 		scroll-layer = <SCROLL>;
+		gesture-layer = <GESTURE>;
 		right-charge = <&charge>;
 		left-charge = <&left_charge>;
 	};
@@ -166,6 +167,16 @@
 		speed-high = <12000>;
 	};
 
+	/* デスクトップの左右・Mission Control・同じアプリのウィンドウ（macOS） */
+	zip_gesture: zip_gesture {
+		compatible = "aun44,input-processor-gesture";
+		#input-processor-cells = <0>;
+		layer = <GESTURE>;
+		bindings = <&kp LC(RIGHT)>, <&kp LC(LEFT)>, <&kp LC(UP)>, <&kp LC(DOWN)>;
+		threshold = <240>;
+		idle-ms = <200>;
+	};
+
 	trackball_listener: trackball_listener {
 		compatible = "zmk,input-listener";
 		device = <&trackball>;
@@ -174,6 +185,7 @@
 		input-processors =
 			<&mouse_runtime_input_processor>,
 			<&scroll_runtime_input_processor>,
+			<&zip_gesture>,
 			<&zip_accel>;
 	};
 };

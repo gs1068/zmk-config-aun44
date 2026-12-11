@@ -61,6 +61,11 @@ config AUN44_INPUT_PROCESSOR_ACCEL
 	default y
 	depends on DT_HAS_AUN44_INPUT_PROCESSOR_ACCEL_ENABLED
 
+config AUN44_INPUT_PROCESSOR_GESTURE
+	bool "キーを押さえてボールを転がした向きでキーを 1 回押す入力プロセッサ"
+	default y
+	depends on DT_HAS_AUN44_INPUT_PROCESSOR_GESTURE_ENABLED
+
 config AUN44_SPLIT_IDLE
 	bool "触っていない間、左右の接続の間隔を段階的に伸ばす（7.5 → 60 ms・触ったら戻す）"
 	default y
