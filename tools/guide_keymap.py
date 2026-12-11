@@ -94,6 +94,7 @@ LABELS = {
     "&mo NUM": "NUM",
     "&mo SYS": "SYS",
     "&mo SCROLL": "スクロール",
+    "&gesture_lt GESTURE ESC": "Esc\n長押し",
     "&bt BT_CLR": "接続を\n消す",
     "&bt BT_CLR_ALL": "全部\n消す",
     **{f"&bt BT_SEL {n}": f"接続 {n + 1}" for n in range(5)},
@@ -116,7 +117,6 @@ LABELS = {
     "&kp LG(X)": "切り取り",
     "&kp LG(C)": "コピー",
     "&kp LG(V)": "貼り付け",
-    "&kp LG(LS(Z))": "やり直し",
 }
 """キーマップの割り当て → 絵の字。 無い割り当てを足したら、ここに足すまで絵が出せない。"""
 

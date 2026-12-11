@@ -52,6 +52,12 @@ if(CONFIG_AUN44_INPUT_PROCESSOR_ACCEL)
   zephyr_library_sources(src/accel.c src/input_processor_accel.c)
 endif()
 
+if(CONFIG_AUN44_INPUT_PROCESSOR_GESTURE)
+  zephyr_library_named(aun44_input_processor_gesture)
+  zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
+  zephyr_library_sources(src/gesture.c src/input_processor_gesture.c)
+endif()
+
 if(CONFIG_AUN44_SPLIT_IDLE)
   zephyr_library_named(aun44_split_idle)
   zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)

@@ -1,0 +1,25 @@
+description: |
+  layer の間、ボールを転がした向きで bindings を 1 回押す（src/input_processor_gesture.c）。
+  カーソルは動かさない。 止めて idle-ms たつと次の 1 回を受ける。
+
+compatible: "aun44,input-processor-gesture"
+
+include: ip_zero_param.yaml
+
+properties:
+  layer:
+    type: int
+    required: true
+    description: 効くレイヤー
+  bindings:
+    type: phandle-array
+    required: true
+    description: 右・左・上・下の順
+  threshold:
+    type: int
+    required: true
+    description: 1 回と数える移動量（センサーのカウント）
+  idle-ms:
+    type: int
+    required: true
+    description: 止まったとみなして次の 1 回を受けるまでの時間

@@ -39,6 +39,7 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_ZMK_DISPLAY_WORK_QUEUE_DEDICATED),
 #define STATUS_NODE DT_COMPAT_GET_ANY_STATUS_OKAY(aun44_status_screen)
 #define MOUSE_LAYER DT_PROP(STATUS_NODE, mouse_layer)
 #define SCROLL_LAYER DT_PROP(STATUS_NODE, scroll_layer)
+#define GESTURE_LAYER DT_PROP_OR(STATUS_NODE, gesture_layer, -1)
 
 #define LEFT_SOURCE 0
 
@@ -196,7 +197,7 @@ struct layers {
 };
 
 static bool is_ball_layer(zmk_keymap_layer_id_t id) {
-    return id == MOUSE_LAYER || id == SCROLL_LAYER;
+    return id == MOUSE_LAYER || id == SCROLL_LAYER || id == GESTURE_LAYER;
 }
 
 static struct layers layers_get(const zmk_event_t *eh) {
