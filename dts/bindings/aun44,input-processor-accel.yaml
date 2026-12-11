@@ -24,3 +24,7 @@ properties:
     type: int
     required: true
     description: 倍率が max-factor に届く速さ（カウント毎秒）
+  smooth:
+    type: int
+    default: 1
+    description: 直前の何回分のレポートをならすか（1〜4）。 1 でならさない

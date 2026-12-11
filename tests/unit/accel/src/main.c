@@ -7,6 +7,15 @@ static const struct accel_curve curve = {
     .max_factor = 1500,
     .speed_low = 2400,
     .speed_high = 12000,
+    .smooth = 1,
+};
+
+static const struct accel_curve smoothed = {
+    .min_factor = 1000,
+    .max_factor = 1000,
+    .speed_low = 2400,
+    .speed_high = 12000,
+    .smooth = 2,
 };
 
 #define STEP_MS 8
@@ -74,6 +83,34 @@ ZTEST(accel, test_X_と_Y_に同じ倍率を掛けて向きを保つ) {
         sum_y += accel_apply(&curve, &s, false, 30, true, now);
     }
     zassert_within(sum_x, 2 * sum_y, 1);
+}
+
+ZTEST(accel, test_ならすと急な動きが2回に分かれる) {
+    struct accel_state s;
+    accel_init(&smoothed, &s);
+    int64_t now = 0;
+    int32_t out[3];
+    for (int i = 0; i < 3; i++) {
+        now += STEP_MS;
+        out[i] = accel_apply(&smoothed, &s, true, i == 0 ? 10 : 0, false, now);
+        accel_apply(&smoothed, &s, false, 0, true, now);
+    }
+    zassert_equal(out[0], 5);
+    zassert_equal(out[1], 5);
+    zassert_equal(out[2], 0);
+}
+
+ZTEST(accel, test_ならしても進む量は変わらない) {
+    struct accel_state s;
+    accel_init(&smoothed, &s);
+    int64_t now = 0;
+    int32_t total = 0;
+    for (int i = 0; i < 20; i++) {
+        now += STEP_MS;
+        total += accel_apply(&smoothed, &s, true, i < 18 ? 7 : 0, false, now);
+        accel_apply(&smoothed, &s, false, 0, true, now);
+    }
+    zassert_equal(total, 18 * 7);
 }
 
 ZTEST_SUITE(accel, NULL, NULL, NULL, NULL, NULL);
