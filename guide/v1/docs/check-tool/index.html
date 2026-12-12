@@ -290,7 +290,7 @@ function judge() {
     ng.push([`押しても来なかったキー：${st.keys.map(keyName).join('、')}`, 'スイッチの足が曲がったり折れたりしていないか、そのキーのソケットのはんだ。同じ行・同じ列がまとめて来ないなら XIAO の足のはんだ']);
   }
   if (st.encMiss.length) ng.push([`エンコーダー：${st.encMiss.join('・')}が来ない`, 'エンコーダーの足のはんだ（左の基板）']);
-  if (st.ballMiss.length) ng.push([`ボール：${st.ballMiss.join('・')}が来ない`, 'FFC の両端の差し込みと向き（4 章）・ボールが艶のあるものか（0 章）']);
+  if (st.ballMiss.length) ng.push([`ボール：${st.ballMiss.join('・')}が来ない`, '右のリセットを 1 回押してから転がし直す（電源が入ったまま FFC を挿し直すと、リセットするまでボールを読まない）・FFC の両端の差し込みと向き（4 章）・ボールが艶のあるものか（0 章）']);
   if (S.bat.L < 0) ng.push(['左の電池が出ない', '左の電池が挿さっているか・電源スイッチ・左とのつながり']);
   if (S.bat.R < 0) ng.push(['右の電池が出ない', '右の電池が挿さっているか']);
   if (st.viewNeeded && S.view === false) ng.push(['nice!view に欠け・消えがある', 'nice!view のピンヘッダーのはんだ']);
