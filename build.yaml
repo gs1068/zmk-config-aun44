@@ -23,16 +23,16 @@ include:
   # はんだ不良の切り分け。 D0〜D10 を GND に当てると PIN <n> を打つ
   - board: xiao_ble//zmk
     shield: tester_xiao
-  # 組み立て途中の確認用（右・nice!view あり）。 44 キーに全部ちがう文字。 確かめた結果を USB のシリアルへ送り、
-  # ブラウザの確認のページ（task check:web）で見る。 シリアルがあるので本番とリセット無しで行き来する
+  # 組み立て途中の確認用（右・nice!view あり）。 44 キーに全部ちがう文字。 結果は USB のシリアルから確認のページへ。
+  # 製品用で保存したコンボ・マクロ・タップダンスは読まない（続けて押したキーが別の操作になる）
   - board: xiao_ble//zmk
     shield: aun44_keytest
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_ZMK_DISPLAY_TICK_PERIOD_MS=20 -DCONFIG_AUN44_CHECK=y -DCONFIG_CONSOLE=y
+    cmake-args: -DCONFIG_ZMK_DISPLAY_TICK_PERIOD_MS=20 -DCONFIG_AUN44_CHECK=y -DCONFIG_CONSOLE=y -DCONFIG_ZMK_RUNTIME_COMBO=n -DCONFIG_ZMK_RUNTIME_MACRO=n -DCONFIG_ZMK_RUNTIME_TAPDANCE=n -DCONFIG_ZMK_RUNTIME_COMBO_STUDIO_RPC=n -DCONFIG_ZMK_RUNTIME_MACRO_STUDIO_RPC=n -DCONFIG_ZMK_RUNTIME_TAPDANCE_STUDIO_RPC=n
     artifact-name: aun44_keytest_WITH_niceview
   # 組み立て途中の確認用（右・nice!view なし）。 中身は上と同じで、配列だけ nice!view なし
   - board: xiao_ble//zmk
     shield: aun44_keytest_main
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_AUN44_CHECK=y -DCONFIG_CONSOLE=y
+    cmake-args: -DCONFIG_AUN44_CHECK=y -DCONFIG_CONSOLE=y -DCONFIG_ZMK_RUNTIME_COMBO=n -DCONFIG_ZMK_RUNTIME_MACRO=n -DCONFIG_ZMK_RUNTIME_TAPDANCE=n -DCONFIG_ZMK_RUNTIME_COMBO_STUDIO_RPC=n -DCONFIG_ZMK_RUNTIME_MACRO_STUDIO_RPC=n -DCONFIG_ZMK_RUNTIME_TAPDANCE_STUDIO_RPC=n
     artifact-name: aun44_keytest_NO_niceview
