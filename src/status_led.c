@@ -8,6 +8,9 @@
 #include <zmk/events/activity_state_changed.h>
 
 #include "charge_state.h"
+#if IS_ENABLED(CONFIG_AUN44_STACK_SLEEP)
+#include "stack_state_changed.h"
+#endif
 #include "status_led.h"
 #include "xiao_plus.h"
 
@@ -20,15 +23,22 @@
 #define LOW_EVERY_MS 30000
 #define LOW_BLINK_MS 100
 
+/* 重ねてから寝るまで（`stack_sleep.c` の 1 秒）に点滅を終える。
+ * 磁石が寄る間のばたつきは待ってから光る */
+#define STACK_SETTLE_MS 200
+#define STACK_BLINK_MS 100
+#define STACK_BLINKS 2
+
 #define HIGH_PCT 50
 #define MID_PCT 20
 
 static const struct gpio_dt_spec red = GPIO_DT_SPEC_GET(XIAO_LED_RED, gpios);
 static const struct gpio_dt_spec green = GPIO_DT_SPEC_GET(XIAO_LED_GREEN, gpios);
+static const struct gpio_dt_spec blue = GPIO_DT_SPEC_GET(XIAO_LED_BLUE, gpios);
 static const struct device *const charge =
     DEVICE_DT_GET(DT_COMPAT_GET_ANY_STATUS_OKAY(aun44_charge_state));
 
-enum color { COLOR_OFF, COLOR_RED, COLOR_GREEN, COLOR_YELLOW };
+enum color { COLOR_OFF, COLOR_RED, COLOR_GREEN, COLOR_YELLOW, COLOR_BLUE };
 
 static enum color steady = COLOR_OFF;
 static enum color flash_color = COLOR_OFF;
@@ -37,6 +47,7 @@ static bool flashing;
 static void paint(enum color c) {
     gpio_pin_set_dt(&red, c == COLOR_RED || c == COLOR_YELLOW);
     gpio_pin_set_dt(&green, c == COLOR_GREEN || c == COLOR_YELLOW);
+    gpio_pin_set_dt(&blue, c == COLOR_BLUE);
 }
 
 static void render(void) { paint(flashing ? flash_color : steady); }
@@ -106,6 +117,42 @@ static void on_charge(struct input_event *evt, void *user_data) {
 
 INPUT_CALLBACK_DEFINE(charge, on_charge, NULL);
 
+#if IS_ENABLED(CONFIG_AUN44_STACK_SLEEP)
+static int stack_steps;
+
+static void stack_blink(struct k_work *work);
+static K_WORK_DELAYABLE_DEFINE(stack_work, stack_blink);
+
+static void stack_blink(struct k_work *work) {
+    flashing = stack_steps % 2 == 0;
+    flash_color = COLOR_BLUE;
+    render();
+    if (++stack_steps < STACK_BLINKS * 2) {
+        k_work_schedule(&stack_work, K_MSEC(STACK_BLINK_MS));
+    }
+}
+
+static int on_stack(const zmk_event_t *eh) {
+    const struct aun44_stack_state_changed *ev = as_aun44_stack_state_changed(eh);
+    if (ev == NULL) {
+        return ZMK_EV_EVENT_BUBBLE;
+    }
+    k_work_cancel_delayable(&flash_end_work);
+    if (ev->stacked) {
+        stack_steps = 0;
+        k_work_reschedule(&stack_work, K_MSEC(STACK_SETTLE_MS));
+    } else {
+        k_work_cancel_delayable(&stack_work);
+        flashing = false;
+        render();
+    }
+    return ZMK_EV_EVENT_BUBBLE;
+}
+
+ZMK_LISTENER(status_led_stack, on_stack);
+ZMK_SUBSCRIPTION(status_led_stack, aun44_stack_state_changed);
+#endif
+
 /* ディープスリープでは GPIO の出力が残るので、寝る前に消す */
 static int on_activity(const zmk_event_t *eh) {
     const struct zmk_activity_state_changed *ev = as_zmk_activity_state_changed(eh);
@@ -113,6 +160,9 @@ static int on_activity(const zmk_event_t *eh) {
         k_work_cancel_delayable(&low_work);
         k_work_cancel_delayable(&boot_work);
         k_work_cancel_delayable(&flash_end_work);
+#if IS_ENABLED(CONFIG_AUN44_STACK_SLEEP)
+        k_work_cancel_delayable(&stack_work);
+#endif
         paint(COLOR_OFF);
     }
     return ZMK_EV_EVENT_BUBBLE;
@@ -122,11 +172,12 @@ ZMK_LISTENER(status_led, on_activity);
 ZMK_SUBSCRIPTION(status_led, zmk_activity_state_changed);
 
 static int status_led_init(void) {
-    if (!gpio_is_ready_dt(&red) || !gpio_is_ready_dt(&green)) {
+    if (!gpio_is_ready_dt(&red) || !gpio_is_ready_dt(&green) || !gpio_is_ready_dt(&blue)) {
         return -ENODEV;
     }
     gpio_pin_configure_dt(&red, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&green, GPIO_OUTPUT_INACTIVE);
+    gpio_pin_configure_dt(&blue, GPIO_OUTPUT_INACTIVE);
     k_work_schedule(&boot_work, K_MSEC(BOOT_DELAY_MS));
     k_work_schedule(&low_work, K_MSEC(LOW_EVERY_MS));
     return 0;

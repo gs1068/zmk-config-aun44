@@ -5,7 +5,7 @@
 <title>aun44 組み立て途中の確認</title>
 <style>
   :root { --ok: #1a8a3a; --ng: #c62828; --wait: #9e9e9e; --down: #f2b705; }
-  body { font-family: -apple-system, "Hiragino Sans", sans-serif; margin: 20px 28px; background: #f4f4f2; color: #222; }
+  body { font-family: -apple-system, "Hiragino Sans", sans-serif; max-width: 1160px; margin: 20px auto; padding: 0 28px; background: #f4f4f2; color: #222; }
   h1 { font-size: 22px; margin: 0 0 12px; }
   .top { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
   button { font-size: 15px; padding: 9px 18px; border-radius: 8px; border: 1px solid #888; background: #fff; cursor: pointer; }
@@ -44,15 +44,16 @@
   #viewOk.picked { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: bold; }
   #viewNg.picked { background: var(--ng); border-color: var(--ng); color: #fff; font-weight: bold; }
   #viewOk.picked::before, #viewNg.picked::before { content: '✓ '; }
-  #start { background: #fff; border-radius: 14px; padding: 28px 32px; box-shadow: 0 2px 8px #0002; max-width: 760px; }
+  #start { background: #fff; border-radius: 14px; padding: 28px 32px; box-shadow: 0 2px 8px #0002; }
   #start ol { font-size: 17px; line-height: 2; margin: 8px 0 20px; }
   #start button { font-size: 22px; padding: 14px 40px; }
   #start .err { color: var(--ng); font-size: 15px; margin-top: 12px; }
   #test { display: none; }
   .steps { display: flex; gap: 8px; margin: 0 0 16px; }
-  .steps div { flex: 1; padding: 10px 14px; border-radius: 10px; background: #e6e6e3; color: #888; font-weight: bold; }
-  .steps div.now { background: #1f6fd1; color: #fff; } .steps div.done { background: #d7eedd; color: var(--ok); }
-  .panel { background: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 2px 8px #0002; max-width: 860px; margin-bottom: 16px; }
+  .steps button { flex: 1; font-size: 16px; text-align: left; padding: 10px 14px; border: none; border-radius: 10px; background: #e6e6e3; color: #888; font-weight: bold; }
+  .steps button:disabled { cursor: default; }
+  .steps button.now { background: #1f6fd1; color: #fff; } .steps button.done { background: #d7eedd; color: var(--ok); }
+  .panel { background: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 2px 8px #0002; margin-bottom: 16px; }
   .panel h2 { margin-top: 0; }
   .panel ol { font-size: 16px; line-height: 2; }
   .choice { display: flex; gap: 14px; margin: 12px 0 4px; }
@@ -76,7 +77,7 @@
 </head>
 <body>
 <h1>aun44 組み立て途中の確認（ケースに入れる前）</h1>
-<div class="steps"><div id="st1" class="now">① テスト用を書く</div><div id="st2">② テスト</div><div id="st3">③ 製品用を書く</div></div>
+<div class="steps"><button id="st1" class="now" disabled>① テスト用を書く</button><button id="st2" disabled>② テスト</button><button id="st3" disabled>③ 製品用を書く</button></div>
 
 <div class="panel" id="pickPanel">
   <h2>右に画面（nice!view）を付けますか</h2>
@@ -297,7 +298,7 @@ function judge() {
   const box = $('result');
   if (!ng.length) {
     box.className = 'ok'; box.innerHTML = '<h3>ALL OK</h3>全部の確認が済みました。下の「③ 製品用のファームを書く」へ進みます';
-    $('step3').classList.remove('hidden'); setStep(3); $('step3').scrollIntoView({behavior: 'smooth'}); return;
+    showStep(3); return;
   }
   box.className = 'ng';
   box.innerHTML = `<h3>NG（${ng.length} 件）</h3><ul>` + ng.map(([what, fix]) => `<li><b>${what}</b><br><span class="fix">見る所：${fix}</span></li>`).join('') + '</ul>';
@@ -308,19 +309,27 @@ const AUN44 = {usbVendorId: 0x1d50, usbProductId: 0x615e};
 
 async function open(port) {
   await port.open({baudRate: 115200});
-  S.port = port; showStep(2); $('start').classList.add('hidden'); $('test').style.display = 'block';
+  Object.assign(S, {port, raw: null, base: null}); showStep(2);
   log('右とつながりました。テストを始めます');
   const reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
   S.reader = reader;
   let buf = '';
-  for (;;) {
-    const {value, done} = await reader.read(); if (done) break;
-    buf += value; const lines = buf.split('\n'); buf = lines.pop(); lines.forEach(onLine);
+  /* リセットや抜き差しで切れても、見ている画面はそのまま残す */
+  try {
+    for (;;) {
+      const {value, done} = await reader.read(); if (done) break;
+      buf += value; const lines = buf.split('\n'); buf = lines.pop(); lines.forEach(onLine);
+    }
+  } catch {
+    log('右との接続が切れました');
+  } finally {
+    if (S.port === port) { S.port = null; S.reader = null; S.lastAt = 0; await port.close().catch(() => {}); }
+    if (S.stepNow === 2) showStep(2);
   }
 }
 
 function showError(e) {
-  showStep(2); $('test').style.display = 'none';
+  showStep(2);
   $('startErr').textContent = e.name === 'NotFoundError'
     ? 'aun44 が選ばれませんでした。右の XIAO が USB でつながっているかを確かめて、もう一度押してください'
     : e.name === 'NetworkError' || e.name === 'InvalidStateError'
@@ -336,7 +345,8 @@ $('connect').onclick = async () => {
 const RELEASE = 'https://github.com/gs1068/zmk-config-aun44/releases/latest/download/';
 const variant = () => localStorage.getItem('aun44.variant');
 function setStep(n) {
-  [1, 2, 3].forEach((k) => { $('st' + k).className = k < n ? 'done' : k === n ? 'now' : ''; });
+  S.stepNow = n;
+  [1, 2, 3].forEach((k) => { $('st' + k).className = k < n ? 'done' : k === n ? 'now' : ''; $('st' + k).disabled = !variant(); });
   $('st2').textContent = S.skipped ? '② テスト（とばした）' : '② テスト';
   if (S.skipped) $('st2').className = '';
 }
@@ -344,8 +354,9 @@ function showStep(n) {
   setStep(n);
   $('step1').classList.toggle('hidden', n !== 1);
   $('start').classList.toggle('hidden', n !== 2 || !!S.port);
+  $('test').style.display = n === 2 && (S.port || S.raw) ? 'block' : 'none';
   $('step3').classList.toggle('hidden', n !== 3);
-  if (n === 3) $('step3').scrollIntoView({behavior: 'smooth'});
+  if (n !== 1) $('st' + n).scrollIntoView({behavior: 'smooth'});
 }
 function pick(v) {
   localStorage.setItem('aun44.variant', v);
@@ -356,15 +367,17 @@ function pick(v) {
   link('dlProd', `aun44_right_${v}_niceview.uf2`);
   if (!S.port) showStep(1);
 }
+[1, 2, 3].forEach((k) => { $('st' + k).onclick = () => { showStep(k); if (k === 2) autoConnect(); }; });
 /* 書き込み待ちにする：シリアルを 1200 bps で開いて閉じると、右の XIAO が XIAO-BOOT を出す（ファームの AUN44_UF2_TOUCH） */
 async function toBootloader(errId) {
   $(errId).textContent = '';
   try {
-    if (S.reader) { await S.reader.cancel().catch(() => {}); S.reader = null; }
-    if (S.port) { await S.port.close().catch(() => {}); }
-    const port = S.port ?? await navigator.serial.requestPort({filters: [AUN44]});
+    const held = S.port, reader = S.reader;
+    Object.assign(S, {port: null, reader: null, lastAt: 0});
+    if (reader) await reader.cancel().catch(() => {});
+    if (held) await held.close().catch(() => {});
+    const port = held ?? await navigator.serial.requestPort({filters: [AUN44]});
     await port.open({baudRate: 1200}); await port.close();
-    S.port = null; S.lastAt = 0;
     $(errId).style.color = 'var(--ok)'; $(errId).textContent = '書き込み待ちにしました。数秒で XIAO-BOOT が出ます';
   } catch (e) {
     $(errId).style.color = ''; $(errId).textContent = e.name === 'NotFoundError'
