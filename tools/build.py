@@ -187,6 +187,7 @@ def build(t: Target, image: str, volume: str) -> Path:
             "west zephyr-export > /dev/null",
             f"{west_command(t)} > {log} 2>&1",
             f"cp {WS}/build/{t.name}/zephyr/zmk.uf2 {DOCKER_OUT}/{t.name}.uf2",
+            f"cp {WS}/build/{t.name}/zephyr/zmk.elf {DOCKER_OUT}/{t.name}.elf",
             f"cp {WS}/build/{t.name}/zephyr/.config {DOCKER_OUT}/{t.name}.config",
             f"cp {WS}/build/{t.name}/zephyr/zephyr.dts {DOCKER_OUT}/{t.name}.dts",
         ]

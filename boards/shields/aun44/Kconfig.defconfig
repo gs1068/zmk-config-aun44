@@ -34,6 +34,10 @@ config INPUT
 config PAW3222
 	default y
 
+# ボールの入力の処理（ジェスチャー・加速）はこのスレッドで動く。 既定の 1024 では溢れた（DYA Studio の記録）
+config INPUT_THREAD_STACK_SIZE
+	default 2048
+
 # 既定は n。 中央に無いと &mkp が無反応になる（ビルドは通る）。
 config ZMK_POINTING
 	default y

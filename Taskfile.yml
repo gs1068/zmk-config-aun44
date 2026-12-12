@@ -94,6 +94,18 @@ tasks:
     cmds:
       - uv run python tools/splash_preview.py
 
+  release:elf:
+    desc: リリースの版を手元で組み直し、ELF をリリースに足す（-- v0.2.0）。 DYA Studio の「ELF をアップロード」でクラッシュの場所を関数名にする
+    vars:
+      SRC: /tmp/aun44-release-elf
+    cmds:
+      - rm -rf {{.SRC}} && mkdir -p {{.SRC}}
+      - git archive {{.CLI_ARGS}} | tar -x -C {{.SRC}}
+      # 古い版の build.py は ELF を書き出さない
+      - cp tools/build.py {{.SRC}}/tools/build.py
+      - cd {{.SRC}} && uv run python tools/build.py --image {{.IMAGE}} --volume {{.VOLUME}}
+      - gh release upload {{.CLI_ARGS}} {{.SRC}}/build/*.elf --clobber
+
   build:diag:
     desc: 計測用のファーム（ball / trace / sleep / idle / wake）を build/ に出す。右の配列は RIGHT=aun44_right_main で選ぶ
     vars:
