@@ -14,6 +14,9 @@
 #include <zmk/events/position_state_changed.h>
 #include <zmk/events/sensor_event.h>
 
+#include "charge_input.h"
+#include "charge_state.h"
+
 #define REPORT_MS 200
 #define BALL_DONE 40
 
@@ -35,7 +38,8 @@ static struct {
     uint8_t ball[BALL_DIRS];
     int32_t ball_x, ball_y;
     int left_level;
-} st = {.left_level = -1};
+    int charge_left, charge_right;
+} st = {.left_level = -1, .charge_left = -1, .charge_right = -1};
 
 static struct k_spinlock lock;
 
@@ -94,6 +98,24 @@ static void on_ball(struct input_event *evt, void *user_data) {
 
 INPUT_CALLBACK_DEFINE(DEVICE_DT_GET(DT_NODELABEL(trackball)), on_ball, NULL);
 
+static void set_charge(int *side, const struct input_event *evt) {
+    if (evt->code != AUN44_CHARGE_CODE) {
+        return;
+    }
+    K_SPINLOCK(&lock) { *side = evt->value; }
+}
+
+static void on_right_charge(struct input_event *evt, void *user_data) {
+    set_charge(&st.charge_right, evt);
+}
+
+static void on_left_charge(struct input_event *evt, void *user_data) {
+    set_charge(&st.charge_left, evt);
+}
+
+INPUT_CALLBACK_DEFINE(CHARGE_INPUT_DEVICE(charge), on_right_charge, NULL);
+INPUT_CALLBACK_DEFINE(CHARGE_INPUT_DEVICE(left_charge), on_left_charge, NULL);
+
 static void report(struct k_work *work);
 static K_WORK_DELAYABLE_DEFINE(report_work, report);
 
@@ -103,7 +125,7 @@ static void report(struct k_work *work) {
     char presses[KEYS * 2 + 1];
     uint64_t down;
     uint8_t left, right, ball[BALL_DIRS];
-    int level;
+    int level, charge_left, charge_right;
     K_SPINLOCK(&lock) {
         for (int i = 0; i < KEYS; i++) {
             snprintk(&presses[i * 2], 3, "%02x", st.presses[i]);
@@ -113,11 +135,15 @@ static void report(struct k_work *work) {
         right = st.enc_right;
         memcpy(ball, st.ball, sizeof(ball));
         level = st.left_level;
+        charge_left = st.charge_left;
+        charge_right = st.charge_right;
     }
     printk(
-        "CHK state layout=%s presses=%s down=%08x%08x enc=%u,%u ball=%u,%u,%u,%u batL=%d batR=%d\n",
+        "CHK state layout=%s presses=%s down=%08x%08x enc=%u,%u ball=%u,%u,%u,%u batL=%d batR=%d "
+        "chgL=%d chgR=%d\n",
         LAYOUT, presses, (uint32_t)(down >> 32), (uint32_t)down, left, right, ball[BALL_UP],
-        ball[BALL_DOWN], ball[BALL_LEFT], ball[BALL_RIGHT], level, zmk_battery_state_of_charge());
+        ball[BALL_DOWN], ball[BALL_LEFT], ball[BALL_RIGHT], level, zmk_battery_state_of_charge(),
+        charge_left, charge_right);
     k_work_schedule(&report_work, K_MSEC(REPORT_MS));
 }
 
