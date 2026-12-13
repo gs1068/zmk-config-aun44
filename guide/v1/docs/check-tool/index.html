@@ -27,6 +27,7 @@
   svg text.on { fill: #fff; } svg text.ng { fill: var(--ng); font-weight: bold; }
   .pair { display: flex; gap: 8px; }
   .cell { flex: 1; border: 2px solid #ccc; border-radius: 8px; padding: 10px 6px; text-align: center; font-size: 14px; color: #777; }
+  .cell .chg { display: block; font-size: 12px; min-height: 1.2em; }
   .cell.on { border-color: var(--ok); background: #e3f4e8; color: var(--ok); font-weight: bold; }
   .cell.ng { border-color: var(--ng); background: #fde7e7; color: var(--ng); font-weight: bold; }
   .cross { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -156,10 +157,10 @@
     </div>
     <div class="card">
       <h2>電池 <span class="badge" id="batBadge">未</span></h2>
-      <p class="expect">左右とも残量（%）が出れば OK です。左は電源を入れると出ます</p>
+      <p class="expect">左右とも残量（%）が出れば OK です。左は電源を入れると出ます。USB を挿した側は、充電中かどうかも出ます</p>
       <div class="pair">
-        <div class="cell" id="batL">左<span class="big">--</span></div>
-        <div class="cell" id="batR">右<span class="big">--</span></div>
+        <div class="cell" id="batL">左<span class="big">--</span><span class="chg"></span></div>
+        <div class="cell" id="batR">右<span class="big">--</span><span class="chg"></span></div>
       </div>
     </div>
     <div class="card" id="viewCard">
@@ -184,7 +185,7 @@
 const DIRS = ['u', 'd', 'l', 'r'];
 const NAMES = {u: '上', d: '下', l: '左', r: '右'};
 /* raw は右が電源を入れてからの回数、base は「最初からやり直す」を押した時点の回数。 回数が増えたら確かめた */
-const S = {layouts: null, legends: [], layout: null, down: 0n, bat: {L: -1, R: -1}, view: null, judged: false, lastAt: 0,
+const S = {layouts: null, legends: [], layout: null, down: 0n, bat: {L: -1, R: -1}, chg: {L: -1, R: -1}, view: null, judged: false, lastAt: 0,
            raw: null, base: null};
 const $ = (id) => document.getElementById(id);
 const has = (mask, i) => ((mask >> BigInt(i)) & 1n) === 1n;
@@ -215,10 +216,13 @@ function log(text) {
   $('log').prepend(li); while ($('log').children.length > 8) $('log').lastChild.remove();
 }
 
+const CHARGE = {1: '充電中', 2: '充電済み'};
+
 function keyName(i) { return `${S.legends[i] ?? ''}（${i} 番）`; }
 
 /* 右のファームの行: CHK state layout=<名前> presses=<キーごとの回数 2 桁 × 44> down=<16 桁> enc=<左>,<右>
-   ball=<上>,<下>,<左>,<右> batL=<%> batR=<%> */
+   ball=<上>,<下>,<左>,<右> batL=<%> batR=<%> chgL=<充電> chgR=<充電>
+   充電は -1 まだ来ない・0 USB なし・1 充電中・2 充電済み（電池なし・電源 OFF も同じ）。前の版のファームは送らない */
 function onLine(line) {
   const m = line.match(/CHK state (.*)/); if (!m) return;
   const f = Object.fromEntries(m[1].trim().split(/\s+/).map(kv => kv.split('=')));
@@ -234,7 +238,7 @@ function onLine(line) {
   DIRS.forEach((d, k) => { if (changed(raw.ball[k], prev.ball[k])) log(`ボール ${NAMES[d]}`); });
   const batL = +f.batL;
   if (batL >= 0 && S.bat.L < 0) log(`左とつながった（電池 ${batL}%）`);
-  Object.assign(S, {raw, down, bat: {L: batL, R: +f.batR}, lastAt: Date.now()});
+  Object.assign(S, {raw, down, bat: {L: batL, R: +f.batR}, chg: {L: +(f.chgL ?? -1), R: +(f.chgR ?? -1)}, lastAt: Date.now()});
   render();
 }
 
@@ -269,6 +273,7 @@ function render() {
   setBadge('ballBadge', !st.ballMiss.length);
   for (const side of ['L', 'R']) {
     const v = S.bat[side]; $('bat' + side).querySelector('.big').textContent = v < 0 ? '--' : `${v}%`; setCell('bat' + side, v >= 0);
+    $('bat' + side).querySelector('.chg').textContent = CHARGE[S.chg[side]] ?? '';
   }
   setBadge('batBadge', !st.batMiss);
   setBadge('viewBadge', S.view === true, S.view === false ? 'NG' : undefined);
