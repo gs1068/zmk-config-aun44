@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600.00mm" height="340.00mm" viewBox="0.00 0.00 600.00 340.00">
+<style>
+text{font-family:'Hiragino Sans','Noto Sans JP',sans-serif;fill:#222}
+.title{font-size:22px;font-weight:bold}
+.frame-ok{fill:#f1f8e9;stroke:#7cb342;stroke-width:2}
+.frame-ng{fill:#ffebee;stroke:#e57373;stroke-width:2}
+.icon-ok{fill:#43a047}
+.icon-ng{fill:#e53935}
+.mark{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.heading-ok{font-size:17px;font-weight:bold;fill:#2e7d32}
+.heading-ng{font-size:17px;font-weight:bold;fill:#c62828}
+.note-ok{font-size:13px;fill:#33691e}
+.note-ng{font-size:13px;fill:#b71c1c}
+.view{font-size:11px;fill:#666}
+.board{fill:#fff;stroke:#bdbdbd;stroke-width:1}
+
+.frame{fill:#eceff1;stroke:#90a4ae;stroke-width:1}
+.plate{fill:#cfd8dc;stroke:#90a4ae;stroke-width:1}
+.pcb{fill:#fafafa;stroke:#616161;stroke-width:1.4}
+.tongue{fill:#ffcc80;stroke:#ef6c00;stroke-width:1.4}
+.part{font-size:11px;fill:#455a64}
+.part-tongue{font-size:11px;font-weight:bold;fill:#e65100}
+</style>
+  <text class="title" x="24.00" y="36.00">基板の奥の縁を、枠の奥の舌の下へ</text>
+  <rect class="frame-ok" x="10.00" y="50.00" width="280.00" height="280.00" rx="14.00"/>
+  <circle class="icon-ok" cx="42.00" cy="82.00" r="18.00"/>
+  <path class="mark" d="M33.00,82.00 L39.00,89.00 L51.00,75.00"/>
+  <text class="heading-ok" x="70.00" y="89.00">舌の下に入る</text>
+  <text class="view" x="30.00" y="110.00">裏返した枠の奥の壁を横から切った所</text>
+  <rect class="board" x="89.70" y="142.80" width="120.60" height="151.20" rx="7.00"/>
+  <rect class="frame" x="95.70" y="148.80" width="19.74" height="139.20"/>
+  <rect class="frame" x="115.45" y="254.43" width="88.85" height="33.57"/>
+  <rect class="plate" x="117.42" y="232.71" width="86.88" height="21.72"/>
+  <rect class="tongue" x="115.45" y="203.10" width="21.72" height="14.81"/>
+  <rect class="pcb" x="127.29" y="222.84" width="77.00" height="9.87"/>
+  <text class="part" x="208.30" y="275.22">枠</text>
+  <text class="part" x="208.30" y="247.57">キーの板</text>
+  <text class="part" x="208.30" y="231.78">基板</text>
+  <text class="part-tongue" x="141.17" y="214.50">舌</text>
+  <text class="note-ok" x="30.00" y="312.00">基板がキーの板に平らに載る</text>
+  <rect class="frame-ng" x="310.00" y="50.00" width="280.00" height="280.00" rx="14.00"/>
+  <circle class="icon-ng" cx="342.00" cy="82.00" r="18.00"/>
+  <line class="mark" x1="334.00" y1="74.00" x2="350.00" y2="90.00"/>
+  <line class="mark" x1="350.00" y1="74.00" x2="334.00" y2="90.00"/>
+  <text class="heading-ng" x="370.00" y="89.00">舌の上に乗り上げる</text>
+  <text class="view" x="330.00" y="110.00">裏返した枠の奥の壁を横から切った所</text>
+  <rect class="board" x="389.70" y="142.80" width="120.60" height="151.20" rx="7.00"/>
+  <rect class="frame" x="395.70" y="148.80" width="19.74" height="139.20"/>
+  <rect class="frame" x="415.45" y="254.43" width="88.85" height="33.57"/>
+  <rect class="plate" x="417.42" y="232.71" width="86.88" height="21.72"/>
+  <rect class="tongue" x="415.45" y="203.10" width="21.72" height="14.81"/>
+  <rect class="pcb" x="427.29" y="193.23" width="77.00" height="9.87"/>
+  <text class="part" x="508.30" y="275.22">枠</text>
+  <text class="part" x="508.30" y="247.57">キーの板</text>
+  <text class="part" x="508.30" y="202.16">基板</text>
+  <text class="part-tongue" x="441.17" y="214.50">舌</text>
+  <text class="note-ng" x="330.00" y="312.00">奥が浮く。手前へ戻して入れ直す</text>
+</svg>
