@@ -1,6 +1,7 @@
 description: |
   layer の間、ボールを転がした向きで bindings を 1 回押す（src/input_processor_gesture.c）。
   カーソルは動かさない。 止めて idle-ms たつと次の 1 回を受ける。
+  キーを押してから layer に入るまでに転がした分も数える。
 
 compatible: "aun44,input-processor-gesture"
 
@@ -23,3 +24,7 @@ properties:
     type: int
     required: true
     description: 止まったとみなして次の 1 回を受けるまでの時間
+  quiet:
+    type: int
+    required: true
+    description: 1 回押したあと、この量以下の動き（1 回の報告あたり）は止まっているとみなす

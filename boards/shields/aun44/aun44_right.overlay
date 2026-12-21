@@ -175,7 +175,9 @@
 		layer = <GESTURE>;
 		bindings = <&kp LC(RIGHT)>, <&kp LC(LEFT)>, <&kp LC(UP)>, <&kp LC(DOWN)>;
 		threshold = <240>;
-		idle-ms = <200>;
+		idle-ms = <150>;
+		/* 転がし終えたボールの惰性で、次の 1 回が受けられなくならないように */
+		quiet = <8>;
 	};
 
 	trackball_listener: trackball_listener {
@@ -197,7 +199,7 @@
 	temp-layer-enabled;
 	temp-layer = <MOUSE>;
 	temp-layer-activation-delay-ms = <500>;
-	temp-layer-deactivation-delay-ms = <300>;
+	temp-layer-deactivation-delay-ms = <800>;
 };
 
 &scroll_runtime_input_processor {
