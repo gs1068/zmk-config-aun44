@@ -1,5 +1,5 @@
-/* キーを押さえたままボールを転がした向きを、1 回転がすごとに 1 回だけ返す。
-   止めて idle_ms たったら次の 1 回を受ける。 押さえ続けて転がし続けても 2 回目は出さない。 */
+/* 転がした向きを 1 回転がすごとに 1 回返す。 止めて idle_ms たつと次を受ける。
+   出したあとの quiet 以下の動き（惰性）は止まっているとみなす。 */
 
 #pragma once
 
@@ -18,6 +18,7 @@ enum gesture_dir {
 struct gesture_config {
     int32_t threshold;
     int32_t idle_ms;
+    int32_t quiet;
 };
 
 struct gesture_state {
@@ -29,5 +30,9 @@ struct gesture_state {
 
 void gesture_reset(struct gesture_state *state);
 
-enum gesture_dir gesture_feed(const struct gesture_config *config, struct gesture_state *state,
-                              bool is_x, int32_t value, int64_t now_ms);
+void gesture_feed(const struct gesture_config *config, struct gesture_state *state, bool is_x,
+                  int32_t value, int64_t now_ms);
+
+/* 届いていれば向きを返し、次に止まるまで返さない */
+enum gesture_dir gesture_take(const struct gesture_config *config, struct gesture_state *state,
+                              int64_t now_ms);

@@ -12,21 +12,31 @@ static enum gesture_dir dominant(int32_t x, int32_t y) {
     return y > 0 ? GESTURE_DOWN : GESTURE_UP;
 }
 
-enum gesture_dir gesture_feed(const struct gesture_config *config, struct gesture_state *state,
-                              bool is_x, int32_t value, int64_t now_ms) {
+void gesture_feed(const struct gesture_config *config, struct gesture_state *state, bool is_x,
+                  int32_t value, int64_t now_ms) {
     if (now_ms - state->last_ms > config->idle_ms) {
         gesture_reset(state);
     }
-    state->last_ms = now_ms;
     if (state->fired) {
-        return GESTURE_NONE;
+        if (abs(value) > config->quiet) {
+            state->last_ms = now_ms;
+        }
+        return;
     }
+    state->last_ms = now_ms;
     if (is_x) {
         state->x += value;
     } else {
         state->y += value;
     }
-    if (abs(state->x) < config->threshold && abs(state->y) < config->threshold) {
+}
+
+enum gesture_dir gesture_take(const struct gesture_config *config, struct gesture_state *state,
+                              int64_t now_ms) {
+    if (now_ms - state->last_ms > config->idle_ms) {
+        gesture_reset(state);
+    }
+    if (state->fired || (abs(state->x) < config->threshold && abs(state->y) < config->threshold)) {
         return GESTURE_NONE;
     }
     state->fired = true;

@@ -2,19 +2,24 @@
 
 #include "gesture.h"
 
-static const struct gesture_config config = {.threshold = 100, .idle_ms = 200};
+static const struct gesture_config config = {.threshold = 100, .idle_ms = 200, .quiet = 3};
 
 #define STEP_MS 15
+
+static enum gesture_dir step(struct gesture_state *s, int32_t x, int32_t y, int64_t now) {
+    gesture_feed(&config, s, true, x, now);
+    gesture_feed(&config, s, false, y, now);
+    return gesture_take(&config, s, now);
+}
 
 static enum gesture_dir roll(struct gesture_state *s, int32_t x, int32_t y, int steps,
                              int64_t *now) {
     enum gesture_dir got = GESTURE_NONE;
     for (int i = 0; i < steps; i++) {
         *now += STEP_MS;
-        enum gesture_dir a = gesture_feed(&config, s, true, x, *now);
-        enum gesture_dir b = gesture_feed(&config, s, false, y, *now);
+        enum gesture_dir d = step(s, x, y, *now);
         if (got == GESTURE_NONE) {
-            got = a != GESTURE_NONE ? a : b;
+            got = d;
         }
     }
     return got;
@@ -24,8 +29,7 @@ static int count(struct gesture_state *s, int32_t x, int32_t y, int steps, int64
     int n = 0;
     for (int i = 0; i < steps; i++) {
         *now += STEP_MS;
-        n += gesture_feed(&config, s, true, x, *now) != GESTURE_NONE;
-        n += gesture_feed(&config, s, false, y, *now) != GESTURE_NONE;
+        n += step(s, x, y, *now) != GESTURE_NONE;
     }
     return n;
 }
@@ -80,6 +84,38 @@ ZTEST(gesture, test_止める前の端数は持ち越さない) {
     roll(&s, 90, 0, 1, &now);
     now += config.idle_ms + 1;
     zassert_equal(roll(&s, 20, 0, 1, &now), GESTURE_NONE);
+}
+
+ZTEST(gesture, test_惰性の小さな動きは止まっているとみなす) {
+    struct gesture_state s;
+    int64_t now = 0;
+    gesture_reset(&s);
+    zassert_equal(count(&s, 20, 0, 10, &now), 1);
+    zassert_equal(count(&s, 2, 0, 20, &now), 0);
+    zassert_equal(count(&s, 20, 0, 10, &now), 1);
+}
+
+ZTEST(gesture, test_押す前に貯めた分を後から取り出せる) {
+    struct gesture_state s;
+    int64_t now = 0;
+    gesture_reset(&s);
+    for (int i = 0; i < 10; i++) {
+        now += STEP_MS;
+        gesture_feed(&config, &s, true, -20, now);
+    }
+    zassert_equal(gesture_take(&config, &s, now + 50), GESTURE_LEFT);
+    zassert_equal(gesture_take(&config, &s, now + 60), GESTURE_NONE);
+}
+
+ZTEST(gesture, test_止めてから時間がたった分は取り出さない) {
+    struct gesture_state s;
+    int64_t now = 0;
+    gesture_reset(&s);
+    for (int i = 0; i < 10; i++) {
+        now += STEP_MS;
+        gesture_feed(&config, &s, true, 20, now);
+    }
+    zassert_equal(gesture_take(&config, &s, now + config.idle_ms + 1), GESTURE_NONE);
 }
 
 ZTEST_SUITE(gesture, NULL, NULL, NULL, NULL, NULL);

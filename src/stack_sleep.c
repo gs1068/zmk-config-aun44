@@ -115,6 +115,10 @@ static void stack_changed(struct k_work *work) {
 static K_WORK_DEFINE(stack_work, stack_changed);
 
 static void on_edge(const struct device *port, struct gpio_callback *cb, gpio_port_pins_t pins) {
+    /* 寝る間際の LEVEL は、その水準にいる間ずっと割り込みが続く */
+    if (released) {
+        gpio_pin_interrupt_configure_dt(&sense, GPIO_INT_DISABLE);
+    }
     k_work_submit(&stack_work);
 }
 
@@ -123,9 +127,10 @@ static int on_event(const zmk_event_t *eh) {
     if (ev == NULL) {
         touched = true;
     } else if (ev->state == ZMK_ACTIVITY_SLEEP) {
-        /* 切らずに寝ると、重ねた瞬間に起きてしまう */
-        gpio_pin_interrupt_configure_dt(&sense, GPIO_INT_DISABLE);
+        /* 時間で寝たあとに重ねたら、起きて重ねた方の眠りに入り直す。 離したときに起きるため */
         released = true;
+        gpio_pin_interrupt_configure_dt(&sense, stacked() ? GPIO_INT_LEVEL_INACTIVE
+                                                          : GPIO_INT_LEVEL_ACTIVE);
     } else if (released) {
         gpio_pin_interrupt_configure_dt(&sense, GPIO_INT_EDGE_BOTH);
         released = false;

@@ -139,6 +139,20 @@ DIAG = {
             overrides=("CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=60000",),
         ),
         Diag("right_ball"),
+        # 完全に眠らせず、重ねずに置いて残量の減りを見る（眠るまでの間の電流の目安）
+        Diag(
+            "right_drain",
+            overrides=(
+                "CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=43200000",
+                "CONFIG_ZMK_DISPLAY_TICK_PERIOD_MS=20",
+            ),
+        ),
+        Diag(
+            "left_drain",
+            left=True,
+            overlays=("tools/diag/left_log.overlay",),
+            overrides=("CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=43200000",),
+        ),
     )
 }
 DIAG_GROUPS = {
@@ -147,6 +161,7 @@ DIAG_GROUPS = {
     "sleep": ("right_sleep", "left_sleep"),
     "idle": ("right_idle",),
     "wake": ("right_wake",),
+    "drain": ("right_drain", "left_drain"),
 }
 
 

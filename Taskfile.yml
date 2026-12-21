@@ -107,7 +107,7 @@ tasks:
       - gh release upload {{.CLI_ARGS}} {{.SRC}}/build/*.elf --clobber
 
   build:diag:
-    desc: 計測用のファーム（ball / trace / sleep / idle / wake）を build/ に出す。右の配列は RIGHT=aun44_right_main で選ぶ
+    desc: 計測用のファーム（ball / trace / sleep / idle / wake / drain）を build/ に出す。右の配列は RIGHT=aun44_right_main で選ぶ
     vars:
       RIGHT: '{{.RIGHT | default "aun44_right"}}'
     cmds:
