@@ -161,8 +161,8 @@
 	zip_accel: zip_accel {
 		compatible = "aun44,input-processor-accel";
 		#input-processor-cells = <0>;
-		min-factor = <300>;
-		max-factor = <520>;
+		min-factor = <330>;
+		max-factor = <570>;
 		speed-low = <1000>;
 		speed-high = <3000>;
 		smooth = <2>;
@@ -208,7 +208,7 @@
 	xy-to-scroll-enabled;
 	active-layers = <(1 << SCROLL)>;
 	scale-multiplier = <1>;
-	scale-divisor = <200>;
+	scale-divisor = <180>;
 	/* 縦に回しているあいだ、横へのずれを捨てる */
 	axis-snap-mode = <AXIS_SNAP_MODE_Y>;
 	axis-snap-threshold = <600>;
