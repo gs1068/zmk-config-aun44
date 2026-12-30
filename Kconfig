@@ -13,6 +13,12 @@ config AUN44_STATUS_SCREEN
 	select LV_FONT_MONTSERRAT_12
 	select LV_FONT_MONTSERRAT_10
 
+config AUN44_AGENT_NOTICE
+	bool "AI のエージェントが待っているとき、パソコンの中継（host/agent.py）から受けて画面と LED で知らせる"
+	default y
+	depends on AUN44_STATUS_SCREEN && ZMK_STUDIO
+	depends on AUN44_STATUS_LED
+
 config AUN44_CHECK
 	bool "組み立て途中の確認。 キー・エンコーダー・ボール・電池を USB のシリアルへ送り、nice!view に市松模様を出す"
 	default n
@@ -65,6 +71,13 @@ config AUN44_INPUT_PROCESSOR_GESTURE
 	bool "キーを押さえてボールを転がした向きでキーを 1 回押す入力プロセッサ"
 	default y
 	depends on DT_HAS_AUN44_INPUT_PROCESSOR_GESTURE_ENABLED
+
+config AUN44_BALL
+	bool "ボールの速さを縦横べつに変えて保存する（&ball_tune）"
+	default y
+	depends on PAW3222 && SETTINGS
+	depends on DT_HAS_AUN44_BEHAVIOR_BALL_TUNE_ENABLED
+	depends on $(dt_nodelabel_enabled,trackball)
 
 config AUN44_SPLIT_IDLE
 	bool "触っていない間、左右の接続の間隔を段階的に伸ばす（7.5 → 60 ms・触ったら戻す）"

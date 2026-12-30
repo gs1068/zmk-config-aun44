@@ -102,6 +102,7 @@ LABELS = {
     "&out OUT_USB": "USB",
     "&out OUT_BLE": "BT",
     "&bat_led": "電池\n残量",
+    "&tog TUNE": "ボールの\n速さ",
     "&bootloader": "書き込み",
     "&sys_reset": "再起動",
     "&bt_reset": "接続\nリセット",

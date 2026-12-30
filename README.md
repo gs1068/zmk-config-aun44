@@ -80,13 +80,27 @@
 | [参加のしかた](.github/CONTRIBUTING.md) | Issue と PR |
 | [AGENTS.md](AGENTS.md) | 作業の手引き（AI のコーディングエージェントと開発者向け） |
 
+## AI の待ちを画面に出す（Claude Code）
+
+Claude Code がツールの許可や質問の返事を待っている間、右の nice!view の下の段に「Claude 許可待ち」とリポジトリの名前を出し、LED を光らせます。電池の表示と 3 秒ごとに入れ替わり、複数のセッションが待っていると順に出ます。USB か Bluetooth でつながっている Mac で使えます。
+
+`~/.claude/settings.json` の `hooks` で、次の 7 つのイベントから `tools/agent.py hook` を呼びます（PreToolUse と PostToolUse は `"matcher": "*"`）。
+
+- Notification ・ UserPromptSubmit ・ PreToolUse ・ PostToolUse ・ Stop ・ SubagentStop ・ SessionEnd
+
+```json
+{ "type": "command", "command": "uv run --project ~/repositories/zmk-config-aun44 python ~/repositories/zmk-config-aun44/tools/agent.py hook" }
+```
+
+手で試すときは `uv run python tools/agent.py show aun44 allow`、消すときは `uv run python tools/agent.py clear` です。
+
 ## ディレクトリ
 
 | | |
 |---|---|
 | `config/` | キーマップ（出荷時の既定）と `west.yml`（依存の版） |
 | `boards/shields/aun44/` | 左右のシールド（ピン・物理配置・設定） |
-| `src/` ・ `dts/` | aun44 独自の機能（LED・画面・ボールの加速）と、その devicetree の定義 |
+| `src/` ・ `dts/` | aun44 独自の機能（LED・画面・ボールの加速と速さ・AI の待ちの知らせ）と、その devicetree の定義 |
 | `tests/` | リポジトリの規則・C の計算・左右を BLE でつないだ模擬 |
 | `tools/` | ビルドと計測の道具 |
 | `guide/` | ビルドガイド（MkDocs）。 版ごとに `guide/v<N>/`（基板に刷ってある rev<N> と同じ番号） |

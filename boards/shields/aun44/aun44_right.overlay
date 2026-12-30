@@ -154,6 +154,7 @@
 		mouse-layer = <MOUSE>;
 		scroll-layer = <SCROLL>;
 		gesture-layer = <GESTURE>;
+		tune-layer = <TUNE>;
 		right-charge = <&charge>;
 		left-charge = <&left_charge>;
 	};

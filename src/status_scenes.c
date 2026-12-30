@@ -110,3 +110,18 @@ bool status_scenes_rest(void) {
 bool status_scenes_rest(void) { return false; }
 
 #endif
+
+lv_obj_t *status_scenes_sleep(void) {
+    lv_obj_t *sleep_screen = status_scenes_blank();
+
+    lv_obj_t *title = lv_label_create(sleep_screen);
+    lv_obj_set_style_text_font(title, &lv_font_montserrat_24, LV_PART_MAIN);
+    lv_label_set_text(title, "SLEEP");
+    lv_obj_align(title, LV_ALIGN_CENTER, 0, -8);
+
+    lv_obj_t *hint = lv_label_create(sleep_screen);
+    lv_obj_set_style_text_font(hint, &lv_font_montserrat_12, LV_PART_MAIN);
+    lv_label_set_text(hint, "press any key");
+    lv_obj_align(hint, LV_ALIGN_CENTER, 0, 18);
+    return sleep_screen;
+}

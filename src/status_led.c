@@ -26,8 +26,9 @@
 /* 重ねてから寝るまで（`stack_sleep.c` の 1 秒）に点滅を終える。
  * 磁石が寄る間のばたつきは待ってから光る */
 #define STACK_SETTLE_MS 200
-#define STACK_BLINK_MS 100
+#define BLINK_MS 100
 #define STACK_BLINKS 2
+#define NOTICE_BLINKS 3
 
 #define HIGH_PCT 50
 #define MID_PCT 20
@@ -38,16 +39,16 @@ static const struct gpio_dt_spec blue = GPIO_DT_SPEC_GET(XIAO_LED_BLUE, gpios);
 static const struct device *const charge =
     DEVICE_DT_GET(DT_COMPAT_GET_ANY_STATUS_OKAY(aun44_charge_state));
 
-enum color { COLOR_OFF, COLOR_RED, COLOR_GREEN, COLOR_YELLOW, COLOR_BLUE };
+enum color { COLOR_OFF, COLOR_RED, COLOR_GREEN, COLOR_YELLOW, COLOR_BLUE, COLOR_PURPLE };
 
 static enum color steady = COLOR_OFF;
 static enum color flash_color = COLOR_OFF;
 static bool flashing;
 
 static void paint(enum color c) {
-    gpio_pin_set_dt(&red, c == COLOR_RED || c == COLOR_YELLOW);
+    gpio_pin_set_dt(&red, c == COLOR_RED || c == COLOR_YELLOW || c == COLOR_PURPLE);
     gpio_pin_set_dt(&green, c == COLOR_GREEN || c == COLOR_YELLOW);
-    gpio_pin_set_dt(&blue, c == COLOR_BLUE);
+    gpio_pin_set_dt(&blue, c == COLOR_BLUE || c == COLOR_PURPLE);
 }
 
 static void render(void) { paint(flashing ? flash_color : steady); }
@@ -117,32 +118,48 @@ static void on_charge(struct input_event *evt, void *user_data) {
 
 INPUT_CALLBACK_DEFINE(charge, on_charge, NULL);
 
-#if IS_ENABLED(CONFIG_AUN44_STACK_SLEEP)
-static int stack_steps;
+static struct {
+    enum color color;
+    int steps;
+    int count;
+} blink_now;
 
-static void stack_blink(struct k_work *work);
-static K_WORK_DELAYABLE_DEFINE(stack_work, stack_blink);
+static void blink_step(struct k_work *work);
+static K_WORK_DELAYABLE_DEFINE(blink_work, blink_step);
 
-static void stack_blink(struct k_work *work) {
-    flashing = stack_steps % 2 == 0;
-    flash_color = COLOR_BLUE;
+static void blink_step(struct k_work *work) {
+    flashing = blink_now.steps % 2 == 0;
+    flash_color = blink_now.color;
     render();
-    if (++stack_steps < STACK_BLINKS * 2) {
-        k_work_schedule(&stack_work, K_MSEC(STACK_BLINK_MS));
+    if (++blink_now.steps < blink_now.count * 2) {
+        k_work_schedule(&blink_work, K_MSEC(BLINK_MS));
     }
 }
 
+static void blink(enum color c, int count, int delay_ms) {
+    k_work_cancel_delayable(&flash_end_work);
+    blink_now.color = c;
+    blink_now.steps = 0;
+    blink_now.count = count;
+    k_work_reschedule(&blink_work, K_MSEC(delay_ms));
+}
+
+static void notice_show(struct k_work *work) { blink(COLOR_PURPLE, NOTICE_BLINKS, 0); }
+static K_WORK_DEFINE(notice_work, notice_show);
+
+void aun44_status_led_show_notice(void) { k_work_submit(&notice_work); }
+
+#if IS_ENABLED(CONFIG_AUN44_STACK_SLEEP)
 static int on_stack(const zmk_event_t *eh) {
     const struct aun44_stack_state_changed *ev = as_aun44_stack_state_changed(eh);
     if (ev == NULL) {
         return ZMK_EV_EVENT_BUBBLE;
     }
-    k_work_cancel_delayable(&flash_end_work);
     if (ev->stacked) {
-        stack_steps = 0;
-        k_work_reschedule(&stack_work, K_MSEC(STACK_SETTLE_MS));
+        blink(COLOR_BLUE, STACK_BLINKS, STACK_SETTLE_MS);
     } else {
-        k_work_cancel_delayable(&stack_work);
+        k_work_cancel_delayable(&flash_end_work);
+        k_work_cancel_delayable(&blink_work);
         flashing = false;
         render();
     }
@@ -160,9 +177,7 @@ static int on_activity(const zmk_event_t *eh) {
         k_work_cancel_delayable(&low_work);
         k_work_cancel_delayable(&boot_work);
         k_work_cancel_delayable(&flash_end_work);
-#if IS_ENABLED(CONFIG_AUN44_STACK_SLEEP)
-        k_work_cancel_delayable(&stack_work);
-#endif
+        k_work_cancel_delayable(&blink_work);
         paint(COLOR_OFF);
     }
     return ZMK_EV_EVENT_BUBBLE;

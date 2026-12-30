@@ -17,6 +17,9 @@ properties:
   gesture-layer:
     type: int
     description: 押さえてボールの向きでキーを押すレイヤー。表示しない
+  tune-layer:
+    type: int
+    description: ボールの速さを変えるレイヤー（&ball_tune）。入っている間は画面を調整の表示に替える
   right-charge:
     type: phandle
     description: 右の充電の状態を出す入力（aun44,charge-state）。無ければ出さない

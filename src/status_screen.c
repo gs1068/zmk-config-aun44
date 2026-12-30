@@ -23,10 +23,20 @@
 #include <zmk/keymap.h>
 #include <zmk/split/central.h>
 
+#if IS_ENABLED(CONFIG_AUN44_BALL)
+#include "ball_state_changed.h"
+#endif
 #include "charge_state.h"
 #include "check_screen.h"
 #include "panel_flip.h"
 #include "panel_window.h"
+#include "splash_font.h"
+#if IS_ENABLED(CONFIG_AUN44_AGENT_NOTICE)
+#include "status_agent.h"
+#endif
+#include "status_ime.h"
+#include "status_parts.h"
+#include "status_tune.h"
 #include "status_colors.h"
 #include "status_scenes.h"
 
@@ -40,6 +50,7 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_ZMK_DISPLAY_WORK_QUEUE_DEDICATED),
 #define MOUSE_LAYER DT_PROP(STATUS_NODE, mouse_layer)
 #define SCROLL_LAYER DT_PROP(STATUS_NODE, scroll_layer)
 #define GESTURE_LAYER DT_PROP_OR(STATUS_NODE, gesture_layer, -1)
+#define TUNE_LAYER DT_PROP_OR(STATUS_NODE, tune_layer, -1)
 
 #define LEFT_SOURCE 0
 
@@ -52,8 +63,6 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_ZMK_DISPLAY_WORK_QUEUE_DEDICATED),
 #define MARK_GAP 4
 #define BALL_X LAYER_X
 #define BALL_Y 27
-#define BALL_SIZE 9
-#define BALL_GAP 4
 #define DIVIDER_Y 43
 #define BATTERY_Y 46
 #define HALF_PITCH 77
@@ -75,6 +84,7 @@ enum ball_mode { BALL_POINT, BALL_SCROLL };
 
 static const char *const SIDE_NAME[SIDE_COUNT] = {"L", "R"};
 static const char *const BALL_NAME[] = {"POINT", "SCROLL"};
+static const char *const IME_NAME[] = {"", " EISU", " KANA"};
 
 /* ログの形は tests/ble/ が照合する */
 static struct {
@@ -82,6 +92,8 @@ static struct {
     enum ball_mode ball;
     char conn[CONN_TEXT_MAX];
     bool caps;
+    enum status_ime ime;
+    bool tuning;
     uint8_t level[SIDE_COUNT];
     enum aun44_charge charge[SIDE_COUNT];
 } shown;
@@ -102,10 +114,10 @@ static lv_style_t segment_style;
 static lv_style_t segment_filled_style;
 
 static void log_shown(void) {
-    LOG_DBG("screen: %s %s %s%s L=%u%s R=%u%s", shown.layer, BALL_NAME[shown.ball], shown.conn,
-            shown.caps ? " CAPS" : "", shown.level[SIDE_LEFT],
-            shown.charge[SIDE_LEFT] == AUN44_CHARGE_CHARGING ? "+" : "", shown.level[SIDE_RIGHT],
-            shown.charge[SIDE_RIGHT] == AUN44_CHARGE_CHARGING ? "+" : "");
+    LOG_DBG("screen: %s %s %s%s%s%s L=%u%s R=%u%s", shown.layer, BALL_NAME[shown.ball], shown.conn,
+            shown.caps ? " CAPS" : "", IME_NAME[shown.ime], shown.tuning ? " TUNE" : "",
+            shown.level[SIDE_LEFT], shown.charge[SIDE_LEFT] == AUN44_CHARGE_CHARGING ? "+" : "",
+            shown.level[SIDE_RIGHT], shown.charge[SIDE_RIGHT] == AUN44_CHARGE_CHARGING ? "+" : "");
 }
 
 static void show_side(enum side side) {
@@ -194,14 +206,19 @@ ZMK_SUBSCRIPTION(aun44_batteries, zmk_peripheral_battery_state_changed);
 struct layers {
     zmk_keymap_layer_id_t key_layer;
     enum ball_mode ball;
+    bool tuning;
 };
 
 static bool is_ball_layer(zmk_keymap_layer_id_t id) {
-    return id == MOUSE_LAYER || id == SCROLL_LAYER || id == GESTURE_LAYER;
+    return id == MOUSE_LAYER || id == SCROLL_LAYER || id == GESTURE_LAYER || id == TUNE_LAYER;
 }
 
 static struct layers layers_get(const zmk_event_t *eh) {
-    struct layers layers = {.key_layer = zmk_keymap_layer_default(), .ball = BALL_POINT};
+    struct layers layers = {
+        .key_layer = zmk_keymap_layer_default(),
+        .ball = BALL_POINT,
+        .tuning = TUNE_LAYER >= 0 && zmk_keymap_layer_active(TUNE_LAYER),
+    };
     bool key_found = false;
     bool ball_found = false;
 
@@ -235,8 +252,10 @@ static void layers_update(struct layers layers) {
         shown.layer[i] = '\0';
     }
     shown.ball = layers.ball;
+    shown.tuning = layers.tuning;
     lv_label_set_text(layer_label, shown.layer);
     lv_label_set_text(ball_label, BALL_NAME[shown.ball]);
+    status_tune_show(shown.tuning);
     log_shown();
 }
 
@@ -257,13 +276,23 @@ static struct output output_get(const zmk_event_t *eh) {
     };
 }
 
+/* 右端の札は 1 つ。 Caps Lock が入っている間だけ CAPS、ふだんは英数／かな */
+static lv_obj_t *right_sign(void) { return shown.caps ? caps_badge : status_ime_sign(shown.ime); }
+
 static void place_mark(void) {
-    if (lv_obj_has_flag(caps_badge, LV_OBJ_FLAG_HIDDEN)) {
+    lv_obj_t *sign = right_sign();
+    if (sign == NULL) {
         lv_obj_align(mark_label, LV_ALIGN_TOP_RIGHT, -PANEL_MARGIN, MARK_Y);
     } else {
-        lv_obj_update_layout(caps_badge);
-        lv_obj_align_to(mark_label, caps_badge, LV_ALIGN_OUT_LEFT_MID, -MARK_GAP, 0);
+        lv_obj_update_layout(sign);
+        lv_obj_align_to(mark_label, sign, LV_ALIGN_OUT_LEFT_MID, -MARK_GAP, 0);
     }
+}
+
+static void show_right_sign(void) {
+    status_set_visible(caps_badge, shown.caps);
+    status_ime_show(shown.ime, !shown.caps);
+    place_mark();
 }
 
 static void output_update(struct output output) {
@@ -300,18 +329,32 @@ static struct caps caps_get(const zmk_event_t *eh) {
 }
 
 static void caps_update(struct caps caps) {
-    if (caps.on) {
-        lv_obj_clear_flag(caps_badge, LV_OBJ_FLAG_HIDDEN);
-    } else {
-        lv_obj_add_flag(caps_badge, LV_OBJ_FLAG_HIDDEN);
-    }
-    place_mark();
     shown.caps = caps.on;
+    show_right_sign();
     log_shown();
 }
 
 ZMK_DISPLAY_WIDGET_LISTENER(aun44_caps, struct caps, caps_update, caps_get)
 ZMK_SUBSCRIPTION(aun44_caps, zmk_hid_indicators_changed);
+
+void status_ime_changed(enum status_ime ime) {
+    shown.ime = ime;
+    show_right_sign();
+    log_shown();
+}
+
+#if IS_ENABLED(CONFIG_AUN44_BALL)
+static struct aun44_ball_state_changed ball_get(const zmk_event_t *eh) {
+    return aun44_ball_state();
+}
+
+static void ball_update(struct aun44_ball_state_changed ball) {
+    status_tune_set(ball.pct_x, ball.pct_y);
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(aun44_ball, struct aun44_ball_state_changed, ball_update, ball_get)
+ZMK_SUBSCRIPTION(aun44_ball, aun44_ball_state_changed);
+#endif
 
 static void show_sleep(struct k_work *work) {
     if (status_scenes_rest()) {
@@ -340,27 +383,9 @@ static int sleep_listener(const zmk_event_t *eh) {
 ZMK_LISTENER(aun44_sleep, sleep_listener);
 ZMK_SUBSCRIPTION(aun44_sleep, zmk_activity_state_changed);
 
-static lv_obj_t *create_label(lv_obj_t *parent, const lv_font_t *font, lv_coord_t x, lv_coord_t y) {
-    lv_obj_t *label = lv_label_create(parent);
-    lv_obj_set_style_text_font(label, font, LV_PART_MAIN);
-    lv_obj_set_pos(label, x, y);
-    return label;
-}
-
-static lv_obj_t *create_box(lv_obj_t *parent, lv_coord_t x, lv_coord_t y, lv_coord_t w,
-                            lv_coord_t h) {
-    lv_obj_t *box = lv_obj_create(parent);
-    lv_obj_remove_style_all(box);
-    lv_obj_set_pos(box, x, y);
-    lv_obj_set_size(box, w, h);
-    lv_obj_set_style_bg_color(box, PANEL_BLACK, LV_PART_MAIN);
-    lv_obj_set_style_bg_opa(box, LV_OPA_COVER, LV_PART_MAIN);
-    return box;
-}
-
 static void create_battery(lv_obj_t *screen, enum side side) {
     lv_coord_t x0 = PANEL_MARGIN + side * HALF_PITCH;
-    side_labels[side] = create_label(screen, &lv_font_montserrat_12, x0 + SIDE_NAME_X, BATTERY_Y);
+    side_labels[side] = status_label(screen, &lv_font_montserrat_12, x0 + SIDE_NAME_X, BATTERY_Y);
     show_side(side);
 
     for (int i = 0; i < SEGMENT_COUNT; i++) {
@@ -371,7 +396,7 @@ static void create_battery(lv_obj_t *screen, enum side side) {
         segments[side][i] = segment;
     }
 
-    level_labels[side] = create_label(screen, &lv_font_montserrat_12, x0 + LEVEL_X, BATTERY_Y);
+    level_labels[side] = status_label(screen, &lv_font_montserrat_12, x0 + LEVEL_X, BATTERY_Y);
     lv_obj_set_width(level_labels[side], LEVEL_WIDTH);
     lv_obj_set_style_text_align(level_labels[side], LV_TEXT_ALIGN_RIGHT, LV_PART_MAIN);
 }
@@ -392,7 +417,7 @@ static void create_styles(void) {
 static void create_main(void) {
     main_screen = status_scenes_blank();
 
-    layer_label = create_label(main_screen, &lv_font_montserrat_24, LAYER_X, LAYER_Y);
+    layer_label = status_label(main_screen, &lv_font_montserrat_24, LAYER_X, LAYER_Y);
     conn_label = lv_label_create(main_screen);
     lv_obj_set_style_text_font(conn_label, &lv_font_montserrat_24, LV_PART_MAIN);
     lv_obj_align(conn_label, LV_ALIGN_TOP_RIGHT, -PANEL_MARGIN, LAYER_Y);
@@ -412,45 +437,36 @@ static void create_main(void) {
     lv_obj_set_style_text_font(mark_label, &lv_font_montserrat_14, LV_PART_MAIN);
     lv_label_set_text(mark_label, "");
 
-    lv_obj_t *ball = create_box(main_screen, BALL_X, BALL_Y + 3, BALL_SIZE, BALL_SIZE);
-    lv_obj_set_style_bg_opa(ball, LV_OPA_TRANSP, LV_PART_MAIN);
-    lv_obj_set_style_border_color(ball, PANEL_BLACK, LV_PART_MAIN);
-    lv_obj_set_style_border_width(ball, 2, LV_PART_MAIN);
-    lv_obj_set_style_radius(ball, LV_RADIUS_CIRCLE, LV_PART_MAIN);
-    ball_label =
-        create_label(main_screen, &lv_font_montserrat_12, BALL_X + BALL_SIZE + BALL_GAP, BALL_Y);
+    status_ball_mark(main_screen, BALL_X, BALL_Y + 3);
+    ball_label = status_label(main_screen, &lv_font_montserrat_12,
+                              BALL_X + STATUS_BALL_SIZE + STATUS_BALL_GAP, BALL_Y);
+    lv_obj_set_style_bg_color(ball_label, PANEL_BLACK, LV_PART_MAIN);
 
-    create_box(main_screen, PANEL_MARGIN, DIVIDER_Y, LV_HOR_RES - 2 * PANEL_MARGIN, 1);
+    status_box(main_screen, PANEL_MARGIN, DIVIDER_Y, LV_HOR_RES - 2 * PANEL_MARGIN, 1);
 
     for (int side = 0; side < SIDE_COUNT; side++) {
         create_battery(main_screen, side);
     }
-}
-
-static void create_sleep(void) {
-    sleep_screen = status_scenes_blank();
-
-    lv_obj_t *title = lv_label_create(sleep_screen);
-    lv_obj_set_style_text_font(title, &lv_font_montserrat_24, LV_PART_MAIN);
-    lv_label_set_text(title, "SLEEP");
-    lv_obj_align(title, LV_ALIGN_CENTER, 0, -8);
-
-    lv_obj_t *hint = lv_label_create(sleep_screen);
-    lv_obj_set_style_text_font(hint, &lv_font_montserrat_12, LV_PART_MAIN);
-    lv_label_set_text(hint, "press any key");
-    lv_obj_align(hint, LV_ALIGN_CENTER, 0, 18);
+    status_ime_create(main_screen, BALL_Y);
+#if IS_ENABLED(CONFIG_AUN44_AGENT_NOTICE)
+    status_agent_create(main_screen, DIVIDER_Y);
+#endif
+    status_tune_create(main_screen);
 }
 
 lv_obj_t *zmk_display_status_screen(void) {
     panel_flip_install(lv_display_get_default());
     create_styles();
     create_main();
-    create_sleep();
+    sleep_screen = status_scenes_sleep();
 
     aun44_layers_init();
     aun44_output_init();
     aun44_caps_init();
     aun44_batteries_init();
+#if IS_ENABLED(CONFIG_AUN44_BALL)
+    aun44_ball_init();
+#endif
     k_work_submit_to_queue(zmk_display_work_q(), &charge_work);
 
 #if IS_ENABLED(CONFIG_AUN44_CHECK)

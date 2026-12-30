@@ -1,4 +1,4 @@
-"""起動の演出（src/splash*.c）が使う字の点の並びを、フォントから src/splash_font.c に書き出す。"""
+"""起動の演出の字（src/splash_font.c）と画面の札の字（src/status_font.c）をフォントから書き出す。"""
 
 from __future__ import annotations
 
@@ -13,6 +13,11 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "build" / "fonts"
 OUT = ROOT / "src" / "splash_font.c"
+LVGL_OUT = ROOT / "src" / "status_font.c"
+LVGL_CHARS = "あ↔↕許可待ち返事"
+"""ラテン文字と数字は fallback の Montserrat 12 で描く。"""
+"""画面の札（status_ime.c・status_tune.c）の字。 LVGL の字として描く（絵にすると実機で落ちた）。"""
+LVGL_SIZE = 13
 
 MONTSERRAT_URL = (
     "https://raw.githubusercontent.com/JulietaUla/Montserrat/"
@@ -111,6 +116,77 @@ def emit(table: Table) -> str:
     )
 
 
+def packed(g: Glyph) -> bytes:
+    """LVGL の 1 ビットの字は行の切れ目を詰めて並べる（lv_font_conv と同じ）。"""
+    bits = [
+        (row[x // BITS_PER_BYTE] >> (7 - x % BITS_PER_BYTE)) & 1
+        for row in g.rows
+        for x in range(g.width)
+    ]
+    bits += [0] * (-len(bits) % BITS_PER_BYTE)
+    return bytes(
+        int("".join(map(str, bits[i : i + BITS_PER_BYTE])), 2)
+        for i in range(0, len(bits), BITS_PER_BYTE)
+    )
+
+
+def emit_lvgl(path: Path) -> str:
+    font = ImageFont.truetype(str(path), LVGL_SIZE)
+    ascent, _ = font.getmetrics()
+    glyphs = [render(font, c) for c in sorted(LVGL_CHARS)]
+    # 行の高さは字の上端から下端まで。 フォントの行間のままだと札が下の区切り線にかかる
+    top = min(g.top for g in glyphs)
+    line_height = max(g.top + g.height for g in glyphs) - top
+    base_line = line_height - (ascent - top)
+    bitmap: list[str] = []
+    dscs = ["    {0},"]
+    index = 0
+    for g in glyphs:
+        data = packed(g)
+        bitmap.extend(f"0x{b:02x}," for b in data)
+        ofs_y = ascent - g.top - g.height
+        dscs.append(
+            f"    {{.bitmap_index = {index}, .adv_w = {g.advance * 16}, .box_w = {g.width},"
+            f" .box_h = {g.height}, .ofs_x = {g.left}, .ofs_y = {ofs_y}}},"
+        )
+        index += len(data)
+    first = glyphs[0].code
+    offsets = ", ".join(str(g.code - first) for g in glyphs)
+    return (
+        "/*\n"
+        " * 画面の札の字（tools/splash_font.py が書き出す。 手で直さない）。\n"
+        " * Noto Sans JP（SIL OFL 1.1）の字を 1 ビットにしたもの。\n"
+        " */\n\n"
+        "#include <lvgl.h>\n\n"
+        f"static const uint8_t bitmap[] = {{{' '.join(bitmap)}}};\n\n"
+        "static const lv_font_fmt_txt_glyph_dsc_t glyphs[] = {\n" + "\n".join(dscs) + "\n};\n\n"
+        f"static const uint16_t codes[] = {{{offsets}}};\n\n"
+        "static const lv_font_fmt_txt_cmap_t cmaps[] = {{\n"
+        f"    .range_start = 0x{first:04x},\n"
+        f"    .range_length = {glyphs[-1].code - first + 1},\n"
+        "    .glyph_id_start = 1,\n"
+        "    .unicode_list = codes,\n"
+        f"    .list_length = {len(glyphs)},\n"
+        "    .type = LV_FONT_FMT_TXT_CMAP_SPARSE_TINY,\n"
+        "}};\n\n"
+        "static const lv_font_fmt_txt_dsc_t dsc = {\n"
+        "    .glyph_bitmap = bitmap,\n"
+        "    .glyph_dsc = glyphs,\n"
+        "    .cmaps = cmaps,\n"
+        "    .cmap_num = 1,\n"
+        "    .bpp = 1,\n"
+        "};\n\n"
+        "const lv_font_t status_font_kana = {\n"
+        "    .get_glyph_dsc = lv_font_get_glyph_dsc_fmt_txt,\n"
+        "    .get_glyph_bitmap = lv_font_get_bitmap_fmt_txt,\n"
+        f"    .line_height = {line_height},\n"
+        f"    .base_line = {base_line},\n"
+        "    .dsc = &dsc,\n"
+        "    .fallback = &lv_font_montserrat_12,\n"
+        "};\n"
+    )
+
+
 def main() -> None:
     montserrat = fetch(MONTSERRAT_URL, MONTSERRAT_SHA256)
     noto = fetch(NOTO_URL, NOTO_SHA256)
@@ -128,7 +204,8 @@ def main() -> None:
         '#include "splash_font.h"\n\n'
     )
     OUT.write_text(head + "\n".join(emit(t) for t in tables), encoding="utf-8")
-    subprocess.run(["clang-format", "-i", str(OUT)], check=True)
+    LVGL_OUT.write_text(emit_lvgl(noto), encoding="utf-8")
+    subprocess.run(["clang-format", "-i", str(OUT), str(LVGL_OUT)], check=True)
 
 
 if __name__ == "__main__":

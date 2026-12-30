@@ -67,9 +67,9 @@ LOG_MODULE_REGISTER(paw32xx, CONFIG_ZMK_LOG_LEVEL);
 #define RESET_DELAY_MS 50
 #define CONFIGURE_TRIES 3
 
-#define RES_STEP 38
-#define RES_MIN (16 * RES_STEP)
-#define RES_MAX (127 * RES_STEP)
+#define RES_STEP PAW32XX_RES_STEP
+#define RES_MIN PAW32XX_RES_MIN
+#define RES_MAX PAW32XX_RES_MAX
 
 struct paw32xx_config {
     struct spi_dt_spec spi;
@@ -85,6 +85,8 @@ struct paw32xx_data {
     struct k_work motion_work;
     struct gpio_callback motion_cb;
     struct k_timer motion_timer;
+    uint16_t res_cpi;
+    uint16_t res_cpi_y;
 };
 
 static int paw32xx_force_cs(const struct device *dev, bool force_low) {
@@ -303,6 +305,7 @@ static void paw32xx_motion_handler(const struct device *gpio_dev, struct gpio_ca
 }
 
 int paw32xx_set_resolution(const struct device *dev, uint16_t res_cpi, uint16_t res_cpi_y) {
+    struct paw32xx_data *data = dev->data;
     int ret;
 
     if (!IN_RANGE(res_cpi, RES_MIN, RES_MAX) || !IN_RANGE(res_cpi_y, RES_MIN, RES_MAX)) {
@@ -330,7 +333,15 @@ int paw32xx_set_resolution(const struct device *dev, uint16_t res_cpi, uint16_t 
         return ret;
     }
 
+    data->res_cpi = res_cpi;
+    data->res_cpi_y = res_cpi_y;
     return 0;
+}
+
+void paw32xx_get_resolution(const struct device *dev, uint16_t *res_cpi, uint16_t *res_cpi_y) {
+    const struct paw32xx_data *data = dev->data;
+    *res_cpi = data->res_cpi;
+    *res_cpi_y = data->res_cpi_y;
 }
 
 int paw32xx_force_awake(const struct device *dev, bool enable) {
@@ -357,6 +368,7 @@ int paw32xx_force_awake(const struct device *dev, bool enable) {
 
 static int paw32xx_reset_and_load(const struct device *dev) {
     const struct paw32xx_config *cfg = dev->config;
+    struct paw32xx_data *data = dev->data;
     int ret;
 
     ret = paw32xx_update_reg(dev, PAW32XX_CONFIGURATION, CONFIGURATION_RESET, CONFIGURATION_RESET);
@@ -365,9 +377,8 @@ static int paw32xx_reset_and_load(const struct device *dev) {
     }
     k_sleep(K_MSEC(RESET_DELAY_MS));
 
-    if (cfg->res_cpi > 0) {
-        ret = paw32xx_set_resolution(dev, cfg->res_cpi,
-                                     cfg->res_cpi_y > 0 ? cfg->res_cpi_y : cfg->res_cpi);
+    if (data->res_cpi > 0) {
+        ret = paw32xx_set_resolution(dev, data->res_cpi, data->res_cpi_y);
         if (ret < 0) {
             return ret;
         }
@@ -451,6 +462,10 @@ static int paw32xx_init(const struct device *dev) {
     }
 
     data->dev = dev;
+    if (cfg->res_cpi > 0) {
+        data->res_cpi = cfg->res_cpi;
+        data->res_cpi_y = cfg->res_cpi_y > 0 ? cfg->res_cpi_y : cfg->res_cpi;
+    }
 
     k_work_init(&data->motion_work, paw32xx_motion_work_handler);
     k_timer_init(&data->motion_timer, paw32xx_motion_timer_handler, NULL);
