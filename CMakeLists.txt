@@ -5,6 +5,10 @@ if(CONFIG_AUN44_STATUS_SCREEN)
   zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
   zephyr_library_sources(
     src/status_screen.c
+    src/status_parts.c
+    src/status_font.c
+    src/status_ime.c
+    src/status_tune.c
     src/status_scenes.c
     src/panel_flip.c
     src/splash_panel.c
@@ -17,6 +21,11 @@ if(CONFIG_AUN44_STATUS_SCREEN)
     src/splash_pair.c)
   if(CONFIG_AUN44_CHECK)
     zephyr_library_sources(src/check_screen.c)
+  endif()
+  if(CONFIG_AUN44_AGENT_NOTICE)
+    zephyr_library_sources(src/status_agent.c)
+    # RPC の型（proto/zmk/custom.pb.h）は ZMK の app にだけ見える
+    target_sources(app PRIVATE src/agent_notice.c)
   endif()
   # Docker の中でも読めるよう safe.directory を外す。
   set(AUN44_FW_VERSION "${CONFIG_AUN44_FW_VERSION}")
@@ -113,6 +122,12 @@ add_subdirectory(tests/drivers)
 if(CONFIG_PAW3222)
   zephyr_library_named(aun44_paw3222)
   zephyr_library_sources(src/paw3222.c)
+endif()
+
+if(CONFIG_AUN44_BALL)
+  zephyr_library_named(aun44_ball)
+  zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include include)
+  zephyr_library_sources(src/ball.c)
 endif()
 
 if(CONFIG_AUN44_CHECK)

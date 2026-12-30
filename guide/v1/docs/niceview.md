@@ -16,6 +16,13 @@
 
 使わないほうの枠とキーの板も保管しておくと、後で組み替えられます。
 
+## 画面の右上の札
+
+| 札 | 出るとき |
+|---|---|
+| A ／ あ | 英数 ／ かなのキーを押したとき |
+| CAPS | Caps Lock が ON の間（英数・かなより優先） |
+
 ## nice!view の購入
 
 - 正規品をおすすめします（[Typeractive](https://typeractive.xyz/products/nice-view) など・[正規販売店の一覧](https://nicekeyboards.com/nice-view)）。互換品は動作を確認しておらず、保証の対象外です

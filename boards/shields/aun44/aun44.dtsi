@@ -171,6 +171,7 @@
 #define MOUSE  3
 #define SCROLL 4
 #define GESTURE 5
+#define TUNE   6
 
 / {
 	chosen {

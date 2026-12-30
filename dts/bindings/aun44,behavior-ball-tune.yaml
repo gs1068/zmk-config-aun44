@@ -1,0 +1,5 @@
+description: ボールの速さ（センサーの分解能）を縦横べつに 1 段ずつ変え、保存する（右）
+
+compatible: "aun44,behavior-ball-tune"
+
+include: one_param.yaml
