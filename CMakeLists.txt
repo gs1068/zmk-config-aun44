@@ -22,11 +22,6 @@ if(CONFIG_AUN44_STATUS_SCREEN)
   if(CONFIG_AUN44_CHECK)
     zephyr_library_sources(src/check_screen.c)
   endif()
-  if(CONFIG_AUN44_AGENT_NOTICE)
-    zephyr_library_sources(src/status_agent.c)
-    # RPC の型（proto/zmk/custom.pb.h）は ZMK の app にだけ見える
-    target_sources(app PRIVATE src/agent_notice.c)
-  endif()
   # Docker の中でも読めるよう safe.directory を外す。
   set(AUN44_FW_VERSION "${CONFIG_AUN44_FW_VERSION}")
   if(NOT AUN44_FW_VERSION)

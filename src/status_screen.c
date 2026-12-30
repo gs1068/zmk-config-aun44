@@ -31,9 +31,6 @@
 #include "panel_flip.h"
 #include "panel_window.h"
 #include "splash_font.h"
-#if IS_ENABLED(CONFIG_AUN44_AGENT_NOTICE)
-#include "status_agent.h"
-#endif
 #include "status_ime.h"
 #include "status_parts.h"
 #include "status_tune.h"
@@ -448,9 +445,6 @@ static void create_main(void) {
         create_battery(main_screen, side);
     }
     status_ime_create(main_screen, BALL_Y);
-#if IS_ENABLED(CONFIG_AUN44_AGENT_NOTICE)
-    status_agent_create(main_screen, DIVIDER_Y);
-#endif
     status_tune_create(main_screen);
 }
 

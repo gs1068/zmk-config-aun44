@@ -14,8 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "build" / "fonts"
 OUT = ROOT / "src" / "splash_font.c"
 LVGL_OUT = ROOT / "src" / "status_font.c"
-LVGL_CHARS = "あ↔↕許可待ち返事"
-"""ラテン文字と数字は fallback の Montserrat 12 で描く。"""
+LVGL_CHARS = "あ↔↕"
 """画面の札（status_ime.c・status_tune.c）の字。 LVGL の字として描く（絵にすると実機で落ちた）。"""
 LVGL_SIZE = 13
 
@@ -182,7 +181,6 @@ def emit_lvgl(path: Path) -> str:
         f"    .line_height = {line_height},\n"
         f"    .base_line = {base_line},\n"
         "    .dsc = &dsc,\n"
-        "    .fallback = &lv_font_montserrat_12,\n"
         "};\n"
     )
 

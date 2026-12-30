@@ -13,12 +13,6 @@ config AUN44_STATUS_SCREEN
 	select LV_FONT_MONTSERRAT_12
 	select LV_FONT_MONTSERRAT_10
 
-config AUN44_AGENT_NOTICE
-	bool "AI のエージェントが待っているとき、パソコンの中継（host/agent.py）から受けて画面と LED で知らせる"
-	default y
-	depends on AUN44_STATUS_SCREEN && ZMK_STUDIO
-	depends on AUN44_STATUS_LED
-
 config AUN44_CHECK
 	bool "組み立て途中の確認。 キー・エンコーダー・ボール・電池を USB のシリアルへ送り、nice!view に市松模様を出す"
 	default n
