@@ -6,6 +6,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/poweroff.h>
+#include <zephyr/sys/reboot.h>
 
 #include <zmk/event_manager.h>
 #include <zmk/events/activity_state_changed.h>
@@ -33,7 +34,6 @@ static const struct device *const memo = DEVICE_DT_GET(DT_NODELABEL(gpregret2));
 
 static struct gpio_callback sense_cb;
 static bool touched;
-/* ZMK がデバイスを止め損ねて寝るのをやめたときは、割り込みを戻す */
 static bool released;
 
 static bool stacked(void) { return gpio_pin_get_dt(&sense) == 1; }
@@ -66,8 +66,10 @@ static void off_until_apart(void) {
     remember(SLEPT_STACKED);
     gpio_pin_interrupt_configure_dt(&sense, GPIO_INT_LEVEL_INACTIVE);
     zmk_pm_soft_off();
+    /* 止め損ねると、止めたデバイスは戻らずキーも効かない */
     LOG_ERR("Failed to power off");
     remember(0);
+    sys_reboot(SYS_REBOOT_WARM);
 }
 
 /* ZMK が時間で寝るときと同じ。 キーで起きる */
@@ -115,9 +117,10 @@ static void stack_changed(struct k_work *work) {
 static K_WORK_DEFINE(stack_work, stack_changed);
 
 static void on_edge(const struct device *port, struct gpio_callback *cb, gpio_port_pins_t pins) {
-    /* 寝る間際の LEVEL は、その水準にいる間ずっと割り込みが続く */
+    /* 寝る間際に重ね・離しが変わったら、寝てから起こされたのと同じく起き直す。
+     * 割り込みを止めて寝ると、離しても起きられない */
     if (released) {
-        gpio_pin_interrupt_configure_dt(&sense, GPIO_INT_DISABLE);
+        sys_reboot(SYS_REBOOT_WARM);
     }
     k_work_submit(&stack_work);
 }

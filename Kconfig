@@ -119,6 +119,7 @@ config AUN44_STACK_SLEEP
 	depends on DT_HAS_AUN44_STACK_SENSE_ENABLED
 	select ZMK_PM_SOFT_OFF
 	select RETAINED_MEM
+	select REBOOT
 
 config AUN44_CHARGE_TRACE
 	bool "充電まわりの信号（VBUS・CHG・電池の電圧）を USB のログに出す"
