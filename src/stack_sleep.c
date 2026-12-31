@@ -17,6 +17,7 @@
 
 #include "charge_input.h"
 #include "stack_state_changed.h"
+#include "stack_wake.h"
 
 LOG_MODULE_REGISTER(aun44_stack_sleep, CONFIG_ZMK_LOG_LEVEL);
 
@@ -25,7 +26,6 @@ ZMK_EVENT_IMPL(aun44_stack_state_changed);
 #define STABLE_MS 1000
 /* 起動の直後は USB の有無がまだ決まっていない */
 #define BOOT_SETTLE_MS 3000
-#define APART_GUARD_MS 30000
 #define SLEPT_STACKED 0x5a
 
 static const struct gpio_dt_spec sense =
@@ -84,7 +84,7 @@ static void off_until_key(void) {
 }
 
 static void sleep_now(struct k_work *work) {
-    if (!stacked() || usb_powered()) {
+    if (!stack_sleep_due(stacked(), usb_powered())) {
         return;
     }
     LOG_INF("stacked: off until apart");
@@ -94,7 +94,7 @@ static void sleep_now(struct k_work *work) {
 static K_WORK_DELAYABLE_DEFINE(sleep_work, sleep_now);
 
 static void guard(struct k_work *work) {
-    if (touched || stacked() || usb_powered()) {
+    if (!stack_guard_due(touched, stacked(), usb_powered())) {
         return;
     }
     LOG_INF("apart but untouched: sleep");
@@ -119,7 +119,7 @@ static K_WORK_DEFINE(stack_work, stack_changed);
 static void on_edge(const struct device *port, struct gpio_callback *cb, gpio_port_pins_t pins) {
     /* 寝る間際に重ね・離しが変わったら、寝てから起こされたのと同じく起き直す。
      * 割り込みを止めて寝ると、離しても起きられない */
-    if (released) {
+    if (stack_edge_reboots(released)) {
         sys_reboot(SYS_REBOOT_WARM);
     }
     k_work_submit(&stack_work);
@@ -132,8 +132,9 @@ static int on_event(const zmk_event_t *eh) {
     } else if (ev->state == ZMK_ACTIVITY_SLEEP) {
         /* 時間で寝たあとに重ねたら、起きて重ねた方の眠りに入り直す。 離したときに起きるため */
         released = true;
-        gpio_pin_interrupt_configure_dt(&sense, stacked() ? GPIO_INT_LEVEL_INACTIVE
-                                                          : GPIO_INT_LEVEL_ACTIVE);
+        gpio_pin_interrupt_configure_dt(&sense, stack_arm_for_sleep(stacked()) == STACK_ARM_APART
+                                                    ? GPIO_INT_LEVEL_INACTIVE
+                                                    : GPIO_INT_LEVEL_ACTIVE);
     } else if (released) {
         gpio_pin_interrupt_configure_dt(&sense, GPIO_INT_EDGE_BOTH);
         released = false;
@@ -164,7 +165,7 @@ static int stack_sleep_init(void) {
     gpio_pin_interrupt_configure_dt(&sense, GPIO_INT_EDGE_BOTH);
     k_work_schedule(&sleep_work, K_MSEC(BOOT_SETTLE_MS));
     if (slept_stacked()) {
-        k_work_schedule(&guard_work, K_MSEC(APART_GUARD_MS));
+        k_work_schedule(&guard_work, K_MSEC(STACK_APART_GUARD_MS));
     }
     return 0;
 }

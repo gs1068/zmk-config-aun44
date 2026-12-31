@@ -121,6 +121,11 @@ config AUN44_STACK_SLEEP
 	select RETAINED_MEM
 	select REBOOT
 
+config AUN44_WAKE_KEYS
+	bool "起こしたキーを、送り先とつながるまで預かって消さない"
+	default y
+	depends on ZMK_BLE || ZMK_SPLIT_BLE
+
 config AUN44_CHARGE_TRACE
 	bool "充電まわりの信号（VBUS・CHG・電池の電圧）を USB のログに出す"
 	# 計測用のファーム（task build:diag -- trace）だけで入れる。本番には入れない。
