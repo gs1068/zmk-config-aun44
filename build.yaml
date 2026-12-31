@@ -9,8 +9,8 @@ include:
   - board: xiao_ble//zmk
     shield: aun44_right
     snippet: studio-rpc-usb-uart
-    # ZMK の Kconfig の無条件の default が勝ち、.conf は aun44_right_main と共有なので、ここで渡す。
-    cmake-args: -DCONFIG_ZMK_DISPLAY_TICK_PERIOD_MS=20
+    # 画面は 50 ms ごとに描き直す。 ZMK の Kconfig の無条件の default が勝ち、.conf は aun44_right_main と共有なので、ここで渡す。
+    cmake-args: -DCONFIG_ZMK_DISPLAY_TICK_PERIOD_MS=50
     artifact-name: aun44_right_WITH_niceview
   # 右・main の配列（nice!view なし）
   - board: xiao_ble//zmk
@@ -28,7 +28,7 @@ include:
   - board: xiao_ble//zmk
     shield: aun44_keytest
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_ZMK_DISPLAY_TICK_PERIOD_MS=20 -DCONFIG_AUN44_CHECK=y -DCONFIG_CONSOLE=y -DCONFIG_ZMK_RUNTIME_COMBO=n -DCONFIG_ZMK_RUNTIME_MACRO=n -DCONFIG_ZMK_RUNTIME_TAPDANCE=n -DCONFIG_ZMK_RUNTIME_COMBO_STUDIO_RPC=n -DCONFIG_ZMK_RUNTIME_MACRO_STUDIO_RPC=n -DCONFIG_ZMK_RUNTIME_TAPDANCE_STUDIO_RPC=n
+    cmake-args: -DCONFIG_ZMK_DISPLAY_TICK_PERIOD_MS=50 -DCONFIG_AUN44_CHECK=y -DCONFIG_CONSOLE=y -DCONFIG_ZMK_RUNTIME_COMBO=n -DCONFIG_ZMK_RUNTIME_MACRO=n -DCONFIG_ZMK_RUNTIME_TAPDANCE=n -DCONFIG_ZMK_RUNTIME_COMBO_STUDIO_RPC=n -DCONFIG_ZMK_RUNTIME_MACRO_STUDIO_RPC=n -DCONFIG_ZMK_RUNTIME_TAPDANCE_STUDIO_RPC=n
     artifact-name: aun44_keytest_WITH_niceview
   # 組み立て途中の確認用（右・nice!view なし）。 中身は上と同じで、配列だけ nice!view なし
   - board: xiao_ble//zmk
