@@ -237,7 +237,7 @@ task build:diag RIGHT=aun44_right_main -- trace   # build/aun44_{left,right}_tra
 | テストで `ZMK_SLEEP` が入らない | `nrf52_bsim` に `HAS_POWEROFF` が無い。スリープの通知だけ `aun44,test-sleep` で流す |
 | 「青」の LED が緑で光る | **Zephyr の XIAO のボード定義は Plus と色が違う。** Plus は 赤 P0.26・緑 P0.30・青 P0.06（Seeed の回路図）。`led0` / `led2` のノードで指す（`src/xiao_plus.h`） |
 | CHG を読むと電流が増える | P0.17 をプルなしの入力にすると 50〜400µA 増える（Seeed のフォーラム）。**プルアップして読む** |
-| ホール素子のピンの割り込みが HFCLK を回し続ける | エッジ割り込みは `sense-edge-mask` に入れないと GPIOTE の event mode になる。生成物がマスクに入れてある。SENSE のまま寝ると逆向きの SENSE が残り、重ねるのをやめた瞬間に起きるので、`src/stack_sleep.c` が寝る前に割り込みを切る |
+| ホール素子のピンの割り込みが HFCLK を回し続ける | エッジ割り込みは `sense-edge-mask` に入れないと GPIOTE の event mode になる。生成物がマスクに入れてある。SENSE のまま寝ると逆向きの SENSE が残り、重ねるのをやめた瞬間に起きるので、`src/stack_sleep.c` が寝る前に起こす向きの LEVEL に付け替える。 付け替えた後で向きが変わったら、割り込みを切らずに再起動する |
 | 電池だけなのに寝ない | 電池だけのときに VBUS を短く読むと、充電の状態の入力が出るたびに寝る時計が戻る。USB は 5 秒続いてから認める（`CHARGE_PLUG_POLLS`） |
 | 寝ているあいだもボールのセンサーが動く | PAW3222 のドライバは ZMK が寝る前にデバイスを止めるときに Power down を書く。 ZMK は runtime PM が入ったデバイスを止めないので、`CONFIG_PM_DEVICE_RUNTIME` を入れると止まらない（`tools/build.py` の `FORBIDS`） |
 | 左の計測用の版で USB の口が 2 つ並ぶ | ログのスニペットのシリアルと、書き込みの合図用のシリアル（左の overlay）。計測用は `tools/diag/left_log.overlay` で合図用を消す |
