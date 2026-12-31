@@ -26,7 +26,8 @@ LOG_MODULE_REGISTER(aun44_wake_keys, CONFIG_ZMK_LOG_LEVEL);
 #define TICK K_MSEC(50)
 
 static struct key_hold hold;
-static const zmk_event_t *held[KEY_HOLD_MAX];
+/* ZMK は出来事をスタックに置いて流す。 指したまま預かると、流すときには壊れている */
+static struct zmk_position_state_changed_event held[KEY_HOLD_MAX];
 
 static bool subscribed(struct bt_conn *conn, const struct bt_uuid *uuid) {
     const struct bt_gatt_attr *attr = bt_gatt_find_by_uuid(NULL, 0, uuid);
@@ -77,7 +78,7 @@ static uint8_t count;
 
 static void flush(void) {
     for (uint8_t i = 0; i < count; i++) {
-        zmk_event_manager_release((zmk_event_t *)held[i]);
+        zmk_event_manager_release(&held[i].header);
     }
     LOG_INF("released %u keys held since wake", count);
     count = 0;
@@ -102,7 +103,7 @@ static int on_key(const zmk_event_t *eh) {
     k_mutex_lock(&lock, K_FOREVER);
     switch (key_hold_on_key(&hold, k_uptime_get(), ready())) {
     case KEY_HOLD_KEEP:
-        held[count++] = eh;
+        held[count++] = copy_raised_zmk_position_state_changed(as_zmk_position_state_changed(eh));
         k_work_schedule(&tick_work, TICK);
         ret = ZMK_EV_EVENT_CAPTURED;
         break;

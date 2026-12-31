@@ -1,0 +1,12 @@
+right  left connected
+left   released 1 keys held since wake
+host   subscribed
+right  key layer_id: 0 position: 3
+right  key layer_id: 0 position: 2
+right  key layer_id: 0 position: 2
+right  key layer_id: 0 position: 3
+right  released 4 keys held since wake
+host   report 00 00 04 00 00 00 00 00
+host   report 00 00 04 05 00 00 00 00
+host   report 00 00 04 00 00 00 00 00
+host   report 00 00 00 00 00 00 00 00

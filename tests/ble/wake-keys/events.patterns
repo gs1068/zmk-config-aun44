@@ -1,0 +1,6 @@
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <inf> aun44_wake_keys: (released [0-9]+ keys held since wake)$/right  \1/p
+s/^d_01: @[0-9:.]+  \[[0-9:.,]+\] <inf> aun44_wake_keys: (released [0-9]+ keys held since wake)$/left   \1/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: split_central_connected: Connected: .*$/right  left connected/p
+s/^d_00: @[0-9:.]+  \[[0-9:.,]+\] <dbg> zmk: zmk_keymap_apply_position_state: (layer_id: [0-9]+ position: [0-9]+), .*$/right  key \1/p
+s/^d_02: @[0-9:.]+  \[[0-9:.,]+\] <dbg> ble_central: discover_func: \[SUBSCRIBED\]$/host   subscribed/p
+s/^d_02: @[0-9:.]+ +(([0-9a-f]{2} ){7}[0-9a-f]{2}) +\|.*$/host   report \1/p
