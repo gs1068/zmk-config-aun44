@@ -56,6 +56,8 @@ int32_t accel_apply(const struct accel_curve *curve, struct accel_state *state, 
                     int32_t value, bool sync, int64_t now_ms) {
     if (now_ms - state->last_sync_ms > ACCEL_IDLE_MS) {
         accel_init(curve, state);
+        /* 同じレポートの Y で初期化し直して X を消さない。 止まっていた間を 1 回分とみなす */
+        state->last_sync_ms = now_ms - ACCEL_IDLE_MS;
     }
 
     int32_t out;

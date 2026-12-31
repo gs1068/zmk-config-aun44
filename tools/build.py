@@ -87,6 +87,40 @@ FORBIDS = (
 )
 
 
+APPLE_MIN_INTERVAL_MS = 15
+APPLE_MIN_SPREAD_MS = 15
+APPLE_MAX_LATENCY = 30
+APPLE_MAX_QUIET_MS = 2000
+APPLE_MAX_TIMEOUT_MS = 6000
+
+
+def host_link(values: dict[str, str]) -> list[str]:
+    """パソコンへ頼む接続の条件を Apple の決まり（Accessory Design Guidelines の BLE の章）で見る。
+    外れると macOS に断られうる。"""
+    if values.get("CONFIG_BT_GAP_AUTO_UPDATE_CONN_PARAMS") != "y":
+        return []
+    if values.get("CONFIG_ZMK_SPLIT") == "y" and values.get("CONFIG_ZMK_SPLIT_ROLE_CENTRAL") != "y":
+        return []
+    lo = int(values["CONFIG_BT_PERIPHERAL_PREF_MIN_INT"]) * 1.25
+    hi = int(values["CONFIG_BT_PERIPHERAL_PREF_MAX_INT"]) * 1.25
+    latency = int(values["CONFIG_BT_PERIPHERAL_PREF_LATENCY"])
+    timeout = int(values["CONFIG_BT_PERIPHERAL_PREF_TIMEOUT"]) * 10
+    quiet = hi * (latency + 1)
+    spread = lo + APPLE_MIN_SPREAD_MS <= hi or lo == hi == APPLE_MIN_INTERVAL_MS
+    rules = (
+        (lo >= APPLE_MIN_INTERVAL_MS, f"最短の間隔 {lo} ms は 15 ms 以上"),
+        (spread, f"最長の間隔 {hi} ms は最短 + 15 ms 以上"),
+        (latency <= APPLE_MAX_LATENCY, f"休める回数 {latency} は 30 まで"),
+        (quiet <= APPLE_MAX_QUIET_MS, f"最長の間隔 ×（休める回数 + 1）= {quiet} ms は 2 s まで"),
+        (
+            quiet * 3 < timeout <= APPLE_MAX_TIMEOUT_MS,
+            f"監視の時間 {timeout} ms は 3 × {quiet} ms より長く 6 s まで",
+        ),
+    )
+    head = "パソコンへの接続の条件が Apple の決まりから外れる"
+    return [f"{head}: {why}" for ok, why in rules if not ok]
+
+
 @dataclass(frozen=True)
 class Diag:
     name: str
@@ -257,6 +291,7 @@ def inspect(t: Target, base: Path) -> list[str]:
         problems.append(
             f"USB の口が {ports} 個ある（{MAX_USB_PORTS} 個まで）: 接続の一覧に同じ名前が並ぶ"
         )
+    problems += host_link(built(config))
     on = enabled(config)
     problems += [
         f"{r.when} には {r.then} が要る: {r.why}"

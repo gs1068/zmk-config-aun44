@@ -1,5 +1,8 @@
 # Python の道具は local で uv.lock の版で回す。 外のフックにすると版が 2 か所に分かれる
 exclude: ^(site|build|LICENSES)/  # LICENSES は第三者の原文のまま
+# push の前にファームを組んで試す（firmware-build・firmware-test）
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit, manual]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -99,3 +102,19 @@ repos:
         files: ^(guide/|tools/guide_site\.py)
         pass_filenames: false
         entry: uv run --group guide python tools/guide_site.py --quiet
+
+      - id: firmware-build
+        name: ファームを組んで設定を検査（task build）
+        language: system
+        stages: [pre-push]
+        files: ^(src|boards|config|dts|include|zephyr|tools/build\.py|CMakeLists\.txt|Kconfig|build\.yaml)
+        pass_filenames: false
+        entry: task build
+
+      - id: firmware-test
+        name: C のテストと左右・パソコンの模擬（task test）
+        language: system
+        stages: [pre-push]
+        files: ^(src|boards|config|dts|include|zephyr|tests/(unit|ble|drivers)|CMakeLists\.txt|Kconfig)
+        pass_filenames: false
+        entry: task test

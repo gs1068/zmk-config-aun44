@@ -5,7 +5,10 @@ static const struct {
     int64_t after_ms;
     uint16_t stretch;
 } LADDER[SPLIT_LADDER_STAGES] = {
-    {0, 1}, {5000, 2}, {15000, 4}, {30000, 8}, {60000, SPLIT_LADDER_LONGEST},
+    {0, 1},
+    {15000, 2},
+    {30000, 4},
+    {60000, SPLIT_LADDER_LONGEST},
 };
 
 int split_ladder_pick(int64_t idle_ms) {

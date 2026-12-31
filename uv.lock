@@ -1014,25 +1014,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pyobjc-framework-corebluetooth"
-version = "13.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyobjc-core" },
-    { name = "pyobjc-framework-cocoa" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/58/bb/ceadd2f642b1bf66ba84aaa6b93a93a849efd53bda71681be021239a28d9/pyobjc_framework_corebluetooth-13.1.tar.gz", hash = "sha256:60de5e6818c9450f27a6526132698fc0c1a06cb88c83858a227bdd00b2009214", size = 38367 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/16/89/5844038d03cea6702805e1fd721142db70f8b2c06748821895de8b01f604/pyobjc_framework_corebluetooth-13.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:86d148387e4901260f9d2654b90098d317d4651295a2c0688f0ee7f1b48aab84", size = 13413 },
-    { url = "https://files.pythonhosted.org/packages/5d/a4/29bc749c9825fb7a1eaf4557a43f742f6e5314db4bd9dc4137d9fa2a40cf/pyobjc_framework_corebluetooth-13.1-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:5917d50492514e650e2c15a8a383f9ebe83607e2384f782e1eb139597eaaea3f", size = 13427 },
-    { url = "https://files.pythonhosted.org/packages/02/be/3b8757eeec73d88ce4d9d05bfb1a16572c5cb8812bae3e215d68bc7ff0af/pyobjc_framework_corebluetooth-13.1-cp313-cp313t-macosx_10_13_universal2.whl", hash = "sha256:f6977d623a52c130979eb1352e1e85618843da5deaad0e09a0282c0dd40d8daa", size = 13611 },
-    { url = "https://files.pythonhosted.org/packages/db/d6/dc8877e496251cf405463f5be2c9e60ca759a87aff08642a44f7d242ee88/pyobjc_framework_corebluetooth-13.1-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:721c6086503cd537c32f15bbbb50ef436f8e16279b9616bd3b69390fd07e2812", size = 13413 },
-    { url = "https://files.pythonhosted.org/packages/a4/48/ad9f5e919e387425eb3e88d99f14fa613980d5e120514b7b18d7f69671d7/pyobjc_framework_corebluetooth-13.1-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:470fc730e3c9d2d5fea31789cfdbecd3020165b5a382b05b2a4ef39c6c075d4b", size = 13617 },
-    { url = "https://files.pythonhosted.org/packages/18/f5/02a8bdf62add7b589cb4919e00e2fc65f21556d870e5722a827583f87eb6/pyobjc_framework_corebluetooth-13.1-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:9483e4dde0a64f397cf7bebaf5029063944071352bee712c97b0e44569c557c7", size = 13417 },
-    { url = "https://files.pythonhosted.org/packages/7d/f1/052e74dc8fac31d73e0f812edf8bc0efdfab6f7bd60ce0810e24545c3413/pyobjc_framework_corebluetooth-13.1-cp315-cp315t-macosx_10_15_universal2.whl", hash = "sha256:c3dcaf76825cacfe7573192df02f8b78abae4cee6efb217c05de811a5dd0b12c", size = 13614 },
-]
-
-[[package]]
 name = "pyobjc-framework-quartz"
 version = "13.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1337,7 +1318,6 @@ guide = [
 ]
 tools = [
     { name = "pillow" },
-    { name = "pyobjc-framework-corebluetooth", marker = "sys_platform == 'darwin'" },
     { name = "pyobjc-framework-quartz", marker = "sys_platform == 'darwin'" },
     { name = "pyserial" },
 ]
@@ -1360,7 +1340,6 @@ dev = [
 guide = [{ name = "mkdocs-material", specifier = ">=9.5" }]
 tools = [
     { name = "pillow", specifier = ">=11.0" },
-    { name = "pyobjc-framework-corebluetooth", marker = "sys_platform == 'darwin'", specifier = ">=11.0" },
     { name = "pyobjc-framework-quartz", marker = "sys_platform == 'darwin'", specifier = ">=11.0" },
     { name = "pyserial", specifier = ">=3.5" },
 ]

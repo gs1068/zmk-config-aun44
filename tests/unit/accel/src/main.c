@@ -113,4 +113,20 @@ ZTEST(accel, test_ならしても進む量は変わらない) {
     zassert_equal(total, 18 * 7);
 }
 
+ZTEST(accel, test_止まった後に動き始めても_X_と_Y_が同じだけ進む) {
+    struct accel_state s;
+    accel_init(&smoothed, &s);
+    int64_t now = PAUSE_MS;
+    int32_t sum_x = 0;
+    int32_t sum_y = 0;
+    for (int i = 0; i < 6; i++) {
+        const int32_t d = i < 4 ? 10 : 0;
+        sum_x += accel_apply(&smoothed, &s, true, d, false, now);
+        sum_y += accel_apply(&smoothed, &s, false, d, true, now);
+        now += STEP_MS;
+    }
+    zassert_equal(sum_x, 40);
+    zassert_equal(sum_y, 40);
+}
+
 ZTEST_SUITE(accel, NULL, NULL, NULL, NULL, NULL);

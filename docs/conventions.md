@@ -7,8 +7,10 @@
 task check   # 機械で見る決まりを全部。push の前に通す
 task fmt     # 整形し直す
 task build   # build.yaml の全部を組み、効いていない設定が無いか確かめる
-task test    # C の計算のテスト（ztest）と、左右を BLE で繋いだ模擬で右の画面を照合する
+task test    # C の計算のテスト（ztest）と、左右とパソコンを BLE で繋いだ模擬で画面と打鍵を照合する
 ```
+
+ファームに関わるファイルを変えた push では、`task build` と `task test` を pre-push のフックが回す（`task setup` が入れる）。
 
 ## 1. 一次情報を 1 か所に置く
 

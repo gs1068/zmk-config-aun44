@@ -10,7 +10,6 @@ tools = [
     "pyserial>=3.5",
     "pillow>=11.0",
     "pyobjc-framework-Quartz>=11.0; sys_platform == 'darwin'",
-    "pyobjc-framework-CoreBluetooth>=11.0; sys_platform == 'darwin'",
 ]
 guide = [
     "mkdocs-material>=9.5",
@@ -67,8 +66,6 @@ max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
 "tests/repo/**" = ["PLR2004", "N802", "PLC2401"]
-# CoreBluetooth の呼び戻しは Objective-C のセレクタの名前で決まっている
-"tools/studio_rpc.py" = ["N802"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -78,7 +75,7 @@ files = ["tools", "tests/west_env.py", "tests/ble/run.py", "tests/unit/run_ztest
 mypy_path = "tests"
 
 [[tool.mypy.overrides]]
-module = ["serial", "serial.*", "Quartz", "CoreBluetooth", "Foundation", "PIL", "PIL.*"]
+module = ["serial", "serial.*", "Quartz", "PIL", "PIL.*"]
 ignore_missing_imports = true
 
 [tool.vulture]

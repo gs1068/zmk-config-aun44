@@ -1,0 +1,10 @@
+/* ZMK_MOCK_* の最後の数は、次の出来事までの ms。 パソコンがつながる前（1.3 s より前）に押して離す */
+
+#include <dt-bindings/zmk/kscan_mock.h>
+
+&kscan {
+    events = <
+        ZMK_MOCK_PRESS(1,1,500)
+        ZMK_MOCK_RELEASE(1,1,100)
+    >;
+};

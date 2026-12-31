@@ -13,12 +13,6 @@ config AUN44_STATUS_SCREEN
 	select LV_FONT_MONTSERRAT_12
 	select LV_FONT_MONTSERRAT_10
 
-config AUN44_AGENT_NOTICE
-	bool "AI のエージェントが待っているとき、パソコンの中継（host/agent.py）から受けて画面と LED で知らせる"
-	default y
-	depends on AUN44_STATUS_SCREEN && ZMK_STUDIO
-	depends on AUN44_STATUS_LED
-
 config AUN44_CHECK
 	bool "組み立て途中の確認。 キー・エンコーダー・ボール・電池を USB のシリアルへ送り、nice!view に市松模様を出す"
 	default n
@@ -80,12 +74,12 @@ config AUN44_BALL
 	depends on $(dt_nodelabel_enabled,trackball)
 
 config AUN44_SPLIT_IDLE
-	bool "触っていない間、左右の接続の間隔を段階的に伸ばす（7.5 → 60 ms・触ったら戻す）"
+	bool "触っていない間、左右の接続の間隔を段階的に伸ばす（15 → 120 ms・触ったら戻す）"
 	default y
 	depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_SPLIT_BLE
 
 config AUN44_RADIO_BACKOFF
-	bool "相手が見つからないまま 30 秒たったら、左を探す・パソコンを呼ぶ頻度を落とす"
+	bool "パソコンを最初の 30 秒は 20 ms で呼び、相手が見つからないまま 30 秒たったら左を探す・パソコンを呼ぶ頻度を落とす"
 	default y
 	depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_BLE
 
@@ -125,6 +119,12 @@ config AUN44_STACK_SLEEP
 	depends on DT_HAS_AUN44_STACK_SENSE_ENABLED
 	select ZMK_PM_SOFT_OFF
 	select RETAINED_MEM
+	select REBOOT
+
+config AUN44_WAKE_KEYS
+	bool "起こしたキーを、送り先とつながるまで預かって消さない"
+	default y
+	depends on ZMK_BLE || ZMK_SPLIT_BLE
 
 config AUN44_CHARGE_TRACE
 	bool "充電まわりの信号（VBUS・CHG・電池の電圧）を USB のログに出す"

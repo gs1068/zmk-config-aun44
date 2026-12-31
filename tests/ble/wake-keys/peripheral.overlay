@@ -1,0 +1,10 @@
+/* 右とつながる前に押して離す */
+
+#include <dt-bindings/zmk/kscan_mock.h>
+
+&kscan {
+    events = <
+        ZMK_MOCK_PRESS(1,0,300)
+        ZMK_MOCK_RELEASE(1,0,100)
+    >;
+};

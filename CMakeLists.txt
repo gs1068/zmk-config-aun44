@@ -22,11 +22,6 @@ if(CONFIG_AUN44_STATUS_SCREEN)
   if(CONFIG_AUN44_CHECK)
     zephyr_library_sources(src/check_screen.c)
   endif()
-  if(CONFIG_AUN44_AGENT_NOTICE)
-    zephyr_library_sources(src/status_agent.c)
-    # RPC の型（proto/zmk/custom.pb.h）は ZMK の app にだけ見える
-    target_sources(app PRIVATE src/agent_notice.c)
-  endif()
   # Docker の中でも読めるよう safe.directory を外す。
   set(AUN44_FW_VERSION "${CONFIG_AUN44_FW_VERSION}")
   if(NOT AUN44_FW_VERSION)
@@ -108,7 +103,14 @@ endif()
 if(CONFIG_AUN44_STACK_SLEEP)
   zephyr_library_named(aun44_stack_sleep)
   zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
-  zephyr_library_sources(src/stack_sleep.c)
+  zephyr_library_sources(src/stack_sleep.c src/stack_wake.c)
+endif()
+
+if(CONFIG_AUN44_WAKE_KEYS)
+  zephyr_library_named(aun44_key_hold)
+  zephyr_library_sources(src/key_hold.c)
+  # keymap より先に受けて預かる。 受ける順はリンクの順で、ZMK の app に入れると keymap より前になる
+  target_sources(app PRIVATE src/wake_keys.c)
 endif()
 
 if(CONFIG_AUN44_CHARGE_TRACE)

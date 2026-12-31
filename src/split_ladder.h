@@ -2,8 +2,8 @@
 
 #include <stdint.h>
 
-#define SPLIT_LADDER_STAGES 5
-#define SPLIT_LADDER_LONGEST 16
+#define SPLIT_LADDER_STAGES 4
+#define SPLIT_LADDER_LONGEST 8
 
 struct split_stage {
     uint16_t interval;

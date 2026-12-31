@@ -2,8 +2,8 @@
 
 #include "split_ladder.h"
 
-#define BASE_INTERVAL 6
-#define BASE_LATENCY 30
+#define BASE_INTERVAL 12
+#define BASE_LATENCY 15
 
 ZTEST(split_ladder, test_触った直後はいちばん短い段) {
     zassert_equal(split_ladder_pick(0), 0);
