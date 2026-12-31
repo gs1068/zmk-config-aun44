@@ -11,6 +11,8 @@ LOG_MODULE_REGISTER(aun44_radio_backoff, CONFIG_ZMK_LOG_LEVEL);
 #define FAST_SECONDS 30
 #define SCAN_SLOW_INTERVAL 0x0400 /* 640 ms */
 #define SCAN_SLOW_WINDOW BT_GAP_SCAN_FAST_WINDOW
+/* Apple の決まりは最初の 30 秒を 20 ms。 ZMK の 100〜150 ms だと Mac が見つけるまで待たされる */
+#define ADV_FAST_INTERVAL 0x0020
 
 int __real_bt_le_scan_start(const struct bt_le_scan_param *param, bt_le_scan_cb_t cb);
 int __real_bt_le_scan_stop(void);
@@ -91,8 +93,13 @@ static K_WORK_DELAYABLE_DEFINE(adv_slow_work, adv_slow);
 int __wrap_bt_le_adv_start(const struct bt_le_adv_param *param, const struct bt_data *ad,
                            size_t ad_len, const struct bt_data *sd, size_t sd_len) {
     k_mutex_lock(&lock, K_FOREVER);
-    int err = __real_bt_le_adv_start(param, ad, ad_len, sd, sd_len);
+    struct bt_le_adv_param fast = *param;
     /* 間隔 0 は指名の高頻度の広告。 1.28 s で自分で終わる */
+    if (fast.interval_min != 0) {
+        fast.interval_min = ADV_FAST_INTERVAL;
+        fast.interval_max = ADV_FAST_INTERVAL;
+    }
+    int err = __real_bt_le_adv_start(&fast, ad, ad_len, sd, sd_len);
     adv.on = err == 0 && param->interval_min != 0;
     if (adv.on) {
         adv.param = *param;

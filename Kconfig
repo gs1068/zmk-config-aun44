@@ -79,7 +79,7 @@ config AUN44_SPLIT_IDLE
 	depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_SPLIT_BLE
 
 config AUN44_RADIO_BACKOFF
-	bool "相手が見つからないまま 30 秒たったら、左を探す・パソコンを呼ぶ頻度を落とす"
+	bool "パソコンを最初の 30 秒は 20 ms で呼び、相手が見つからないまま 30 秒たったら左を探す・パソコンを呼ぶ頻度を落とす"
 	default y
 	depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_BLE
 
