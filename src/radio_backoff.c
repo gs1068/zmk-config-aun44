@@ -67,6 +67,8 @@ int __wrap_bt_le_scan_stop(void) {
 
 static struct {
     bool on;
+    /* 最後に広告を出したのが遅くする仕事 */
+    bool slowed;
     struct bt_le_adv_param param;
     const struct bt_data *ad;
     size_t ad_len;
@@ -83,6 +85,7 @@ static void adv_slow(struct k_work *work) {
         __real_bt_le_adv_stop();
         int err = __real_bt_le_adv_start(&slow, adv.ad, adv.ad_len, adv.sd, adv.sd_len);
         adv.on = err == 0;
+        adv.slowed = adv.on;
         LOG_DBG("adv slow (%d)", err);
     }
     k_mutex_unlock(&lock);
@@ -100,6 +103,7 @@ int __wrap_bt_le_adv_start(const struct bt_le_adv_param *param, const struct bt_
         fast.interval_max = ADV_FAST_INTERVAL;
     }
     int err = __real_bt_le_adv_start(&fast, ad, ad_len, sd, sd_len);
+    adv.slowed = false;
     adv.on = err == 0 && param->interval_min != 0;
     if (adv.on) {
         adv.param = *param;
@@ -116,20 +120,26 @@ int __wrap_bt_le_adv_start(const struct bt_le_adv_param *param, const struct bt_
 int __wrap_bt_le_adv_stop(void) {
     k_mutex_lock(&lock, K_FOREVER);
     adv.on = false;
+    adv.slowed = false;
     k_work_cancel_delayable(&adv_slow_work);
     int err = __real_bt_le_adv_stop();
     k_mutex_unlock(&lock);
     return err;
 }
 
-/* 繋がると広告は止まるが、ZMK は bt_le_adv_stop を呼ばない。 遅くする仕事で呼び直さない */
+/* 繋がると広告は止まるが、ZMK は bt_le_adv_stop を呼ばない。 遅くする仕事で出し直さない */
 static void connected(struct bt_conn *conn, uint8_t err) {
     struct bt_conn_info info;
     if (err != 0 || bt_conn_get_info(conn, &info) < 0 || info.role != BT_CONN_ROLE_PERIPHERAL) {
         return;
     }
     k_mutex_lock(&lock, K_FOREVER);
+    /* 遅くする仕事が接続の直後に出し直した広告は、ZMK が止めないので、ここで止める */
+    if (adv.slowed) {
+        __real_bt_le_adv_stop();
+    }
     adv.on = false;
+    adv.slowed = false;
     k_work_cancel_delayable(&adv_slow_work);
     k_mutex_unlock(&lock);
 }

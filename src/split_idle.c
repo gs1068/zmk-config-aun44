@@ -32,6 +32,8 @@ BUILD_ASSERT(2 * (1 + BASE_LATENCY / LONGEST) * LONGEST * BASE_INTERVAL * INTERV
 static int64_t last_touch_ms;
 static int wanted;
 static int applied;
+/* 繋がったことは BT の受信のスレッドで知る。 applied は update の中だけで書く */
+static atomic_t reconnected;
 
 static void apply_to_split(struct bt_conn *conn, void *data) {
     int *err = data;
@@ -60,6 +62,9 @@ static void update(struct k_work *work);
 static K_WORK_DELAYABLE_DEFINE(update_work, update);
 
 static void update(struct k_work *work) {
+    if (atomic_clear(&reconnected)) {
+        applied = 0;
+    }
     int64_t idle_ms = k_uptime_get() - last_touch_ms;
     wanted = usb_powered() ? 0 : split_ladder_pick(idle_ms);
 
@@ -109,7 +114,7 @@ static void connected(struct bt_conn *conn, uint8_t err) {
     if (err != 0 || bt_conn_get_info(conn, &info) < 0 || info.role != BT_CONN_ROLE_CENTRAL) {
         return;
     }
-    applied = 0;
+    atomic_set(&reconnected, 1);
     k_work_reschedule(&update_work, K_NO_WAIT);
 }
 
