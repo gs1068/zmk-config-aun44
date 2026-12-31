@@ -74,7 +74,7 @@ config AUN44_BALL
 	depends on $(dt_nodelabel_enabled,trackball)
 
 config AUN44_SPLIT_IDLE
-	bool "触っていない間、左右の接続の間隔を段階的に伸ばす（7.5 → 60 ms・触ったら戻す）"
+	bool "触っていない間、左右の接続の間隔を段階的に伸ばす（15 → 120 ms・触ったら戻す）"
 	default y
 	depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_SPLIT_BLE
 

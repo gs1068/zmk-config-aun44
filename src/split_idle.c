@@ -103,7 +103,7 @@ static void on_input(struct input_event *evt, void *user_data) {
 
 INPUT_CALLBACK_DEFINE(NULL, on_input, NULL);
 
-/* 繋がった直後は ZMK が 7.5 ms で結ぶ */
+/* 繋がった直後は ZMK が ZMK_SPLIT_BLE_PREF_INT で結ぶ */
 static void connected(struct bt_conn *conn, uint8_t err) {
     struct bt_conn_info info;
     if (err != 0 || bt_conn_get_info(conn, &info) < 0 || info.role != BT_CONN_ROLE_CENTRAL) {
