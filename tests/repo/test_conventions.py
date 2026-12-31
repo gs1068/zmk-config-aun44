@@ -201,3 +201,12 @@ def test_ヘッダは2度読まれても壊れない() -> None:
         p.name for p in SRC.glob("*.h") if p.name not in NOT_OURS and "#pragma once" not in read(p)
     ]
     assert not bare, bare
+
+
+EVENT_POINTER_KEPT = re.compile(r"^static\s+(?:const\s+)?zmk_event_t\s*\*", re.M)
+
+
+@pytest.mark.parametrize("path", sorted(SRC.glob("*.c")), ids=lambda p: p.name)
+def test_ZMKの出来事は指したまま取っておかない(path: Path) -> None:
+    """ZMK は出来事をスタックに置いて流す。 預かるなら copy_raised_* で写す。"""
+    assert not EVENT_POINTER_KEPT.search(read(path))
