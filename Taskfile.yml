@@ -129,7 +129,7 @@ tasks:
       - uv run python tools/cursor.py {{.CLI_ARGS}}
 
   test:
-    desc: C の計算のテスト（tests/unit・ztest）と、BabbleSim で左右を繋いだ画面の照合（tests/ble）
+    desc: C の計算のテスト（tests/unit・ztest）と、BabbleSim で左右とパソコンを繋いだ画面と打鍵の照合（tests/ble）
     cmds:
       - |
         {{.RUN_AMD64}} {{.IMAGE}} bash -euc '
